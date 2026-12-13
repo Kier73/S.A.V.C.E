@@ -1,0 +1,23 @@
+{
+  "bundle_filename": "stage3_coupled_v3_certified_bundle.tar.gz",
+  "bundle_sha256": "815b906fedcc603726c350eb139f0f07c159a27a17318a3feadacf586f79426c",
+  "bundle_size_bytes": 1479016,
+  "bundled_file_count": 36,
+  "certification_sha256": "18f08a1966ec478ce4fd1a2b256050f53072f9227513d20a4d22b4ef495497e5",
+  "contains_float": false,
+  "date": "2026-12-10",
+  "gate4_0_hardening_passed": true,
+  "host_silicon": "Intel(R) Xeon(R) Platinum 8481C (2 vCPUs, AVX-512, GFNI, SHA-NI, MOVDIR64B)",
+  "overall_verdict": "CERTIFIED_PASS",
+  "schema": "SAVCE_STAGE3_STAGE4_MASTER_EVIDENCE_V3",
+  "stage4_falsification": {
+    "c99_entries_verified": 9925,
+    "c99_fp_instruction_count": 0,
+    "c99_mismatches": 0,
+    "final_istar_holonomy": 8,
+    "head_sha256": "e2163d9b123a94fbdb83eed1c69a8a79de961ea5f72cef1246887d15707f25c7",
+    "overall_status": "PASS",
+    "tests_passed": 7,
+    "tests_total": 7
+  }
+}

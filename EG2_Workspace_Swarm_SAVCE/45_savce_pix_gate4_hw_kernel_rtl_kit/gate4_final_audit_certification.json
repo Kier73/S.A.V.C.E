@@ -1,0 +1,365 @@
+{
+  "audit_date": "2026-12-12",
+  "audit_name": "SAVCE x PIX Gate 4 Hardware, Kernel-Isolation & RTL Verification Kit Independent Audit",
+  "auditor": "Independent Zero-Trust Forensic Architecture Auditor",
+  "certification_sha256": "9872d0955935e074067b6cbaab29a95826f544fd23d88c9c0fc1d350b5fc5e3f",
+  "contains_float": false,
+  "cross_cutting_checks": {
+    "duplicate_sha256_or_wal_defs": 0,
+    "fp_arithmetic_ops_in_all_12_user_objects": 0,
+    "libm_dependencies": 0,
+    "libseccomp_dependencies": 0,
+    "lingering_processes": 0,
+    "mmap_isolated_strictly_to_hostile_plugin": true,
+    "non_blocking_notes": [
+      "Live audit re-execution of savce_sandbox_host, savce_native_hw_verify_*, and run_gate4d_netem_chaos.sh --dry-run updated timestamped outputs (gate4a_seccomp.wal, gate4c_native_parity.wal, gate4d_netem_plan_dryrun.json); all three WALs verified OK by dual_auditor_v5 and all static binaries/objects/RTL artifacts matched receipt SHA-256s 100%.",
+      "gate4b_rtl_yosys/bin/rtl_c_oracle has 0 FP ops and 0 libm, with 10 compiler-emitted movups in main() for 16-byte integer struct copies alongside 10 in savce_sha256_shani."
+    ],
+    "receipts_zero_float_verified": 4,
+    "runbook_grand_hits": 0,
+    "runbook_sha256_digests_verified": 8,
+    "runbook_unknown_sha256_count": 0,
+    "static_cross_isa_user_function_audit": {
+      "gate4cd_physical_host_kit/native_isa_bench/bin/savce_native_hw_verify_aarch64": {
+        "matched_user_funcs": 7,
+        "user_fp_instructions": 0
+      },
+      "gate4cd_physical_host_kit/native_isa_bench/bin/savce_native_hw_verify_riscv64": {
+        "matched_user_funcs": 7,
+        "user_fp_instructions": 0
+      }
+    },
+    "todo_fixme_stub_mock_hits": 0
+  },
+  "gate_4a_seccomp_sandbox": {
+    "benign_digest_match": true,
+    "benign_plugin_digest": "1d80bca6c5fe40f777e04feab85cf219fc64aa18e88ad81ff757a7488177b157",
+    "direct_libsavce_core_linkage": true,
+    "hostile_sigsys_vectors_killed": 4,
+    "hostile_termsig": 31,
+    "status": "PASS",
+    "wal_dual_auditor_v5_records": 5,
+    "wal_dual_auditor_v5_status": "OK"
+  },
+  "gate_4b_rtl_yosys": {
+    "fsm_matches": "256/256",
+    "mac_matches": "256/256",
+    "rtl_c_oracle_verify_sim_digest": "1fec63a3bc929a6a85fd153ccd6830ad07816e7d1bc421c89af27b46f43bdaaf",
+    "status": "PASS",
+    "wal_dual_auditor_v5_records": 4,
+    "wal_dual_auditor_v5_status": "OK",
+    "yosys_formal_equiv_fsm_proven": "70/70",
+    "yosys_formal_equiv_mac_proven": "33/33",
+    "yosys_fsm_mul_cells": 0,
+    "yosys_fsm_total_cells": 351,
+    "yosys_mac_mul_cells": 0,
+    "yosys_mac_total_cells": 1464
+  },
+  "gate_4cd_physical_host_kit": {
+    "direct_libsavce_core_linkage": true,
+    "gate4c_wal_dual_auditor_v5_records": 6,
+    "gate4c_wal_dual_auditor_v5_status": "OK",
+    "gate4d_bash_n_pass": true,
+    "gate4d_dry_run_pass": true,
+    "runbook_zero_grand_theatrics": true,
+    "status": "PASS",
+    "three_isa_parity_digest": "06625dc29addbcb6c3d41b4352012c578971a1e836b7c810b7cda5827e9c7e60"
+  },
+  "pinned_files": {
+    "gate4a_seccomp_sandbox/Makefile": {
+      "sha256": "0f64bc81ff9dcc32f1c5f2f7aa504f6298924cb69fb4a40575a50a2f121366b8",
+      "size_bytes": 4164
+    },
+    "gate4a_seccomp_sandbox/bin/aarch64/libplugin_benign_ternary.so": {
+      "sha256": "0dea79127be63ef867d7af7bca7fefdb2293aac2fc0b2c32e0030f108039278f",
+      "size_bytes": 69400
+    },
+    "gate4a_seccomp_sandbox/bin/aarch64/libplugin_hostile_escape.so": {
+      "sha256": "b60bdcdf6a176269f68de1d8e3bf2937933e44388708371b80cdc87f1b75c4b2",
+      "size_bytes": 69944
+    },
+    "gate4a_seccomp_sandbox/bin/aarch64/savce_sandbox_host": {
+      "sha256": "ea2d06daab4837c3761f872289f12c307a14c3a89787c2630252f2daed04bb04",
+      "size_bytes": 73336
+    },
+    "gate4a_seccomp_sandbox/bin/riscv64/libplugin_benign_ternary.so": {
+      "sha256": "2e44c55d41b140a144ca5b36ae92504e646ccdc6782d514a23e235bcb1fad828",
+      "size_bytes": 7360
+    },
+    "gate4a_seccomp_sandbox/bin/riscv64/libplugin_hostile_escape.so": {
+      "sha256": "fe7cb3dbf056e5fc9df7e601b200dea11a5443c5620f36936c13b35d6d1d00b5",
+      "size_bytes": 7848
+    },
+    "gate4a_seccomp_sandbox/bin/riscv64/savce_sandbox_host": {
+      "sha256": "34cc539d69d4c20aec9f3ba4ec041e48f7b1e6a25527366498711975f603fe22",
+      "size_bytes": 23616
+    },
+    "gate4a_seccomp_sandbox/bin/savce_sandbox_host": {
+      "sha256": "3f982073c9d609bfe583d32782bfd029791592c895c73ea41aaf6af5ee0f241c",
+      "size_bytes": 30832
+    },
+    "gate4a_seccomp_sandbox/build/libplugin_benign_ternary.so": {
+      "sha256": "1562d3d8a013aa414a80c8efc547332bd1a16b33e71cb23cb3a170408e23d4ec",
+      "size_bytes": 15264
+    },
+    "gate4a_seccomp_sandbox/build/libplugin_hostile_escape.so": {
+      "sha256": "81dfe561c9c6051e758940793d9fdcb40b6abc316dd68c4f8e9b3fb5bd79e966",
+      "size_bytes": 15664
+    },
+    "gate4a_seccomp_sandbox/build/plugin_benign_ternary.o": {
+      "sha256": "5b138912bebaa408b4249a9810c204c48730ec6f300c5e9710e2e9778be98801",
+      "size_bytes": 2240
+    },
+    "gate4a_seccomp_sandbox/build/plugin_benign_ternary_aarch64.o": {
+      "sha256": "0fa9512145a31d33a11d957434ba047a835601af356db69148d8b67d7b1746e4",
+      "size_bytes": 2272
+    },
+    "gate4a_seccomp_sandbox/build/plugin_benign_ternary_riscv64.o": {
+      "sha256": "49575a24f0f8880baa78086dcb9ed16d477e534fc959d0f577c8e89ac5ccb9f2",
+      "size_bytes": 2856
+    },
+    "gate4a_seccomp_sandbox/build/plugin_hostile_escape.o": {
+      "sha256": "ff25f6eaca9de61eca5f28ff34a5a86e8ec0fc761f4efcd232f702fbb8d259c3",
+      "size_bytes": 2184
+    },
+    "gate4a_seccomp_sandbox/build/plugin_hostile_escape_aarch64.o": {
+      "sha256": "3f1ea3085f9ee1bea9ca0a1011e30688a95519f0abd4064a460c42b118263b59",
+      "size_bytes": 2496
+    },
+    "gate4a_seccomp_sandbox/build/plugin_hostile_escape_riscv64.o": {
+      "sha256": "8e49ea4e6c47d791279a286648762af004ec4e409ef843ce089e7437fbc5a17a",
+      "size_bytes": 3488
+    },
+    "gate4a_seccomp_sandbox/build/savce_sandbox_host.o": {
+      "sha256": "529600e1af3f181323a2193a0622ab22cc11c10b50773b16ba6fdc5e7b40cc48",
+      "size_bytes": 12752
+    },
+    "gate4a_seccomp_sandbox/build/savce_sandbox_host_aarch64.o": {
+      "sha256": "093bad6e2a8d91875a1cabe483ec376ec225ca630cf0be2b211b0b683a6934b6",
+      "size_bytes": 12824
+    },
+    "gate4a_seccomp_sandbox/build/savce_sandbox_host_riscv64.o": {
+      "sha256": "4f09c4dd76c8a72c2112223bce1cde60f47af6a281366986473ecf723d3525ac",
+      "size_bytes": 24024
+    },
+    "gate4a_seccomp_sandbox/gate4a_receipt.json": {
+      "sha256": "74b709f61ac7e92b7dee7aab6f798108b00c56d7bef3486200bfa2416537b664",
+      "size_bytes": 7900
+    },
+    "gate4a_seccomp_sandbox/gate4a_seccomp.wal": {
+      "sha256": "e7a8b398bfee35e895caff4422047f70c4927dd8f74d80c7ad8ea3bd64f7ea6f",
+      "size_bytes": 640
+    },
+    "gate4a_seccomp_sandbox/include/savce_plugin_abi.h": {
+      "sha256": "8262be5ef4ddec9b632c9bf779d35fdc2359ca109638d87a929e6774a8492815",
+      "size_bytes": 2814
+    },
+    "gate4a_seccomp_sandbox/src/plugin_benign_ternary.c": {
+      "sha256": "387e7457f134546d756edbec26a4baa2b0fa93f186fcba910a0e2aea355b7d88",
+      "size_bytes": 1333
+    },
+    "gate4a_seccomp_sandbox/src/plugin_hostile_escape.c": {
+      "sha256": "7402c760eab50347e37b18ec185187126017aabeccea41792d11fde460bdd9b4",
+      "size_bytes": 1967
+    },
+    "gate4a_seccomp_sandbox/src/savce_sandbox_host.c": {
+      "sha256": "27bedd4e7c08f4dbc4d5c4620731f67466e122fb312fd125e01dc29f574d6003",
+      "size_bytes": 16699
+    },
+    "gate4b_rtl_yosys/bin/rtl_c_oracle": {
+      "sha256": "bc6c9733cf068f012f22304ce4ab7e616d50ea24f9cf68a5ec67dc0cc136c49a",
+      "size_bytes": 34680
+    },
+    "gate4b_rtl_yosys/build/expected_outputs.hex": {
+      "sha256": "4360ee6adf8afd050bfadfc9f1b501ba8b86fcb1bf617f0e42a5afddb4c98e42",
+      "size_bytes": 5888
+    },
+    "gate4b_rtl_yosys/build/fsm_vectors.hex": {
+      "sha256": "c2071f9b9c3b6afa697eeb4ed4fc0757d05137f954a79f1164820df4fb9865a8",
+      "size_bytes": 8448
+    },
+    "gate4b_rtl_yosys/build/gate_sim_outputs.hex": {
+      "sha256": "4360ee6adf8afd050bfadfc9f1b501ba8b86fcb1bf617f0e42a5afddb4c98e42",
+      "size_bytes": 5888
+    },
+    "gate4b_rtl_yosys/build/rtl_sim_outputs.hex": {
+      "sha256": "4360ee6adf8afd050bfadfc9f1b501ba8b86fcb1bf617f0e42a5afddb4c98e42",
+      "size_bytes": 5888
+    },
+    "gate4b_rtl_yosys/build/savce_effect_gate_fsm_netlist.v": {
+      "sha256": "40eb5ce6e1b22c62ec649ac0a87a5d1b954d9a02a621d2ede1b4914db4aed839",
+      "size_bytes": 22482
+    },
+    "gate4b_rtl_yosys/build/savce_effect_gate_fsm_stat.json": {
+      "sha256": "a6e8dc0c3793ae64041182ddd40b7a2489577a65ecd05669d77ca0fdec05a9f3",
+      "size_bytes": 1359
+    },
+    "gate4b_rtl_yosys/build/savce_ternary_mac_netlist.v": {
+      "sha256": "374c9add4c2a85d9c7a02bc071a1f38ca6e4886fd275eadfd855c4f58366181c",
+      "size_bytes": 82259
+    },
+    "gate4b_rtl_yosys/build/savce_ternary_mac_stat.json": {
+      "sha256": "bb5e2bbd6f5c1d8afbb59648af111832927c75f24b34d32a43f9eb7332bdede5",
+      "size_bytes": 1475
+    },
+    "gate4b_rtl_yosys/build/sim_outputs.hex": {
+      "sha256": "4360ee6adf8afd050bfadfc9f1b501ba8b86fcb1bf617f0e42a5afddb4c98e42",
+      "size_bytes": 5888
+    },
+    "gate4b_rtl_yosys/build/tb_savce_core.vvp": {
+      "sha256": "03b9d36b01950950c339a0f6764d2dd20a78aa82a678a640c9e7d5095498abfe",
+      "size_bytes": 39884
+    },
+    "gate4b_rtl_yosys/build/tb_savce_gate_level.vvp": {
+      "sha256": "63c4b2a48a18d8502c8d2d76b1c53e10a4b11b7e284f3dc97a8b74d7765e9c69",
+      "size_bytes": 752426
+    },
+    "gate4b_rtl_yosys/build/ternary_vectors.hex": {
+      "sha256": "130fd3a3cda0d3053103ce330ed02a5a09be7e6cd2327f81d75f91e2a3f40fc7",
+      "size_bytes": 12544
+    },
+    "gate4b_rtl_yosys/build/wal_verify.json": {
+      "sha256": "1c90708d1048e33eb2f96fcd8baa294340e7ef26938be50390009b5b4be38738",
+      "size_bytes": 464
+    },
+    "gate4b_rtl_yosys/build/yosys_synth_equiv.log": {
+      "sha256": "c83aaa8c140631cd99fadef49f4b74abfade984a9631180eb1bed9f9fd083d48",
+      "size_bytes": 91354
+    },
+    "gate4b_rtl_yosys/gate4b_rtl.wal": {
+      "sha256": "50868683f706038b8c758fb70616c08cf87c49571e56b1847ad850ed37b31b15",
+      "size_bytes": 920
+    },
+    "gate4b_rtl_yosys/gate4b_rtl_receipt.json": {
+      "sha256": "6038b56620886ea3229564c549b5263cc6b99baeac35a1b60f18536c69cbbdf4",
+      "size_bytes": 5784
+    },
+    "gate4b_rtl_yosys/rtl/savce_effect_gate_fsm.v": {
+      "sha256": "ae9de590f276074f4475e5b0f6b7b26caf562793793e3409a2b2fe8364ba9eda",
+      "size_bytes": 4581
+    },
+    "gate4b_rtl_yosys/rtl/savce_ternary_mac.v": {
+      "sha256": "ea50c0252db35589ee821f33ffa9def8fc1319ec1d3e23c4bd68e871fc39dd35",
+      "size_bytes": 3582
+    },
+    "gate4b_rtl_yosys/scripts/synth_and_equiv.ys": {
+      "sha256": "fc72f57663ba010c1eeedf80b6f2ad8000aedcf27463de88170f9b3f1e4a18d1",
+      "size_bytes": 2267
+    },
+    "gate4b_rtl_yosys/src/rtl_c_oracle.c": {
+      "sha256": "3597be500b55781f70962989d52bd166d4c0d2fa777e0bbb3c82f82fd6b3709d",
+      "size_bytes": 30761
+    },
+    "gate4b_rtl_yosys/tb/tb_savce_core.v": {
+      "sha256": "6a87ce3ce10ca63ad81c36b60ecda55c53e139cf01ebc5a078c29ad0db911546",
+      "size_bytes": 6359
+    },
+    "gate4cd_physical_host_kit/GATE4_EXTERNAL_HOST_RUNBOOK.md": {
+      "sha256": "4addd958407345d5e1ef8258e6e7388d90315b3d16dc5de889381d51b8efb033",
+      "size_bytes": 7787
+    },
+    "gate4cd_physical_host_kit/gate4cd_kit_receipt.json": {
+      "sha256": "4b778c14cffb214e861be06b0e8c110aac7b4caf7566f37f14acd9a2eeadfd0e",
+      "size_bytes": 13857
+    },
+    "gate4cd_physical_host_kit/multihost_netem_chaos/gate4d_netem_plan_dryrun.json": {
+      "sha256": "7b0f43295eebafe5223a3edf9e6f098b9b792eb04c402ffd78c514a4a4fb11ef",
+      "size_bytes": 2694
+    },
+    "gate4cd_physical_host_kit/multihost_netem_chaos/run_gate4d_netem_chaos.sh": {
+      "sha256": "4d8ddc406e6b17c8dd133f9fcaa8d166e30fba6ab73b024de874633b25c69050",
+      "size_bytes": 11392
+    },
+    "gate4cd_physical_host_kit/native_isa_bench/Makefile": {
+      "sha256": "70ccf76abe433f2b6723d068dc240ca2cbe1607ba17ed003dc65b326f73ddd4e",
+      "size_bytes": 1700
+    },
+    "gate4cd_physical_host_kit/native_isa_bench/bin/savce_native_hw_verify_aarch64": {
+      "sha256": "e36f3a66b9c2034fca71b8d7714b4b526a3c8f59efd881c9fd2894c413bcdecf",
+      "size_bytes": 706256
+    },
+    "gate4cd_physical_host_kit/native_isa_bench/bin/savce_native_hw_verify_riscv64": {
+      "sha256": "d997eb3d5350c007db25eb46b3559cb09136b90bf8ba432095e95e80b1e8b1d4",
+      "size_bytes": 526464
+    },
+    "gate4cd_physical_host_kit/native_isa_bench/bin/savce_native_hw_verify_x86_64": {
+      "sha256": "34fa2c38b23128da7b2f1c59aea2069cc54d6fac55edf86b5877fc3246bcf717",
+      "size_bytes": 35712
+    },
+    "gate4cd_physical_host_kit/native_isa_bench/build/savce_native_hw_verify_aarch64.o": {
+      "sha256": "ada6ca558dd8b2de8f90093b895b07e1269b8ee128b8c28ea78a780a60b9649c",
+      "size_bytes": 24528
+    },
+    "gate4cd_physical_host_kit/native_isa_bench/build/savce_native_hw_verify_riscv64.o": {
+      "sha256": "d4ee55ad6678a451fd1d708978590dd7740c1fe48a227e455601865c7ac3bd29",
+      "size_bytes": 52576
+    },
+    "gate4cd_physical_host_kit/native_isa_bench/build/savce_native_hw_verify_x86_64.o": {
+      "sha256": "ff6286734b4f4011a7bfb42328b9ff8d8066ce5cde6fce3dd02ed7fd7b82bb0c",
+      "size_bytes": 24384
+    },
+    "gate4cd_physical_host_kit/native_isa_bench/gate4c_dual_auditor_verify.json": {
+      "sha256": "31fa60caa6d05e613adc163753faed5dabd523f77c36fb32c10f0649ef1b00e0",
+      "size_bytes": 474
+    },
+    "gate4cd_physical_host_kit/native_isa_bench/gate4c_native_parity.wal": {
+      "sha256": "76ee2057feba97e31a384346707894b301fdb78ec78c645ca863fe282870ae78",
+      "size_bytes": 2712
+    },
+    "gate4cd_physical_host_kit/native_isa_bench/gate4c_run_aarch64.json": {
+      "sha256": "16e8025a95b4b707b755fc709c2d3279816be9ef3ddd5711a7d03e677a2f192f",
+      "size_bytes": 1903
+    },
+    "gate4cd_physical_host_kit/native_isa_bench/gate4c_run_riscv64.json": {
+      "sha256": "b0212f69756097553966e5b42aa0996383cb4be01776c33fd296cb916338fa20",
+      "size_bytes": 1901
+    },
+    "gate4cd_physical_host_kit/native_isa_bench/gate4c_run_x86_64.json": {
+      "sha256": "cf2bbe42dee129f5e0981fac2646e22282a7a696e246bfacf8be25c5f07b3093",
+      "size_bytes": 1864
+    },
+    "gate4cd_physical_host_kit/native_isa_bench/src/savce_native_hw_verify.c": {
+      "sha256": "8b3082332f7f4bbbe60afe8e5b21b6efbd9723e458094e402b4a9fad44cb605c",
+      "size_bytes": 27276
+    }
+  },
+  "receipts_verified": {
+    "gate4a_seccomp_sandbox/gate4a_receipt.json": {
+      "ast_floats": 0,
+      "contains_float": false,
+      "file_sha256_matches": 14,
+      "timestamped_rerun_deltas": [
+        "gate4a_seccomp.wal"
+      ]
+    },
+    "gate4b_rtl_yosys/gate4b_rtl_receipt.json": {
+      "ast_floats": 0,
+      "contains_float": false,
+      "file_sha256_matches": 12,
+      "timestamped_rerun_deltas": []
+    },
+    "gate4cd_physical_host_kit/gate4cd_kit_receipt.json": {
+      "ast_floats": 0,
+      "contains_float": false,
+      "file_sha256_matches": 7,
+      "timestamped_rerun_deltas": [
+        "gate4c_native_parity.wal",
+        "gate4d_netem_plan_dryrun.json"
+      ]
+    },
+    "gate4cd_physical_host_kit/multihost_netem_chaos/gate4d_netem_plan_dryrun.json": {
+      "ast_floats": 0,
+      "contains_float": false,
+      "file_sha256_matches": 0,
+      "timestamped_rerun_deltas": []
+    }
+  },
+  "root_dir": "/tmp/savce_gate4_hw_kit",
+  "totals": {
+    "elf_binaries_and_shared_objects": 13,
+    "native_object_files_o": 12,
+    "pinned_files": 64,
+    "wal_files_verified_via_dual_auditor_v5": 3
+  },
+  "verdict": "GATE4_KIT_CERTIFIED_PASS"
+}

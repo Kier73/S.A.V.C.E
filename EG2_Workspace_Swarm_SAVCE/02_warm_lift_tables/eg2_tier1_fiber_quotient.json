@@ -1,0 +1,93 @@
+{
+  "schema": "eg2.swarm.tier1-fiber-quotient/1.0",
+  "generated_utc": "2026-12-10T20:50:00Z",
+  "canonicalization_rules": [
+    {
+      "id": "FQ-01",
+      "name": "strip_email_reply_headers",
+      "pattern": "^(Re:|Fwd:|FW:)\\s*",
+      "flags": "gi"
+    },
+    {
+      "id": "FQ-02",
+      "name": "collapse_whitespace",
+      "pattern": "\\s+",
+      "replacement": " "
+    },
+    {
+      "id": "FQ-03",
+      "name": "normalize_iso_dates",
+      "pattern": "\\b20\\d{2}-\\d{2}-\\d{2}\\b",
+      "replacement": "<DATE>"
+    },
+    {
+      "id": "FQ-04",
+      "name": "normalize_uuid_hex",
+      "pattern": "\\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\b",
+      "replacement": "<UUID>"
+    },
+    {
+      "id": "FQ-05",
+      "name": "normalize_ticket_ids",
+      "pattern": "\\b[A-Z]{2,6}-\\d{3,6}\\b",
+      "replacement": "<TICKET>"
+    },
+    {
+      "id": "FQ-06",
+      "name": "lowercase_trim",
+      "op": "toLowerCase_trim"
+    }
+  ],
+  "fiber_classes": [
+    {
+      "class_id": "FC_MEETING_NOTES",
+      "keywords": [
+        "standup",
+        "agenda",
+        "action items",
+        "minutes",
+        "sync"
+      ]
+    },
+    {
+      "class_id": "FC_GCPU_PACKET",
+      "keywords": [
+        "begin g-cpu packet",
+        "gcpu",
+        "filevisor",
+        "rns"
+      ]
+    },
+    {
+      "class_id": "FC_VL_RESEARCH",
+      "keywords": [
+        "virtual layer",
+        "koopman",
+        "hankel",
+        "sheaf",
+        "mrl",
+        "lora"
+      ]
+    },
+    {
+      "class_id": "FC_STATUS_REPORT",
+      "keywords": [
+        "weekly update",
+        "quarterly",
+        "milestone",
+        "roadmap",
+        "kpi"
+      ]
+    },
+    {
+      "class_id": "FC_BILLING_OPS",
+      "keywords": [
+        "invoice",
+        "receipt",
+        "subscription",
+        "quota",
+        "billing"
+      ]
+    }
+  ]
+}

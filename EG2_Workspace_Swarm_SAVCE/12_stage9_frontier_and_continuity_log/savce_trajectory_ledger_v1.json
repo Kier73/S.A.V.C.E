@@ -1,0 +1,666 @@
+{
+  "schema": "SAVCE_TRAJECTORY_LEDGER_V1",
+  "date": "2026-12-10",
+  "program": "E-CPU x R-CPU x EG2-Swarm (SAVCE Stages 1 to 8 Continuity & Trajectory Audit)",
+  "contains_float": false,
+  "scaling_conventions": {
+    "ratio_x100": "ratio multiplied by 100 (e.g. 2778 = 27.78x)",
+    "ratio_x1000": "ratio multiplied by 1000 (e.g. 2812 = 2.812x)",
+    "bps": "basis points (10000 = 100.00%)",
+    "ppm": "parts per million (1000000 = 100.0000%)",
+    "milli_gops_s": "Gops/s multiplied by 1000 (1 MAC = 2 ops)",
+    "latency_us_x100": "microseconds multiplied by 100",
+    "mib_per_s_x1000": "MiB/s multiplied by 1000"
+  },
+  "host_silicon": {
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8481C",
+    "microarchitecture": "Sapphire Rapids (Golden Cove)",
+    "vcpus": 2,
+    "ram_mib": 7987,
+    "l1d_kib": 48,
+    "l2_kib": 2048,
+    "l3_kib": 107520,
+    "isa_extensions": [
+      "AVX-512F",
+      "AVX-512BW",
+      "AVX-512VL",
+      "AVX-512VNNI",
+      "AVX-512VPOPCNTQ",
+      "AVX-512BITALG",
+      "GFNI",
+      "SHA-NI",
+      "MOVDIR64B"
+    ]
+  },
+  "primary_continuity_sources": {
+    "master_index_doc": {
+      "title": "00_SAVCE_Master_Index_and_Continuity_Log",
+      "drive_url": "https://docs.google.com/document/d/1hGXeSwteIxio1GDS-jlZiJl00aLFCSiKHdWOjiCdt8I/edit"
+    },
+    "eg2_workspace_swarm_root": {
+      "title": "EG2_Workspace_Swarm",
+      "drive_url": "https://drive.google.com/drive/folders/1C-IIg3NzLmgqHZz7q_gJPVVLwCwcubM1",
+      "foundation_folders": [
+        {
+          "name": "00_specs",
+          "url": "https://drive.google.com/drive/folders/17oDXnvSA0CpDYVM0MUJVDp-ktvbyF0sO"
+        },
+        {
+          "name": "01_cold_shards",
+          "url": "https://drive.google.com/drive/folders/1xWwxSidbdVLLBTJ4XY1QsfhDTVm80rQo"
+        },
+        {
+          "name": "02_warm_lift_tables",
+          "url": "https://drive.google.com/drive/folders/1P-DwWDmlhi_1-sR-vOsicDivrYx9jM63"
+        },
+        {
+          "name": "03_agent_mailboxes",
+          "url": "https://drive.google.com/drive/folders/1rFht5nC-9zIVobnJ6wx_K5vo0yZdsSoi"
+        },
+        {
+          "name": "04_apps_script_runtime",
+          "url": "https://drive.google.com/drive/folders/1c74pjRJJqASARsWCfzprZOT6L6zksZ_F"
+        },
+        {
+          "name": "05_remote_computer_runtime",
+          "url": "https://drive.google.com/drive/folders/1Ml-tgKELwpwtXBGQLvJq938x0QbjFfLj"
+        },
+        {
+          "name": "06_breakthrough_v2",
+          "url": "https://drive.google.com/drive/folders/1Ik8USLn_a5_o765fA_9h0aA6ddoo_wA0"
+        }
+      ],
+      "stage_archive_folders": [
+        {
+          "stages": "Stages 3-4",
+          "name": "07_stage3_stage4_coupled_v3",
+          "url": "https://drive.google.com/drive/folders/1ZylzmslNkI7wYce46aapFLDO1dlAmwAW"
+        },
+        {
+          "stages": "Stage 5",
+          "name": "08_stage5_subms_ecosystem_por",
+          "url": "https://drive.google.com/drive/folders/1uuaC01Qp4Ur3gjHzga5eteTJHHKWjf2Q"
+        },
+        {
+          "stages": "Stage 6",
+          "name": "09_stage6_frontier_production",
+          "url": "https://drive.google.com/drive/folders/19MPZ1Zlrh844g11QHMzeLkCKcQW9v8-_"
+        },
+        {
+          "stages": "Stage 7",
+          "name": "10_stage7_unified_fabric",
+          "url": "https://drive.google.com/drive/folders/1XxIe9MDsa3tDsalElKGFcG-tPtqNQGHc"
+        },
+        {
+          "stages": "Stage 8",
+          "name": "11_stage8_bottleneck_innovations",
+          "url": "https://drive.google.com/drive/folders/1ikZ3EXeArUekIqos2WIPU9DNpQG5xjZo"
+        }
+      ]
+    }
+  },
+  "stages": [
+    {
+      "stage_id": "Stage 1",
+      "name": "R-CPU Silicon Zero-Float AVX-512 & Microarchitectural Sheaf Probe",
+      "date": "2026-12-10",
+      "verdict": "ALL_STAGE1_GATES_PASSED",
+      "local_receipt_path": "/tmp/rcpu_stage1/stage1_report.json",
+      "archive_folder_name": null,
+      "archive_folder_url": null,
+      "mission": "Lower R-CPU algebraic kernels (Q30 S3 equator guard, Spin(4)/2I^3/K4 holonomy, multiplier-free PG(5,F2) prism, 5-adic VL5Q trace, Golay(24,12,8) Chase-II) to zero-float C11/AVX-512 silicon and validate cross-core zero-shared-RAM microarchitectural sensing.",
+      "core_architectural_leap": "First zero-float C11/AVX-512 R-CPU kernel library (0 FP instructions, 0 prism multipliers) paired with cross-core cpu1->cpu0 PMU/RDTSCP cellular sheaf H^1 quarantine.",
+      "zero_float_status": {
+        "core_algebraic_receipt_contains_float": false,
+        "outer_report_contains_float": true,
+        "core_binary_fp_instructions": 0,
+        "prism_mul_operators": 0
+      },
+      "verified_metrics": {
+        "equator_guard_checks_per_sec": 2126661627,
+        "equator_guard_silent_breaches": 0,
+        "spin4_valid_states": 14400,
+        "holonomy_trials": 80000,
+        "holonomy_conflict_confusion": 0,
+        "byzantine_1shot_loc_passed": 2000,
+        "byzantine_1shot_loc_total": 2000,
+        "k4_order_swap_detected": 1000,
+        "k4_order_swap_total": 1000,
+        "pg5_prism_roundtrip_fps": 25473995,
+        "vl5q_tamper_step0_refused": 1500,
+        "vl5q_tamper_total": 1500,
+        "golay24_blocks_per_sec": 1040459,
+        "shared_ram_bytes": 0,
+        "preemption_trap_refused_k3_unknown": 10
+      }
+    },
+    {
+      "stage_id": "Stage 2",
+      "name": "E-CPU Authority, mTLS 1.3 Lineage Quorum, VL64 Roofline & SAB-002 Router",
+      "date": "2026-12-10",
+      "verdict": "ALL_GATES_PASSED",
+      "local_receipt_path": "/tmp/ecpu_stage2/stage2_report.json",
+      "archive_folder_name": null,
+      "archive_folder_url": null,
+      "mission": "Prove E-CPU control-plane authority: non-collapsible observation lifecycle, TLS 1.3 Ed25519 mTLS 2-of-3 recovery lineage quorum under SIGKILL, VL64 io_uring/mmap roofline, SAB-002 compute-shift router, and atomic SQLite/CPU context backend.",
+      "core_architectural_leap": "Zero-mutation quorum conflict refusal, SIGKILL-resilient generation monotonicity, and 61,822x data-movement reduction via AF_UNIX compute-shift routing.",
+      "zero_float_status": {
+        "core_algebraic_receipt_contains_float": false,
+        "outer_report_contains_float": true,
+        "core_binary_fp_instructions": 0,
+        "note": "Python telemetry wrapper emitted floating-point latency summaries prior to Stage 3 strict integer-only receipt mandate."
+      },
+      "verified_metrics": {
+        "native_cpu_context_commits_per_sec": 26960,
+        "native_cpu_context_p50_us_x100": 3170,
+        "fairy_gemv_rpc_p50_us_x100": 7900,
+        "turboquant_search_rpc_p50_us_x100": 9210,
+        "data_movement_reduction_vs_128m_x10": 618221,
+        "sab002_slice_16mib_speedup_x100": 292523,
+        "fanin_16sender_ingress_reduction_x": 8,
+        "owner_sigkill_verified": true,
+        "quorum_loss_fail_closed": true
+      }
+    },
+    {
+      "stage_id": "Stage 3",
+      "name": "Coupled E-CPU x R-CPU x EG2-Swarm Closed-Loop v3",
+      "date": "2026-12-10",
+      "verdict": "CERTIFIED_PASS",
+      "local_receipt_path": "/tmp/stage3_coupled/closed_loop_v3_report.json",
+      "certification_sha256": "18f08a1966ec478ce4fd1a2b256050f53072f9227513d20a4d22b4ef495497e5",
+      "archive_folder_name": "07_stage3_stage4_coupled_v3",
+      "archive_folder_url": "https://drive.google.com/drive/folders/1ZylzmslNkI7wYce46aapFLDO1dlAmwAW",
+      "mission": "Couple R-CPU producer, E-CPU consumer, EG2 FairyFuse/TurboQuant, MOVDIR64B 192B SHM ring, TLS 1.3 mTLS quorum, and WAL fsync across 10,000 live ticks spanning 4 dynamic regimes (stationary, drift/escalation, Byzantine/SIGKILL failover, acoustic/VL1 recovery).",
+      "core_architectural_leap": "First end-to-end closed-loop fusion of all three substrates with strict zero-float receipts (contains_float == False), dynamic d=128->d=512 escalation in 5 ticks, and 0 dropped frames.",
+      "zero_float_status": {
+        "receipt_contains_float": false,
+        "core_binary_fp_instructions": 0
+      },
+      "verified_metrics": {
+        "e2e_ticks_per_sec": 22279,
+        "producer_ticks_per_sec": 24168,
+        "ring192_pop_p50_ns": 18425,
+        "wal_commits": 9925,
+        "wal_refusals": 75,
+        "cusum_false_alarms": 0,
+        "escalation_lag_ticks": 5,
+        "forged_ed25519_rejected": 20,
+        "k5_1edge_healed": 50,
+        "k5_2edge_collusion_refused": 25,
+        "k5_2edge_istar_rollbacks_exact": 25,
+        "k5_rogue_vertex_isolated": 25,
+        "k5_split_brain_refused": 25,
+        "bundled_artifacts": 36
+      }
+    },
+    {
+      "stage_id": "Stage 4",
+      "name": "Adversarial Falsification Suite & Zero-Dependency C99 Dual-Auditor",
+      "date": "2026-12-10",
+      "verdict": "CERTIFIED_PASS",
+      "local_receipt_path": "/tmp/stage3_coupled/stage4_falsification_report.json",
+      "certification_sha256": "18f08a1966ec478ce4fd1a2b256050f53072f9227513d20a4d22b4ef495497e5",
+      "archive_folder_name": "07_stage3_stage4_coupled_v3",
+      "archive_folder_url": "https://drive.google.com/drive/folders/1ZylzmslNkI7wYce46aapFLDO1dlAmwAW",
+      "mission": "Subject the coupled v3 stack to 7 adversarial falsification tests (frame DoS, cert/key 0600/0700 permissions, tamper/replay, independent C99 WAL + I* reverse-rollback audit).",
+      "core_architectural_leap": "Standalone zero-dependency dual_auditor_c99 (0 FP ops) independently verifying SHA-256 chain + full reverse I* holonomy rollback to identity.",
+      "zero_float_status": {
+        "receipt_contains_float": false,
+        "core_binary_fp_instructions": 0
+      },
+      "verified_metrics": {
+        "falsification_tests_passed": 7,
+        "falsification_tests_total": 7,
+        "c99_entries_verified": 9925,
+        "c99_mismatches": 0,
+        "c99_fp_instructions": 0,
+        "oversized_dos_frames_rejected": 3
+      }
+    },
+    {
+      "stage_id": "Stage 5",
+      "name": "Sub-Millisecond Silicon Breakthrough, Ecosystem Integration & Semantic PoR",
+      "date": "2026-12-10",
+      "verdict": "STAGE5_CERTIFIED_PASS",
+      "local_receipt_path": "/tmp/stage5_breakthrough/stage5_master_evidence.json",
+      "certification_sha256": "b41aeb349008f368e8675cd6cd0fac0f5b26240843757da496dee34e7a148bfc",
+      "archive_folder_name": "08_stage5_subms_ecosystem_por",
+      "archive_folder_url": "https://drive.google.com/drive/folders/1uuaC01Qp4Ur3gjHzga5eteTJHHKWjf2Q",
+      "mission": "Eliminate the Stage 3 SHA-NI AVX-to-SSE stall, integrate zero-float Q16.16 Kuramoto + VL1-MailCPU + SheafProof-VL/VLD, and execute live coupled semantic Proof-of-Retrieval (3,072 chunks).",
+      "core_architectural_leap": "_mm256_zeroupper() cut 192B SHA-NI verify 48.4x (17,147 ns -> 354 ns) and E2E p50 latency 501.2x (10.19 ms -> 20.33 us); 2-bit outlier-peeled TurboQuant lifted Recall@10 +79.30 pp (2.60% -> 81.90%) at 6,607 QPS.",
+      "zero_float_status": {
+        "receipt_contains_float": false,
+        "core_binary_fp_instructions": 0
+      },
+      "verified_metrics": {
+        "verify_frame_ns_before": 17147,
+        "verify_frame_ns_after": 354,
+        "verify_speedup_x1000": 48437,
+        "spsc_verified_fps_before": 55750,
+        "spsc_verified_fps_after": 1719814,
+        "spsc_speedup_x1000": 30848,
+        "e2e_p50_ns_strict_fsync": 20334,
+        "e2e_p50_latency_reduction_x1000": 501177,
+        "full_wall_ticks_per_sec": 41206,
+        "dataplane_ticks_per_sec": 42783,
+        "kuramoto_q16_iters_per_sec": 542946,
+        "kuramoto_bulk_parity_ppm": 999995,
+        "por_corpus_chunks": 3072,
+        "por_qps_pipeline": 6607,
+        "por_p50_us": 143,
+        "recall_at_10_1bit_bps": 260,
+        "recall_at_10_2bit_peeled_bps": 8190,
+        "c99_total_entries_verified": 20950,
+        "c99_mismatches": 0,
+        "pinned_artifacts": 54
+      }
+    },
+    {
+      "stage_id": "Stage 6",
+      "name": "Zero-Python C11 Engine, 16k-Chunk Live PoR Service & 5-Process Byzantine K5 Swarm",
+      "date": "2026-12-10",
+      "verdict": "STAGE6_CERTIFIED_PASS",
+      "local_receipt_path": "/tmp/stage6_frontier/stage6_master_evidence.json",
+      "certification_sha256": "1b6a3c070d8248721fcf4d4242d9af39506ce391d817ed7ac3aa2351f900c2f8",
+      "archive_folder_name": "09_stage6_frontier_production",
+      "archive_folder_url": "https://drive.google.com/drive/folders/19MPZ1Zlrh844g11QHMzeLkCKcQW9v8-_",
+      "mission": "Remove Python from the hot dataplane with a pure C11 engine + native SHA-NI Merkle VL1 crypto, deploy a real 16,384-chunk multi-repo PoR service, run a 5-OS-process Byzantine K5 swarm, and unify formal verification into dual_auditor_c99_v2.",
+      "core_architectural_leap": "Pure C11 engine hits 364,994 ticks/s with strict fdatasync(1); 256-leaf Merkle VL1 achieves 736 ns/receipt (11,032x speedup, 830,707 receipts/s); dual_auditor_c99_v2 unifies WAL + I* + 5-adic SheafProof-VL + VLD quorum in one libc-only binary.",
+      "zero_float_status": {
+        "receipt_contains_float": false,
+        "core_binary_fp_instructions": 0,
+        "scoped_exception_note": "libpor_engine_v6.so retains 10 FP32 top-k compare instructions on the EG2 comparison path while its Q16/R-CPU bridge has 0 FP instructions."
+      },
+      "verified_metrics": {
+        "strict_fdatasync1_ticks_per_sec": 364994,
+        "fdatasync64_ticks_per_sec": 364279,
+        "producer_compute_p50_ns": 1971,
+        "e2e_min_ns": 4688,
+        "vl1_single_sign_ns": 40379,
+        "vl1_merkle256_amortized_ns": 736,
+        "vl1_merkle256_receipts_per_sec": 830707,
+        "por_corpus_chunks": 16384,
+        "por_sustained_qps": 5089,
+        "por_e2e_p50_us": 349,
+        "por_recall_at_10_2bit_bps": 8750,
+        "por_tamper_rejected": 20,
+        "k5_swarm_processes": 5,
+        "k5_swarm_rounds": 500,
+        "k5_swarm_round_p50_us": 7356,
+        "k5_swarm_mailcpu_messages": 9800,
+        "k5_swarm_ifs_equivocations_rejected": 400,
+        "k5_swarm_istar_rollbacks_exact": 500,
+        "c99_v2_total_entries_verified": 203670,
+        "c99_v2_mismatches": 0,
+        "c99_v2_tamper_categories_rejected": 6,
+        "pinned_artifacts": 44
+      }
+    },
+    {
+      "stage_id": "Stage 7",
+      "name": "Unified Fabric: 5-Node Byzantine PoR Cluster, L2 Compute-in-Path & Zero-Shared-RAM Golay Genome",
+      "date": "2026-12-10",
+      "verdict": "STAGE7_CERTIFIED_PASS",
+      "local_receipt_path": "/tmp/stage7_unified_cluster/stage7_master_evidence.json",
+      "certification_sha256": "b77d9fb78c9aac4a38e1b5ff13e64c59d9a9c1466f5c01b21fce3df2c5b92fcc",
+      "archive_folder_name": "10_stage7_unified_fabric",
+      "archive_folder_url": "https://drive.google.com/drive/folders/1XxIe9MDsa3tDsalElKGFcG-tPtqNQGHc",
+      "mission": "Unify Byzantine K5 consensus with live 16k-chunk PoR across 5 OS nodes with SIGKILL catch-up, prove L2-resident Compute-in-Path cache-miss collapse via live vPMU, and close the zero-shared-RAM physical channel into a 64-hop 5-adic Proof-Sheaf Genome.",
+      "core_architectural_leap": "224.01x hardware cache-miss reduction and 102.52x dTLB-miss reduction on L2-resident ternary experts; 500 bps error-free zero-shared-RAM GFNI Golay channel compiled into a single-pass verified 64-hop 5-adic genome.",
+      "zero_float_status": {
+        "receipt_contains_float": false,
+        "core_binary_fp_instructions": 0
+      },
+      "verified_metrics": {
+        "cluster_nodes": 5,
+        "cluster_replicated_queries": 160,
+        "cluster_qps": 100,
+        "cluster_p50_us": 9275,
+        "cluster_poisoned_leaks": 0,
+        "cluster_ifs_equivocations_caught": 160,
+        "cluster_collusion_rollbacks": 40,
+        "cluster_sigkill_catchup_us": 1442,
+        "cluster_merkle_proofs_verified": 540,
+        "l2_expert_pool_kib": 512,
+        "dram_baseline_mib": 128,
+        "l2_hw_cache_miss_reduction_x100": 22401,
+        "l2_hw_dtlb_miss_reduction_x100": 10252,
+        "l2_throughput_fps": 11947,
+        "l2_throttle_detect_ticks": 3,
+        "l2_throttle_cycle_relief_x10": 155,
+        "covert_shared_ram_bytes": 0,
+        "covert_raw_bit_errors": 21,
+        "covert_post_fec_bit_errors": 0,
+        "covert_effective_error_free_bps": 500,
+        "covert_gfni_decode_ns": 20786,
+        "genome_5adic_hops": 64,
+        "genome_h1_obstructions": 0,
+        "c99_v2_total_entries_verified": 50624,
+        "c99_v2_mismatches": 0,
+        "pinned_artifacts": 37
+      }
+    },
+    {
+      "stage_id": "Stage 8",
+      "name": "Conventional Bottleneck Falsification & Hardware Innovations (Memory/MAC, BFT Fabric, Determinism/Soft-LLR)",
+      "date": "2026-12-10",
+      "verdict": "STAGE8_CERTIFIED_PASS",
+      "local_receipt_path": "/tmp/stage8_bottlenecks/stage8_master_evidence.json",
+      "certification_sha256": "84d92d0d764d428424ca3225f3e057ee9e383593d83353021bd830c9b1b0f734",
+      "archive_folder_name": "11_stage8_bottleneck_innovations",
+      "archive_folder_url": "https://drive.google.com/drive/folders/1ikZ3EXeArUekIqos2WIPU9DNpQG5xjZo",
+      "mission": "Falsify three conventional hardware walls on live Xeon 8481C silicon via three zero-float hardware innovations: VPOPCNTQ ternary GEMV, Speculative K5 MOVDIR64B SHM Fabric, and Soft-LLR Chase-II GFNI Golay + Formal Audit Roofline characterization.",
+      "core_architectural_leap": "108.31 Gops/s beyond-L3 ternary GEMV (27.78x FP32, 2.59x INT8 VNNI); 104,654 TPS sustained Byzantine K5 fabric (412x peak / 442x sustained vs BFT, 977x peak vs Stage 7.1); 100% vs 0% SIMD determinism; 1,406 bps soft-LLR zero-shared-RAM channel (2.812x Stage 7.3).",
+      "zero_float_status": {
+        "receipt_contains_float": false,
+        "core_binary_fp_instructions": 0
+      },
+      "verified_metrics": {
+        "dram_16384x3584_vpopcntq_e2e_milli_gops_s": 108309,
+        "dram_16384x3584_vpopcntq_prepacked_milli_gops_s": 110923,
+        "dram_16384x3584_vpopcntq_e2e_us_x100": 108430,
+        "dram_16384x3584_speedup_vs_fp32_x100": 2778,
+        "dram_16384x3584_speedup_vs_vnni_x100": 259,
+        "dram_16384x3584_speedup_vs_stage3_fairy_x100": 678,
+        "dram_cache_miss_reduction_vs_fp32_x100": 3076,
+        "dram_dtlb_miss_reduction_vs_fp32_x100": 9083,
+        "fidelity_cosine_bps": 9999,
+        "fidelity_top10_agreement_bps": 9750,
+        "l2_512x512_vnni_us_x100": 256,
+        "l2_512x512_vpopcntq_e2e_us_x100": 2013,
+        "bft_baseline_tps": 237,
+        "k5_fabric_peak_tps": 97782,
+        "k5_fabric_sustained_tps": 104654,
+        "k5_fabric_speedup_vs_bft_x": 412,
+        "k5_fabric_speedup_vs_stage7_1_x": 977,
+        "k5_fabric_p50_us_phase1": 525,
+        "k5_fabric_amortized_us": 10,
+        "k5_fabric_istar_rollback_ns": 34,
+        "k5_fabric_honest_wal_entries_per_node": 44000,
+        "k5_fabric_poisoned_leaks": 0,
+        "determinism_fp32_sha256_matches": 0,
+        "determinism_fp32_max_ulp_div": 6771,
+        "determinism_q16_sha256_matches": 6,
+        "determinism_total_pairs": 6,
+        "soft_golay_peak_bps": 1406,
+        "hard_golay_peak_bps": 1218,
+        "soft_vs_stage7_3_gain_x1000": 2812,
+        "soft_golay_gt3_rescued_total": 36,
+        "soft_golay_250us_residual_ber_seed2_bps": 1510,
+        "soft_golay_250us_residual_ber_seed1_bps": 3528,
+        "auditor_v2_median_entries_per_sec": 287877,
+        "auditor_v2_peak_entries_per_sec": 294950,
+        "auditor_v2_realtime_ratio_median_bps": 7887,
+        "auditor_v2_realtime_ratio_peak_bps": 8080,
+        "auditor_v2_gap_to_1x_x1000": 1267,
+        "pinned_artifacts": 41
+      }
+    }
+  ],
+  "quantitative_scaling_curves": {
+    "execution_engine_throughput_ticks_per_sec": [
+      {
+        "stage": "Stage 2 (Python/SQLite Context Backend)",
+        "throughput_ops_s": 26960,
+        "p50_latency_ns": 31700
+      },
+      {
+        "stage": "Stage 3 (Coupled Python v3 + SHM + mTLS + WAL)",
+        "throughput_ops_s": 22279,
+        "p50_latency_ns": 10190000
+      },
+      {
+        "stage": "Stage 5.1 (SHA-NI vzeroupper + Strict Fsync)",
+        "throughput_ops_s": 41206,
+        "p50_latency_ns": 20334,
+        "leap_vs_stage3_latency_x1000": 501177
+      },
+      {
+        "stage": "Stage 6.1 (Pure C11 Engine, Strict fdatasync(1))",
+        "throughput_ops_s": 364994,
+        "p50_latency_ns": 4688,
+        "leap_vs_stage5_throughput_x100": 886,
+        "leap_vs_stage3_throughput_x100": 1638
+      }
+    ],
+    "consensus_distributed_fabric_tps": [
+      {
+        "stage": "Stage 7.1 (5-Node TCP MailCPU + PoR Cluster)",
+        "tps": 100,
+        "p50_latency_us": 9275
+      },
+      {
+        "stage": "Stage 8.2 Baseline A (5-Node Conventional TCP/JSON BFT)",
+        "tps": 237,
+        "p50_latency_us": 3899
+      },
+      {
+        "stage": "Stage 8.2 Innovation #2 Phase-1 Peak (K5 MOVDIR64B SHM)",
+        "tps": 97782,
+        "p50_latency_us": 525,
+        "amortized_us": 10,
+        "leap_vs_bft_x": 412,
+        "leap_vs_stage7_1_x": 977
+      },
+      {
+        "stage": "Stage 8.2 Innovation #2 Sustained (50k Byzantine Tx)",
+        "tps": 104654,
+        "p50_latency_us": 518,
+        "leap_vs_bft_x100": 44158,
+        "leap_vs_stage7_1_x100": 104654
+      }
+    ],
+    "memory_compute_roofline_beyond_l3_16384x3584": [
+      {
+        "kernel": "FP32 AVX-512 (vfmadd231ps)",
+        "milli_gops_s": 3899,
+        "latency_us_x100": 3012033,
+        "cache_misses": 3573554,
+        "dtlb_misses": 1090,
+        "speedup_vs_fp32_x100": 100
+      },
+      {
+        "kernel": "Stage 3 FairyFuse Q16.16 Masked",
+        "milli_gops_s": 15985,
+        "latency_us_x100": 734679,
+        "cache_misses": 118551,
+        "dtlb_misses": 55,
+        "speedup_vs_fp32_x100": 410
+      },
+      {
+        "kernel": "INT8 AVX-512 VNNI (vpdpbusd)",
+        "milli_gops_s": 41811,
+        "latency_us_x100": 280877,
+        "cache_misses": 503071,
+        "dtlb_misses": 261,
+        "speedup_vs_fp32_x100": 1072
+      },
+      {
+        "kernel": "Stage 8.1 VPOPCNTQ E2E (K=16 Split, 0 FP)",
+        "milli_gops_s": 108309,
+        "latency_us_x100": 108430,
+        "cache_misses": 116163,
+        "dtlb_misses": 12,
+        "speedup_vs_fp32_x100": 2778
+      },
+      {
+        "kernel": "Stage 8.1 VPOPCNTQ Prepacked (K=16 Split, 0 FP)",
+        "milli_gops_s": 110923,
+        "latency_us_x100": 105875,
+        "cache_misses": 115916,
+        "dtlb_misses": 8,
+        "speedup_vs_fp32_x100": 2845
+      }
+    ],
+    "zero_shared_ram_physical_channel_bps": [
+      {
+        "stage": "Stage 1 (Microarchitectural Bus Contention + H1 Sheaf)",
+        "effective_error_free_bps": 0,
+        "note": "Sensing & quarantine proof only; no FEC framing yet"
+      },
+      {
+        "stage": "Stage 7.3 (Hard-Decision GFNI Golay 24,12,8)",
+        "effective_error_free_bps": 500,
+        "post_fec_ber_bps": 0,
+        "shared_ram_bytes": 0
+      },
+      {
+        "stage": "Stage 8.3 (Soft-LLR Chase-II GFNI Golay Peak @ 250us)",
+        "effective_error_free_bps": 1406,
+        "gain_vs_stage7_3_x1000": 2812,
+        "gt3_rescued_total": 36,
+        "shared_ram_bytes": 0
+      }
+    ],
+    "formal_verification_and_audit_roofline": [
+      {
+        "stage": "Stage 4 (dual_auditor_c99)",
+        "entries_verified": 9925,
+        "mismatches": 0,
+        "fp_ops": 0
+      },
+      {
+        "stage": "Stage 5 (dual_auditor_c99)",
+        "entries_verified": 20950,
+        "mismatches": 0,
+        "fp_ops": 0
+      },
+      {
+        "stage": "Stage 6 (dual_auditor_c99_v2)",
+        "entries_verified": 203670,
+        "mismatches": 0,
+        "fp_ops": 0
+      },
+      {
+        "stage": "Stage 7 (dual_auditor_c99_v2 unified)",
+        "entries_verified": 50624,
+        "mismatches": 0,
+        "fp_ops": 0
+      },
+      {
+        "stage": "Stage 8 (dual_auditor_c99_v2 roofline)",
+        "entries_verified_cluster": 176000,
+        "roofline_median_entries_per_sec": 287877,
+        "roofline_peak_entries_per_sec": 294950,
+        "mismatches": 0,
+        "fp_ops": 0
+      }
+    ]
+  },
+  "discovered_ceilings_and_causal_chain": [
+    {
+      "ceiling_id": "CEIL-01",
+      "discovered_in": "Stage 3 / Stage 5.1",
+      "description": "168 AVX-to-SSE state-transition stalls per 192B frame in shani_compress_blocks() caused 17,147 ns frame verification and 10.19 ms E2E p50.",
+      "resolved_in": "Stage 5.1",
+      "resolution": "Inserted _mm256_zeroupper() before legacy-SSE SHA-NI loop -> 354 ns verify (48.4x) and 20.33 us E2E p50 (501.2x)."
+    },
+    {
+      "ceiling_id": "CEIL-02",
+      "discovered_in": "Stage 5.1 / Stage 5.3",
+      "description": "Python interpreter/ctypes overhead capped coupled dataplane at 41,206 ticks/s and 1-bit TurboQuant capped Recall@10 at 2.60%.",
+      "resolved_in": "Stage 5.3 & Stage 6.1",
+      "resolution": "2-bit outlier-peeled TurboQuant lifted Recall@10 to 81.90% (87.50% in Stage 6.2); pure C11 engine lifted throughput 8.86x to 364,994 ticks/s."
+    },
+    {
+      "ceiling_id": "CEIL-03",
+      "discovered_in": "Stage 7.1",
+      "description": "TCP MailCPU + Python JSON serialization barriers capped 5-node Byzantine PoR cluster at 100 QPS (96.6% barrier overhead).",
+      "resolved_in": "Stage 8.2",
+      "resolution": "Speculative K5 Sheaf Fabric over zero-copy MOVDIR64B /dev/shm ring W=64 + batched 256-leaf SHA-NI Merkle VL1 lifted throughput 977x to 97,782 TPS peak / 104,654 TPS sustained."
+    },
+    {
+      "ceiling_id": "CEIL-04",
+      "discovered_in": "Stage 7.2 / Stage 8.1",
+      "description": "In L2-resident regime (512x512), Port-5 VPOPCNTQ execution bound (20.13 us) trails INT8 VNNI (2.56 us), whereas beyond-L3 (16384x3584) VPOPCNTQ wins by 2.59x.",
+      "resolved_in": "Stage 9.1 (Targeted)",
+      "resolution": "Adaptive L2-VNNI / L3-VPOPCNTQ Hybrid Dispatcher routing by working-set footprint against L2/L3 cache thresholds."
+    },
+    {
+      "ceiling_id": "CEIL-05",
+      "discovered_in": "Stage 8.3",
+      "description": "Scalar C99 SHA-256 over JSONL text in dual_auditor_c99_v2 peaks at 294,950 entries/s (80.80% of live C11 engine's 364,994 ticks/s; 1.267x gap).",
+      "resolved_in": "Stage 9.2 (Targeted)",
+      "resolution": "Binary SHA-NI Dual-Auditor v3 (binary fixed-stride WAL + hardware SHA-NI + vzeroupper) targeting >1,000,000 entries/s."
+    },
+    {
+      "ceiling_id": "CEIL-06",
+      "discovered_in": "Stage 8.2 / Stage 7.1",
+      "description": "Stage 8.2 K5 fabric (104k TPS) and Stage 6.2 PoR engine (5,089 QPS) remain decoupled from a unified zero-copy speculative PoR+K5 datapath.",
+      "resolved_in": "Stage 9.2 (Targeted)",
+      "resolution": "Zero-Copy Speculative PoR + K5 Fabric Fusion targeting >20,000 replicated QPS."
+    },
+    {
+      "ceiling_id": "CEIL-07",
+      "discovered_in": "Stage 8.3",
+      "description": "Zero-shared-RAM Soft-LLR Golay peaks at 1,406 bps @ 250 us/sym but exhibits 1,510-3,528 bps residual post-FEC BER under bursty hypervisor jitter.",
+      "resolved_in": "Stage 9.3 (Targeted)",
+      "resolution": "Adaptive Rate-Scheduled GFNI Soft-LLR Physical Channel with outer Reed-Solomon concatenated framing targeting 0 bps residual BER."
+    }
+  ],
+  "continuity_audit_findings": {
+    "invariants_never_regressed": [
+      "Zero FP instructions in all R-CPU, E-CPU, crypto, consensus, Golay, and dual-auditor C/C11/C99 binaries across Stages 1-8",
+      "Zero dual-auditor mismatches across 461,169+ cumulative audited WAL entries (Stages 4-8)",
+      "Zero poisoned Byzantine commits leaked across all K5 fault regimes (Stages 3-8)",
+      "100% deterministic SHA-256 bit-identity across honest nodes and SIMD/thread topologies in Zero-Float Q16.16 (Stages 3-8)",
+      "Strict contains_float == False unbroken across every master evidence & final audit certification JSON from Stage 3 through Stage 8"
+    ],
+    "continuity_gaps_identified": [
+      {
+        "gap_id": "GAP-01",
+        "severity": "LOW_ARCHIVE_SYMMETRY",
+        "detail": "Stages 1 and 2 have verified local on-disk receipts (/tmp/rcpu_stage1/stage1_report.json, /tmp/ecpu_stage2/stage2_report.json) but lack dedicated numbered archive folders in EG2_Workspace_Swarm and dedicated Stage 1-2 sections in 00_SAVCE_Master_Index_and_Continuity_Log."
+      },
+      {
+        "gap_id": "GAP-02",
+        "severity": "LOW_HISTORICAL_SCHEMA",
+        "detail": "Stage 1 outer wrapper and Stage 2 Python telemetry JSON contained floating-point timing fields before the Stage 3 strict top-to-bottom contains_float == False policy was locked in."
+      },
+      {
+        "gap_id": "GAP-03",
+        "severity": "INFO_SCOPED_FP_PATH",
+        "detail": "Stage 6.2 libpor_engine_v6.so logged 10 FP32 top-k comparison instructions on the EG2 comparison path (0 FP instructions on the Q16/R-CPU bridge)."
+      },
+      {
+        "gap_id": "GAP-04",
+        "severity": "TRIVIAL_DOC_TRUNCATION",
+        "detail": "00_SAVCE_Master_Index_and_Continuity_Log Section 7 item 4 ends abruptly at 'for 0 bps resi' (truncated 'residual BER')."
+      }
+    ]
+  },
+  "forward_trajectory": {
+    "stage_9_innovations": [
+      {
+        "id": "Stage 9.1",
+        "title": "Adaptive L2-VNNI / L3-VPOPCNTQ Hybrid Dispatcher",
+        "closes_ceiling": "CEIL-04",
+        "target": "Optimal throughput across both L2-resident (<=2 MiB) and beyond-L3 (>14 MiB) regimes"
+      },
+      {
+        "id": "Stage 9.2A",
+        "title": "Binary SHA-NI Dual-Auditor v3",
+        "closes_ceiling": "CEIL-05",
+        "target": ">1,000,000 entries/s real-time formal audit (>2.7x live C11 engine speed)"
+      },
+      {
+        "id": "Stage 9.2B",
+        "title": "Zero-Copy Speculative PoR + K5 Fabric Fusion",
+        "closes_ceiling": "CEIL-06",
+        "target": ">20,000 replicated Byzantine-safe PoR QPS"
+      },
+      {
+        "id": "Stage 9.3",
+        "title": "Adaptive Rate-Scheduled GFNI Soft-LLR + Concatenated RS/Golay Channel",
+        "closes_ceiling": "CEIL-07",
+        "target": "0 bps residual BER at peak zero-shared-RAM goodput"
+      }
+    ],
+    "post_stage_9_horizon": [
+      "Multi-socket / NUMA K_N cellular sheaf scaling (K5 -> K7/K9) over RDMA/CXL coherent shared memory",
+      "Full-layer zero-float transformer inference on Xeon L3 (105 MiB) combining hybrid VNNI/VPOPCNTQ + NOC-002 early exit",
+      "Hardware-attested continuous audit streams (NIC/DPU/FPGA-offloaded SHA-NI + 5-adic proof-sheaf genomes)"
+    ]
+  }
+}

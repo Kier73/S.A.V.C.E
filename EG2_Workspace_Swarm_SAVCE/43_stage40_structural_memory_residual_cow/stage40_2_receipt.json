@@ -1,0 +1,72 @@
+{
+  "stage": "40.2",
+  "track": "Residual-Triggered Elastic Integer STE Online CoW Evolution",
+  "contains_float": false,
+  "all_gates_passed": true,
+  "artifacts": {
+    "base_moe_epoch0_path": "/tmp/stage40_structural_memory_residual_cow/stage40_2_residual_triggered_cow_evolution/base_moe_epoch0.eg2ext",
+    "base_moe_epoch0_bytes": 16777216,
+    "base_sha256_before": "3effb36a76e276418fdc5c24416b31159a270cce6718b7a2d763132051e1c8af",
+    "base_sha256_after": "3effb36a76e276418fdc5c24416b31159a270cce6718b7a2d763132051e1c8af",
+    "base_immutable": true,
+    "epoch1_cow_path": "/tmp/stage40_structural_memory_residual_cow/stage40_2_residual_triggered_cow_evolution/epoch_code_purity_v40.eg2cow",
+    "epoch1_cow_entries": 32,
+    "epoch1_cow_sha256": "3751a91930aae4cb54d63265dea7436498656fbe641dbb8d319c0b97102e8a1e",
+    "epoch2_cow_path": "/tmp/stage40_structural_memory_residual_cow/stage40_2_residual_triggered_cow_evolution/epoch_nav_v40.eg2cow",
+    "epoch2_cow_entries": 16,
+    "epoch2_cow_sha256": "b4b92f4520a2650062610bfa7dc11626bfd107d02743cbb420e96eac8de87e2b"
+  },
+  "metrics": {
+    "epoch0": {
+      "val_code_purity": { "mean_nll_q16": 148075, "acc_ppm": 105468, "mean_margin_q16": -59408, "correct": 27, "total": 256 },
+      "val_nav_drift": { "mean_nll_q16": 919736, "acc_ppm": 0, "mean_margin_q16": -919200, "correct": 0, "total": 256 }
+    },
+    "epoch1": {
+      "val_code_purity": { "mean_nll_q16": 3173, "acc_ppm": 1000000, "mean_margin_q16": 284928, "correct": 256, "total": 256 },
+      "val_nav_drift": { "mean_nll_q16": 919736, "acc_ppm": 0, "mean_margin_q16": -919200, "correct": 0, "total": 256 }
+    },
+    "epoch2": {
+      "val_code_purity": { "mean_nll_q16": 3173, "acc_ppm": 1000000, "mean_margin_q16": 284928, "correct": 256, "total": 256 },
+      "val_nav_drift": { "mean_nll_q16": 815, "acc_ppm": 1000000, "mean_margin_q16": 363360, "correct": 256, "total": 256 }
+    }
+  },
+  "pix011_drift_detector": {
+    "total_steps": 256,
+    "drifted_steps": 192,
+    "separated_mismatches": 192,
+    "effect_prediction_separated": true,
+    "localized_expert_mask_hex": "0x0000ffff00000000",
+    "localized_expert_count": 16,
+    "fisher_lock_mask_hex": "0x00000000ffffffff",
+    "fisher_code_min": 135578,
+    "fisher_code_max": 145011,
+    "fisher_nav_max": 0,
+    "drift_triggered_evolution": true
+  },
+  "time_travel_3_epoch": {
+    "switches_measured": 1000,
+    "min_ns": 23,
+    "median_ns": 25,
+    "p99_ns": 33,
+    "max_ns": 334,
+    "zero_bit_drift": true
+  },
+  "memory_hygiene": {
+    "slice_buffer_bytes": 16384,
+    "total_engine_working_set_bytes": 42456,
+    "inference_rounds": 1000,
+    "vmrss_before_kib": 284,
+    "vmrss_after_kib": 284,
+    "vmrss_leak_kib": 0,
+    "hygiene_checksum_hex": "0xffffffffffff6000"
+  },
+  "falsification_gates": {
+    "epoch1_code_gain": true,
+    "pix011_separation": true,
+    "residual_localization": true,
+    "nav_drift_adaptation": true,
+    "zero_catastrophic_forgetting": true,
+    "immutable_base_and_time_travel": true,
+    "memory_hygiene": true
+  }
+}

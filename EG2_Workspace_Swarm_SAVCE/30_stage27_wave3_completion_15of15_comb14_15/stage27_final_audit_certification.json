@@ -1,0 +1,187 @@
+{
+  "stage": "stage27_wave3_completion_15of15",
+  "audit_date": "2026-12-11",
+  "verdict": "STAGE27_CERTIFIED_PASS",
+  "contains_float": false,
+  "savce_mathematics_ledger_certified": "15/15",
+  "wave1_combinations_verified": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "wave2_combinations_verified": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "wave3_combinations_verified": [
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "key_digests": {
+    "bin_27_1_eg2_vgi_capsule_lifter_v27": "a40cd786df1f63738a80698277ebf75049dc0037fd5c7f55f94536d054a29b8c",
+    "src_27_1_eg2_vgi_capsule_lifter_v27_c": "a0913e55421922609709fd5708f2c3635b1a17a9c6d449d1cea6433d33611630",
+    "wal_27_1_vgi_capsule_lifter_v27": "870c503ee6fb1b2a46035bb8e869a0fe1984d9f5c5606f80cec4609c2b17b3bf",
+    "report_27_1": "763f095e68ea2fc62b6602859cf7ff0a18e3ffb2657dbc4727b9f4d945ba1d70",
+    "bin_27_2_eg2_sheaf_quotient_extbus_v27": "7fb3b06b35e9e9bf1e1d1e76f8c47f8a1d332ae52ce0eb63484d4ae2c6939e37",
+    "src_27_2_eg2_sheaf_quotient_extbus_v27_c": "053a6ea2997eb88b60646ce72d04bb7dd27187bcf9c8f8c24d6c17ebd4b302e8",
+    "ext_space_27_2_external_state_32mib_bin": "5d279bc3c4d3504f8187062c81fb38d554c39e1d6229e6c5296fbb941abb9a81",
+    "wal_27_2_sheaf_quotient_extbus_v27": "474bdf1d9abc6f69d56a20c193fb73c0814dfb90a4ed6dd8e030ade328265986",
+    "report_27_2": "74ad131997de71bb19b88e43069bd34097b28169dc345cac5d1eb104f8870ad6",
+    "canonical_dual_auditor_v4": "b79f7ac4e1685fe38d6da2dfc14835f5b4dd6b824c62117f20e93920ea2b2ac2",
+    "canonical_abi_header": "0e0524ff94b3785a81bdedf8d6c5e16d8678f47040a416c5ba486e0c31e3addb"
+  },
+  "elf_static_audit": {
+    "stage27_1_vgi_capsule_lifter/bin/eg2_vgi_capsule_lifter_v27": {
+      "size_bytes": 58600,
+      "sha256": "a40cd786df1f63738a80698277ebf75049dc0037fd5c7f55f94536d054a29b8c",
+      "fp_domain_ops": 0,
+      "mov_shuf_xor_psd_ops": 0,
+      "libm_linked": false,
+      "needed_libraries": [
+        "libc.so.6"
+      ],
+      "shm_mmap_dynsyms": 0,
+      "zmm_lines": 46,
+      "opcodes": {
+        "vpaddd": 421,
+        "vpmulld": 1,
+        "vpxorq": 3,
+        "vpcmpeqd": 2,
+        "vpopcntq": 2,
+        "vgf2p8affineqb": 1,
+        "sha256rnds2": 448,
+        "vzeroupper": 17
+      }
+    },
+    "stage27_2_sheaf_quotient_extbus/bin/eg2_sheaf_quotient_extbus_v27": {
+      "size_bytes": 38056,
+      "sha256": "7fb3b06b35e9e9bf1e1d1e76f8c47f8a1d332ae52ce0eb63484d4ae2c6939e37",
+      "fp_domain_ops": 0,
+      "mov_shuf_xor_psd_ops": 0,
+      "libm_linked": false,
+      "needed_libraries": [
+        "libc.so.6"
+      ],
+      "shm_mmap_dynsyms": 0,
+      "zmm_lines": 146,
+      "opcodes": {
+        "vpaddd": 218,
+        "vpsubd": 2,
+        "vpmulld": 34,
+        "vpmuludq": 1,
+        "vpmaxsd": 9,
+        "vpxorq": 4,
+        "vpopcntq": 2,
+        "vgf2p8mulb": 1,
+        "sha256rnds2": 160,
+        "vzeroupper": 10
+      }
+    }
+  },
+  "wal64_canonical_audit": {
+    "total_files": 2,
+    "total_frames": 1174,
+    "total_mismatches": 0,
+    "tracks": {
+      "stage27_1": {
+        "frames": 172,
+        "mismatches": 0,
+        "final_holonomy_2i": 110,
+        "tip_hash128": "e6b6956144c72a31dcd075e48a1058c3"
+      },
+      "stage27_2": {
+        "frames": 1002,
+        "mismatches": 0,
+        "final_holonomy_2i": 90,
+        "tip_hash128": "7805dbf50e65d39df9f4565460b7072a"
+      }
+    }
+  },
+  "falsification_gates_verified": {
+    "stage27_1_comb14": {
+      "torus_nodes": 10000,
+      "shani_bijections": 3,
+      "spectrum_mismatches": 0,
+      "streams_certified": 64,
+      "t1m_bit_errors": 0,
+      "regime_shifts_caught_lag0": 100,
+      "lcg_2t_mb_per_sec": 21517,
+      "gfni_2t_mb_per_sec": 24250,
+      "three_mode_parity_mismatches": 0,
+      "pass": true
+    },
+    "stage27_2_comb15": {
+      "actions_verified": 1000,
+      "commutator_violations": 0,
+      "h0_quotient_mismatches": 0,
+      "adversarial_desyncs_detected": 64,
+      "adversarial_desyncs_admitted": 0,
+      "trophic_floor_min_weight_q16": 66,
+      "external_space_bytes": 33554432,
+      "peak_local_ram_bytes": 31744,
+      "three_mode_parity_mismatches": 0,
+      "pass": true
+    }
+  },
+  "json_zero_float_verified": {
+    "stage27_1_report.json": true,
+    "stage27_2_report.json": true,
+    "stage27_final_audit_certification.json": true
+  },
+  "stage27_artifacts_count": 11,
+  "artifacts": {
+    "stage27_1_vgi_capsule_lifter/stage27_1_report.json": {
+      "size_bytes": 4425,
+      "sha256": "763f095e68ea2fc62b6602859cf7ff0a18e3ffb2657dbc4727b9f4d945ba1d70"
+    },
+    "stage27_1_vgi_capsule_lifter/src/eg2_vgi_capsule_lifter_v27.c": {
+      "size_bytes": 52848,
+      "sha256": "a0913e55421922609709fd5708f2c3635b1a17a9c6d449d1cea6433d33611630"
+    },
+    "stage27_1_vgi_capsule_lifter/src/savce_wal64_abi_v16.h": {
+      "size_bytes": 13803,
+      "sha256": "0e0524ff94b3785a81bdedf8d6c5e16d8678f47040a416c5ba486e0c31e3addb"
+    },
+    "stage27_1_vgi_capsule_lifter/bin/eg2_vgi_capsule_lifter_v27": {
+      "size_bytes": 58600,
+      "sha256": "a40cd786df1f63738a80698277ebf75049dc0037fd5c7f55f94536d054a29b8c"
+    },
+    "stage27_1_vgi_capsule_lifter/wal/vgi_capsule_lifter_v27.wal64": {
+      "size_bytes": 11008,
+      "sha256": "870c503ee6fb1b2a46035bb8e869a0fe1984d9f5c5606f80cec4609c2b17b3bf"
+    },
+    "stage27_2_sheaf_quotient_extbus/stage27_2_report.json": {
+      "size_bytes": 4609,
+      "sha256": "74ad131997de71bb19b88e43069bd34097b28169dc345cac5d1eb104f8870ad6"
+    },
+    "stage27_2_sheaf_quotient_extbus/src/build_stage27_2_report.py": {
+      "size_bytes": 11732,
+      "sha256": "6f104ffebdfc0108c2e6855456849ca22b1815d02130953c4be33bd57edf2920"
+    },
+    "stage27_2_sheaf_quotient_extbus/src/eg2_sheaf_quotient_extbus_v27.c": {
+      "size_bytes": 45391,
+      "sha256": "053a6ea2997eb88b60646ce72d04bb7dd27187bcf9c8f8c24d6c17ebd4b302e8"
+    },
+    "stage27_2_sheaf_quotient_extbus/bin/eg2_sheaf_quotient_extbus_v27": {
+      "size_bytes": 38056,
+      "sha256": "7fb3b06b35e9e9bf1e1d1e76f8c47f8a1d332ae52ce0eb63484d4ae2c6939e37"
+    },
+    "stage27_2_sheaf_quotient_extbus/wal/sheaf_quotient_extbus_v27.wal64": {
+      "size_bytes": 64128,
+      "sha256": "474bdf1d9abc6f69d56a20c193fb73c0814dfb90a4ed6dd8e030ade328265986"
+    },
+    "stage27_2_sheaf_quotient_extbus/ext_space/external_state_32mib.bin": {
+      "size_bytes": 33554432,
+      "sha256": "5d279bc3c4d3504f8187062c81fb38d554c39e1d6229e6c5296fbb941abb9a81"
+    }
+  },
+  "certification_sha256": "b38fa89a50b3a92a288333b6c2a14258cc958203e5ce22bd93183b66b57ab369"
+}

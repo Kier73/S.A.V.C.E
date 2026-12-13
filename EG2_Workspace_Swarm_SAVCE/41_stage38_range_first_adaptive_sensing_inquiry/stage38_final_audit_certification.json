@@ -1,0 +1,598 @@
+{
+  "audit_date": "2026-12-12",
+  "auditor": "Independent Zero-Trust Forensic Architecture Auditor",
+  "certification_sha256": "820e41b072cc8c7783e9086cd223c2951d482a02b6d6d378aec7923f660744cd",
+  "contains_float": false,
+  "gate_1_binary_object_wasm_purity": {
+    "elf_binaries_audited": [
+      "stage38_1_range_first_adaptive_tokenizer/build/filevisor_range_server",
+      "stage38_1_range_first_adaptive_tokenizer/build/libpixel_observer_lane_rogue.so",
+      "stage38_1_range_first_adaptive_tokenizer/build/libpixel_observer_lane_shani.so",
+      "stage38_1_range_first_adaptive_tokenizer/build/range_first_adaptive_tokenizer",
+      "stage38_2_empirical_inquiry_economics_4isa/build/pix014_tls_profiler",
+      "stage38_2_empirical_inquiry_economics_4isa/build/planner_aarch64",
+      "stage38_2_empirical_inquiry_economics_4isa/build/planner_riscv64",
+      "stage38_2_empirical_inquiry_economics_4isa/build/planner_x86_64",
+      "stage38_2_empirical_inquiry_economics_4isa/build/planner_x86_64_portable",
+      "stage38_3_blind_resolver_torn_revision_chaos/blind_resolver_harness",
+      "stage38_3_blind_resolver_torn_revision_chaos/measurement_hostd"
+    ],
+    "fp_arithmetic_instructions_in_user_code": 0,
+    "libm_dependencies": 0,
+    "mmap_or_shm_symbols": 0,
+    "non_shani_fp_xmm_move_idioms": 0,
+    "object_files_audited": [
+      "stage38_1_range_first_adaptive_tokenizer/build/async_lane_host.o",
+      "stage38_1_range_first_adaptive_tokenizer/build/filevisor_range_server.o",
+      "stage38_1_range_first_adaptive_tokenizer/build/pixel_observer_lane_rogue.o",
+      "stage38_1_range_first_adaptive_tokenizer/build/pixel_observer_lane_shani.o",
+      "stage38_1_range_first_adaptive_tokenizer/build/range_first_adaptive_tokenizer.o",
+      "stage38_1_range_first_adaptive_tokenizer/build/sha256_shani.o",
+      "stage38_2_empirical_inquiry_economics_4isa/build/pix014_tls_profiler_x86_64.o",
+      "stage38_2_empirical_inquiry_economics_4isa/build/planner_cli_aarch64.o",
+      "stage38_2_empirical_inquiry_economics_4isa/build/planner_cli_riscv64.o",
+      "stage38_2_empirical_inquiry_economics_4isa/build/planner_cli_x86_64.o",
+      "stage38_2_empirical_inquiry_economics_4isa/build/sha256_portable_aarch64.o",
+      "stage38_2_empirical_inquiry_economics_4isa/build/sha256_portable_riscv64.o",
+      "stage38_2_empirical_inquiry_economics_4isa/build/sha256_portable_x86_64.o",
+      "stage38_2_empirical_inquiry_economics_4isa/build/sha256_shani_x86_64.o",
+      "stage38_2_empirical_inquiry_economics_4isa/build/trial08_pareto_core_aarch64.o",
+      "stage38_2_empirical_inquiry_economics_4isa/build/trial08_pareto_core_riscv64.o",
+      "stage38_2_empirical_inquiry_economics_4isa/build/trial08_pareto_core_x86_64.o",
+      "stage38_3_blind_resolver_torn_revision_chaos/blind_resolver_harness.o",
+      "stage38_3_blind_resolver_torn_revision_chaos/measurement_hostd.o",
+      "stage38_3_blind_resolver_torn_revision_chaos/savce_proto.o",
+      "stage38_3_blind_resolver_torn_revision_chaos/sha256_shani.o",
+      "stage38_3_blind_resolver_torn_revision_chaos/wal64_store.o"
+    ],
+    "shani_tu_verification": {
+      "stage38_1_range_first_adaptive_tokenizer/build/sha256_shani.o": {
+        "fp_arith": 0,
+        "sha256rnds2": 32,
+        "vzeroupper": 1,
+        "xmm_move_idioms": 0
+      },
+      "stage38_2_empirical_inquiry_economics_4isa/build/sha256_shani_x86_64.o": {
+        "fp_arith": 0,
+        "sha256rnds2": 32,
+        "vzeroupper": 1,
+        "xmm_move_idioms_in_shani_tu": 2
+      },
+      "stage38_3_blind_resolver_torn_revision_chaos/sha256_shani.o": {
+        "fp_arith": 0,
+        "sha256rnds2": 24,
+        "vzeroupper": 1,
+        "xmm_move_idioms_in_shani_tu": 2
+      }
+    },
+    "static_cross_isa_note": "planner_aarch64 and planner_riscv64 are statically linked with glibc; all user-compiled .o translation units and all matched user functions in the linked ELFs contain 0 FP instructions.",
+    "status": "PASS",
+    "wasm32_code_fp_locals": 0,
+    "wasm32_fp_types": 0,
+    "wasm32_imports": 0,
+    "wasm32_modules_audited": [
+      "stage38_2_empirical_inquiry_economics_4isa/build/planner_wasm32.wasm"
+    ]
+  },
+  "gate_2_independent_4isa_parity": {
+    "flip_p90_ns": {
+      "reveal": 92994,
+      "step_full": 1133087,
+      "step_roi": 2186087
+    },
+    "normal_p90_ns": {
+      "reveal": 99070,
+      "step_full": 435157,
+      "step_roi": 68783
+    },
+    "scenarios": {
+      "1_target_presence": {
+        "bit_exact_match": true,
+        "matches_receipt_sha256": true,
+        "policy_sha256": "8b1487287b1ae982a2c6fbe40d35d3850f25e817c698e2d32c33ef66d0595ae8",
+        "substrates_verified": 6,
+        "x86_64_output": "status=OK intention=1 root=reveal present_branch=none absent_branch=none int_cost=10 obs_cost=99070 max_obs=1 blocked=2 frontier=1 digest=8b1487287b1ae982a2c6fbe40d35d3850f25e817c698e2d32c33ef66d0595ae8"
+      },
+      "2_direction_if_present_normal": {
+        "bit_exact_match": true,
+        "matches_receipt_sha256": true,
+        "policy_sha256": "e87c2645950ee9fa2de6ac58d7f6a89064bbf3b8c22911594e0f050e460c2d19",
+        "substrates_verified": 6,
+        "x86_64_output": "status=OK intention=2 root=reveal present_branch=step_roi absent_branch=none int_cost=30 obs_cost=167853 max_obs=2 blocked=3 frontier=1 digest=e87c2645950ee9fa2de6ac58d7f6a89064bbf3b8c22911594e0f050e460c2d19"
+      },
+      "3_direction_if_present_latency_flip": {
+        "bit_exact_match": true,
+        "matches_receipt_sha256": true,
+        "policy_sha256": "edacb591435343873340f7dd9fb2dbcdf7dc5f6d56312cfef2e0e336ed11cb0c",
+        "substrates_verified": 6,
+        "x86_64_output": "status=OK intention=2 root=reveal present_branch=step_full absent_branch=none int_cost=30 obs_cost=1226081 max_obs=2 blocked=3 frontier=1 digest=edacb591435343873340f7dd9fb2dbcdf7dc5f6d56312cfef2e0e336ed11cb0c"
+      },
+      "4_direction_when_absent": {
+        "bit_exact_match": true,
+        "matches_receipt_sha256": true,
+        "policy_sha256": "dbea02c4e83e97e7a02e3c2b28f82882fe6a292c85d7c4a2a89468c399cd8711",
+        "substrates_verified": 6,
+        "x86_64_output": "status=NO_COMPLETE_POLICY intention=3 root=none present_branch=none absent_branch=none int_cost=0 obs_cost=0 max_obs=0 blocked=6 frontier=0 digest=dbea02c4e83e97e7a02e3c2b28f82882fe6a292c85d7c4a2a89468c399cd8711"
+      }
+    },
+    "status": "PASS",
+    "substrates": [
+      "x86_64_shani",
+      "x86_64_portable",
+      "aarch64_qemu",
+      "riscv64_qemu",
+      "wasm32_wasmtime",
+      "wasm32_v8"
+    ]
+  },
+  "gate_3_wal64_and_zero_float_receipts": {
+    "embedded_file_sha256_matches": {
+      "mismatches": 0,
+      "stage38_1_receipt": 10,
+      "stage38_3_receipt": 6
+    },
+    "receipts_zero_float_verified": [
+      "stage38_1_range_first_adaptive_tokenizer/stage38_1_receipt.json",
+      "stage38_2_empirical_inquiry_economics_4isa/stage38_2_receipt.json",
+      "stage38_3_blind_resolver_torn_revision_chaos/stage38_3_receipt.json",
+      "stage38_2_empirical_inquiry_economics_4isa/profile_normal.json",
+      "stage38_2_empirical_inquiry_economics_4isa/profile_flip.json"
+    ],
+    "status": "PASS",
+    "wal64_commit_marker_mismatches": 0,
+    "wal64_committed_records": 4923,
+    "wal64_file_sha256": "03c939739aa231c92a5c3215d872d35a506da48948d536f5ad4ca393bf764e56",
+    "wal64_first_seq": 1,
+    "wal64_last_seq": 4923,
+    "wal64_magic_mismatches": 0,
+    "wal64_path": "stage38_3_blind_resolver_torn_revision_chaos/stage38_3_wal64.bin",
+    "wal64_record_size_bytes": 256,
+    "wal64_record_type_counts": {
+      "WAL64_REC_ABORT_412_3": 64,
+      "WAL64_REC_OBS_COMMITTED_1": 2671,
+      "WAL64_REC_RES_COMMITTED_2": 2188
+    },
+    "wal64_sequence_gaps": 0,
+    "wal64_sha256_mismatches": 0,
+    "wal64_size_bytes": 1260288,
+    "wal64_uncommitted_tail_bytes": 0,
+    "wal64_version_mismatches": 0
+  },
+  "pinned_files": {
+    "stage38_1_range_first_adaptive_tokenizer/Makefile": {
+      "sha256": "b570c63e2f49655848a6ed796e94a537d14823d00bf265804fbd1c2c4cb4f4ad",
+      "size_bytes": 1933
+    },
+    "stage38_1_range_first_adaptive_tokenizer/build/async_lane_host.o": {
+      "sha256": "98eaa8bb8d8ecae527ec5fb14c01f2886ff413f9bde7ac605dc3c2dccfa443a2",
+      "size_bytes": 6296
+    },
+    "stage38_1_range_first_adaptive_tokenizer/build/filevisor_range_server": {
+      "sha256": "541d826f0d9e38d2ce6cb1b3e833bf7f5ea4d63e536f8098768274e5efd8124a",
+      "size_bytes": 26720
+    },
+    "stage38_1_range_first_adaptive_tokenizer/build/filevisor_range_server.o": {
+      "sha256": "4c8c29d160cd6518c527a55bab3c90b1eb04696a8fdf34340c4f2cb1a58f0e84",
+      "size_bytes": 13256
+    },
+    "stage38_1_range_first_adaptive_tokenizer/build/libpixel_observer_lane_rogue.so": {
+      "sha256": "c7009d841e06f353713f9a6f9b3cc483f9f6d62734892e4df7f3709cf8931198",
+      "size_bytes": 15712
+    },
+    "stage38_1_range_first_adaptive_tokenizer/build/libpixel_observer_lane_shani.so": {
+      "sha256": "be01582419368dcbb8f59ea6fde6a6569ec0a8df7cc1d74d677c2c5bdf5bfe8a",
+      "size_bytes": 15960
+    },
+    "stage38_1_range_first_adaptive_tokenizer/build/pixel_observer_lane_rogue.o": {
+      "sha256": "d02ad9c8b6c9e0d7cd8eb258bce0c8b070df1a9ee3f3895df6d2b656f4a51d0e",
+      "size_bytes": 2320
+    },
+    "stage38_1_range_first_adaptive_tokenizer/build/pixel_observer_lane_shani.o": {
+      "sha256": "3608b36f1f0a74a6654d03192890df98da77126241da64846333f4d9616c79cb",
+      "size_bytes": 2808
+    },
+    "stage38_1_range_first_adaptive_tokenizer/build/range_first_adaptive_tokenizer": {
+      "sha256": "e458b81ed2388f35ff5f3a7b95182249ce108680b9fe04e888e8aee5bf0ec98d",
+      "size_bytes": 40344
+    },
+    "stage38_1_range_first_adaptive_tokenizer/build/range_first_adaptive_tokenizer.o": {
+      "sha256": "20333d8a646c5e549d75274742634647f50fa18b9d69114b015858d93f11d6e5",
+      "size_bytes": 31016
+    },
+    "stage38_1_range_first_adaptive_tokenizer/build/sha256_shani.o": {
+      "sha256": "d38623946cffce390cec2544d836355f902cd37c7040854a89588b636dbcef6f",
+      "size_bytes": 4104
+    },
+    "stage38_1_range_first_adaptive_tokenizer/certs/ca.crt": {
+      "sha256": "a24006dcf2d9cf8ff6d16b771601a72f6cdbd40f40a4f98bdb752a039b8f9906",
+      "size_bytes": 627
+    },
+    "stage38_1_range_first_adaptive_tokenizer/certs/ca.key": {
+      "sha256": "b71d66f9580ea977c7363a6c3de6c30455d61af9441485c6eefe9e80e00a9dfa",
+      "size_bytes": 227
+    },
+    "stage38_1_range_first_adaptive_tokenizer/certs/ca.srl": {
+      "sha256": "b607ba9d8ca87a3d72d3daf50a9877ca81059046ff9c99d393bee387c576a6c7",
+      "size_bytes": 41
+    },
+    "stage38_1_range_first_adaptive_tokenizer/certs/client.crt": {
+      "sha256": "e165495316d294dfb78c75dd4972834f9b13b7fb0518b4c6abb4f15c69d2110a",
+      "size_bytes": 497
+    },
+    "stage38_1_range_first_adaptive_tokenizer/certs/client.csr": {
+      "sha256": "3e2e8fd2ec32d065de55892dffda9beac44b11354a2ca8ff33e708e8aeadf7e1",
+      "size_bytes": 375
+    },
+    "stage38_1_range_first_adaptive_tokenizer/certs/client.key": {
+      "sha256": "bd058f966109713f8a69bf515f2ee9ad29046c3b6ca92990fe9e3fc7056b4c94",
+      "size_bytes": 227
+    },
+    "stage38_1_range_first_adaptive_tokenizer/certs/server.crt": {
+      "sha256": "5b82db119f6b5d3e6d7b94c00ad955f6cf5bc7fbd2565ac2534cda8d2ffd174c",
+      "size_bytes": 648
+    },
+    "stage38_1_range_first_adaptive_tokenizer/certs/server.csr": {
+      "sha256": "6ccbf1245fc5531a22eb1c8cf954b0f5c9c42343754385b55cbbfc3e4e5217c4",
+      "size_bytes": 355
+    },
+    "stage38_1_range_first_adaptive_tokenizer/certs/server.ext": {
+      "sha256": "bafa01cd353704be5f6a79cf0c4ea73a0f16f147774db90d29e2abe09e10ae1c",
+      "size_bytes": 70
+    },
+    "stage38_1_range_first_adaptive_tokenizer/certs/server.key": {
+      "sha256": "4157498d64815ba41cb2b4fab15d103fc3733dbd29743ae194b1b8eb8ab9ba9f",
+      "size_bytes": 227
+    },
+    "stage38_1_range_first_adaptive_tokenizer/data/ground_truth.json": {
+      "sha256": "48aa15ae2cdef8233dafec1f05678f4cd336303af4ecebf05f32238249ab39e5",
+      "size_bytes": 41265
+    },
+    "stage38_1_range_first_adaptive_tokenizer/data/pxrd_stream.bin": {
+      "sha256": "c2ab5e7046e5ff4f77fc03a02274726521faed7c28a0a2907a398915947522f8",
+      "size_bytes": 2101248
+    },
+    "stage38_1_range_first_adaptive_tokenizer/generate_certs_and_data.py": {
+      "sha256": "65e797c47929bd33f1443afefc3a86de316817b18862520c073bdfb8e8668794",
+      "size_bytes": 4477
+    },
+    "stage38_1_range_first_adaptive_tokenizer/include/pixel_observer_lane_v1.h": {
+      "sha256": "a976e5a52c51c330954df6cc21cbf14a696f99282eccf43cd8405a8c861076cb",
+      "size_bytes": 2194
+    },
+    "stage38_1_range_first_adaptive_tokenizer/include/pxrd_v1.h": {
+      "sha256": "593d96e22201e17ed485cfe5e71478d961361afa96087abad20e6f7bf869e09f",
+      "size_bytes": 3176
+    },
+    "stage38_1_range_first_adaptive_tokenizer/include/sha256_shani.h": {
+      "sha256": "e04ea6d34769396b1ec069aa7934755c2b8e78bdd28016a4201bcc1687809dc8",
+      "size_bytes": 529
+    },
+    "stage38_1_range_first_adaptive_tokenizer/src/async_lane_host.c": {
+      "sha256": "8b26aa3eb81832d29394616b05ea54ca70c0114b25d796b66adfff11d57b679c",
+      "size_bytes": 8755
+    },
+    "stage38_1_range_first_adaptive_tokenizer/src/async_lane_host.h": {
+      "sha256": "ed0b620114c0f2aa025161f2777e5d7a0c63a1d93ca6cd90f4b5fe877108b838",
+      "size_bytes": 3027
+    },
+    "stage38_1_range_first_adaptive_tokenizer/src/filevisor_range_server.c": {
+      "sha256": "7198b5d0c5d21526f50b9a0aa464bce4906805965379dfd5ba12fed03f2aa489",
+      "size_bytes": 12971
+    },
+    "stage38_1_range_first_adaptive_tokenizer/src/pixel_observer_lane_rogue.c": {
+      "sha256": "1f85be3ab3bda93d0f46452a9ea3f6f2efca83abfa171e8dc8d5997730890ec9",
+      "size_bytes": 1717
+    },
+    "stage38_1_range_first_adaptive_tokenizer/src/pixel_observer_lane_shani.c": {
+      "sha256": "dba7eb0ec2323ede874c956a9edc3a6c5c9206fd469d7117427f6cf832ffe010",
+      "size_bytes": 2987
+    },
+    "stage38_1_range_first_adaptive_tokenizer/src/range_first_adaptive_tokenizer.c": {
+      "sha256": "4f67b18e1d1fcb80586520513c6d03b383ef56b946af239d5decfe6321e223df",
+      "size_bytes": 33171
+    },
+    "stage38_1_range_first_adaptive_tokenizer/src/sha256_shani.c": {
+      "sha256": "68b2909ae4d5b732d940baf83159c5e85cd4cea90bb38b43c09e36de8b5784a2",
+      "size_bytes": 10963
+    },
+    "stage38_1_range_first_adaptive_tokenizer/stage38_1_receipt.json": {
+      "sha256": "e85e0f21aaa18641a6e690cbe1a471ad92308b1c26666adbb54b6be6429d8b80",
+      "size_bytes": 8760
+    },
+    "stage38_1_range_first_adaptive_tokenizer/verify_stage38_1.py": {
+      "sha256": "269fcb29e9c695282bacba3f25cd6d8fdd0ecdaf718282a2f3d18f2329ecdb9a",
+      "size_bytes": 13303
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/build/pix014_tls_profiler": {
+      "sha256": "b5a1c67b19b130a606b4a368a117c2c38741d37e0588d67871f480d7cf83d6b5",
+      "size_bytes": 35592
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/build/pix014_tls_profiler_x86_64.o": {
+      "sha256": "ec9e896b0bbed55119636803634426e0e14d5881a7b89b9854840dadba585e53",
+      "size_bytes": 17832
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/build/planner_aarch64": {
+      "sha256": "510051bb834f1accdc03ee2a182ad88c45b64956ef373797b6105f5e97b38109",
+      "size_bytes": 703368
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/build/planner_cli_aarch64.o": {
+      "sha256": "2dcfc00e9fdecaf9550339e2b71b10c5829b1807831b44dcc7ac271cbd95513f",
+      "size_bytes": 4144
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/build/planner_cli_riscv64.o": {
+      "sha256": "b0e92110cfe20ed0648e5fd558fa2668024325446f1c228d99d996b28ea3c0ba",
+      "size_bytes": 7256
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/build/planner_cli_x86_64.o": {
+      "sha256": "4076d9fa580ee2516dc979b9c25e0bcd127226cb19cef5c6abca1444c62987a8",
+      "size_bytes": 3704
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/build/planner_riscv64": {
+      "sha256": "882b7b339e205eb65812c1ae028c0e2c1405865c8391c08e849039cdef073cc6",
+      "size_bytes": 507536
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/build/planner_wasm32.wasm": {
+      "sha256": "5ba032c7358d076bad56d294d45a0c6d986a054ca38af62681b5b1032ea208ab",
+      "size_bytes": 6907
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/build/planner_x86_64": {
+      "sha256": "e3e61d9e277fd22704db46a4dcf89091c626b6b7a5f3c4b9e3b4be0c960c04bd",
+      "size_bytes": 20928
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/build/planner_x86_64_portable": {
+      "sha256": "2675ab6230daf12d15e9fa1a9adae7d853d0515d3a2d682b30509080312b892b",
+      "size_bytes": 20920
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/build/sha256_portable_aarch64.o": {
+      "sha256": "cf9f001bb0381c0d4bce9462a9acfc20db7aa6b503e859c1010e75b9e6a8c136",
+      "size_bytes": 3776
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/build/sha256_portable_riscv64.o": {
+      "sha256": "5027eca3ec7f4c50bbbe2753f4a6087a517a4a3eeeac80c7b47d018cc36b3bda",
+      "size_bytes": 6520
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/build/sha256_portable_x86_64.o": {
+      "sha256": "c5f4223cc71dbc9989407dfef128ea8a8ba108960b681b1f82d02badc5b790a5",
+      "size_bytes": 3688
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/build/sha256_shani_x86_64.o": {
+      "sha256": "5ec56b6dd05c9992591a4b59e9dc366de28872bf1c47184a42bcf4b1a349ea79",
+      "size_bytes": 4784
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/build/trial08_pareto_core_aarch64.o": {
+      "sha256": "26d724c5c8d4825ceb341ad9e3913d1fe1844f6ef12bf188e06bb1fa7b1dbe37",
+      "size_bytes": 6176
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/build/trial08_pareto_core_riscv64.o": {
+      "sha256": "4542f10f478fe3b8f8c367e8b2839bff3ce91f2b61c815e35ded11d6290f075c",
+      "size_bytes": 12768
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/build/trial08_pareto_core_x86_64.o": {
+      "sha256": "c3ed4453134444b5a11f329f22f5095fbca361656678cf2fed843b5cb541b706",
+      "size_bytes": 5856
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/certs/ca.crt": {
+      "sha256": "b7f39f62ce5956737591ede7e91e76b0fea14f68033266226894d93581074fde",
+      "size_bytes": 1139
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/certs/ca.key": {
+      "sha256": "5f6d5d231b55650098b461928797a8c83c5339768380ad9a462a41fc6bed4257",
+      "size_bytes": 1704
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/certs/ca.srl": {
+      "sha256": "695da21922ae18dc3dd8ef28db68cca8bab74c259a03d7c910357e782d5778cd",
+      "size_bytes": 41
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/certs/client.crt": {
+      "sha256": "fdd8500adba776b7ce585cab9ba3e8091bfd433b372c2781c1d944652705970d",
+      "size_bytes": 1021
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/certs/client.csr": {
+      "sha256": "f3bcb7db03548cad156527d8bd7cea93004e10c6dd8d99e22c02ada9389b9843",
+      "size_bytes": 907
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/certs/client.key": {
+      "sha256": "dc3564e57f371cf7607ab0559b448c9f1f6062255b67eb07b11db58f535ddcf1",
+      "size_bytes": 1704
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/certs/san.ext": {
+      "sha256": "e0083da98370756850cf231b54f94c0971a5a4f738206edbc58bfa9197408768",
+      "size_bytes": 42
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/certs/server.crt": {
+      "sha256": "4ac24f211a33fe03f706e5ef2704615df7e9887d319f8c4918255826c146062f",
+      "size_bytes": 1139
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/certs/server.csr": {
+      "sha256": "0f99e28f1916b7a0159a1ec1985d7e2818cfe7e913773129850925aae12fae9d",
+      "size_bytes": 891
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/certs/server.key": {
+      "sha256": "f2343bc000c37ba30c7fc9dc0560ec58690e3690cfbf2c845499e36a4777d688",
+      "size_bytes": 1704
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/pix014_tls_profiler.c": {
+      "sha256": "b85846d06bb45205ec2089fd31b1934581a58dde0d6b81e36891418d9a97b368",
+      "size_bytes": 16699
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/planner_cli.c": {
+      "sha256": "df9710d841d232f15635705601edd70527a3d0b435c12dd77d3d6906d9ad75cd",
+      "size_bytes": 2410
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/planner_wasm.c": {
+      "sha256": "f14ba8fd6f1a784c62ccdab0b0c54ab74b4b2cd2804474c7e12de225f8e94e1d",
+      "size_bytes": 2327
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/profile_flip.json": {
+      "sha256": "cc69b0a34021ce20a652094198f255249ad26af75fddb320baa10368c5eb6bcb",
+      "size_bytes": 9423
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/profile_normal.json": {
+      "sha256": "dea54708219e97354517632a98051748d309322b3b34b9c6e6cdbd415798293b",
+      "size_bytes": 9395
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/run_stage38_2_verification.py": {
+      "sha256": "3982ce920d05b3c9db9c45a197ac14f6eba3a13012a9ed451d54c8211902ad6b",
+      "size_bytes": 26050
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/sha256_core.h": {
+      "sha256": "8a071be21316787170d1edbca6dbff637b093d8b00e5ac29b0da174114ef5105",
+      "size_bytes": 472
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/sha256_portable.c": {
+      "sha256": "a26765c8ad05aa0d8a2beb8bac8362705b1dca3ef19c68d57f94cf31904d4f17",
+      "size_bytes": 4624
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/sha256_shani.c": {
+      "sha256": "cd715ae8e73d52a12571b3265069b26421cd086d2aebd14fad5a155bd74235bd",
+      "size_bytes": 10446
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/stage38_2_receipt.json": {
+      "sha256": "8a223765d6161b6877351c9d4f12f6485f830646683f5757ab1c0f025f612c61",
+      "size_bytes": 10966
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/tls_range_server.py": {
+      "sha256": "7ba10320b90c7d23c815bb8bda0a750fbc440e33b24646b9c04e85e854727a0b",
+      "size_bytes": 10151
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/trial08_pareto_core.c": {
+      "sha256": "deb196e2e024dfedf82e8b822d365788cc697a77954fc19421c58ee674577523",
+      "size_bytes": 19242
+    },
+    "stage38_2_empirical_inquiry_economics_4isa/trial08_pareto_core.h": {
+      "sha256": "7a224e342f023960ad19dca53e823530555d5cecaaa964305948358f64c5bc93",
+      "size_bytes": 3964
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/Makefile": {
+      "sha256": "4ef323a5071d262ca02e8beaca7eca9e3f562f47be573b8e2c41fa123d6e2ad5",
+      "size_bytes": 1496
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/blind_resolver_harness": {
+      "sha256": "797fdf19cc1e3fa26506ec7a7bb99d093cb445a93396056d83fabc3658ad6124",
+      "size_bytes": 41496
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/blind_resolver_harness.c": {
+      "sha256": "be62af3c867122dd82c9392873e47a2fb59b44a7f40250ebcae172bc288a87d1",
+      "size_bytes": 39911
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/blind_resolver_harness.o": {
+      "sha256": "7365c607e2e335ecbf9a9994639d84225310ba05ecf8a8573a68f59ec99b3db6",
+      "size_bytes": 24424
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/certs/ca.crt": {
+      "sha256": "4a9f15413c989422da34154998893d17440a3eacf29c597b38a37a02db97c6f7",
+      "size_bytes": 603
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/certs/ca.key": {
+      "sha256": "2b7aa28d5a4c3a277c258ebd706b09b63227656f0b41b7104946038fb59d68a9",
+      "size_bytes": 227
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/certs/client.crt": {
+      "sha256": "05634dd10afcb9c9c0c231af129393e5bdd5d4381473b03edc9080b5ea6f47e5",
+      "size_bytes": 615
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/certs/client.key": {
+      "sha256": "706bc6b29525d068a54b1f36e294713220bb3a0ab862174657b85d1c582e485f",
+      "size_bytes": 227
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/certs/host_ed25519_priv.pem": {
+      "sha256": "5ed6014ecabc9041b0f0b447640fa38d35e67ff0dfacfcb7c87535559e4a1d02",
+      "size_bytes": 119
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/certs/host_ed25519_pub.pem": {
+      "sha256": "4332793902ec93e1dead02062bb821510743b10d8f331fff7de2c446f2964e9a",
+      "size_bytes": 113
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/certs/server.crt": {
+      "sha256": "1ae8379aeebe1d47a5f321ff26603542993857e239d5b9d15ef7145cb4cddd7c",
+      "size_bytes": 631
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/certs/server.key": {
+      "sha256": "feac31e3f2e5da02c32f2243bc1cf6995f76067dc323056451ef3a20d2cd31cf",
+      "size_bytes": 227
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/gen_certs.sh": {
+      "sha256": "605580eb16b4bf339775dad91a299642e92582d17097d7c5ba679f030326d2dc",
+      "size_bytes": 1772
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/measurement_hostd": {
+      "sha256": "9095b594e61ad29483840d71ac45f88cb5c14bd4e05279b19638357cc5afbf22",
+      "size_bytes": 32264
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/measurement_hostd.c": {
+      "sha256": "c4bc27c02858f155a4ffabbc83fccadd00dd2046bd7a4e01666f5a7d6bb57da6",
+      "size_bytes": 15425
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/measurement_hostd.o": {
+      "sha256": "7328b1527d8d16a9813fea56babb28584a5e9ad849a55c930f09dfec4bfa012a",
+      "size_bytes": 17032
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/savce_proto.c": {
+      "sha256": "7a9d67d38141462710aee966e1b8a2f9aeae9faf11aa5c7109ffc65a37d73187",
+      "size_bytes": 7383
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/savce_proto.h": {
+      "sha256": "5af6056175e23ab11b98ff36e5e8d3dd5ce39e82afd2f85b66f9bcd1faafa94b",
+      "size_bytes": 2814
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/savce_proto.o": {
+      "sha256": "9f4b4d1b70bda1230f76c4c1cbf0dfddff05d9c6a1618bc5360af06f0b062ec7",
+      "size_bytes": 7104
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/sha256_shani.c": {
+      "sha256": "ebe6d630a244607b5e4fd7dc1503831f861941bac8b2ee6f0203e8869b234d8e",
+      "size_bytes": 9658
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/sha256_shani.h": {
+      "sha256": "8c18e13d5513ba0565b68ebd39af53e4f85bf0fac1cf5d13e5a82b3f1e5f4c5e",
+      "size_bytes": 536
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/sha256_shani.o": {
+      "sha256": "34bbae44a39935b39db1c4a659c6c1c1e160e51d24cad0c3c08db3e1d1253eb7",
+      "size_bytes": 4528
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/stage38_3_metrics.txt": {
+      "sha256": "8713fd379fda80fa80249d86f64ea1e988ff75cd8c24b7738c08a92d8875c139",
+      "size_bytes": 683
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/stage38_3_receipt.json": {
+      "sha256": "64f741438c291390ece3395f4121d60fedcfe657d051d9266bd333920ac1c3cd",
+      "size_bytes": 3040
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/stage38_3_wal64.bin": {
+      "sha256": "03c939739aa231c92a5c3215d872d35a506da48948d536f5ad4ca393bf764e56",
+      "size_bytes": 1260288
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/wal64_store.c": {
+      "sha256": "b473817048707ddb44d79085a47cbd754944e15a54656466376d4841c1dd8b8c",
+      "size_bytes": 4757
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/wal64_store.h": {
+      "sha256": "3393f5639aed3c7d7022f2d6b8ff13fe45fc22bb0e33cbded76088a7f31eb60f",
+      "size_bytes": 1712
+    },
+    "stage38_3_blind_resolver_torn_revision_chaos/wal64_store.o": {
+      "sha256": "1a21d6c885dc1524660ccd1a1b1556b152e3fe082e56e4bcea8d8311268eec13",
+      "size_bytes": 4120
+    }
+  },
+  "process_hygiene": {
+    "lingering_stage38_daemons": 0,
+    "status": "PASS"
+  },
+  "root_dir": "/tmp/stage38_range_first_adaptive_sensing_inquiry",
+  "stage": 38,
+  "title": "SAVCE Wave-4 Stage 38 - Range-First Adaptive Sensing & Empirical Inquiry Economics in Silicon",
+  "totals": {
+    "elf_binaries_and_shared_objects": 11,
+    "embedded_file_sha256_mismatches": 0,
+    "json_receipts_and_profiles_zero_float_verified": 5,
+    "object_files_o": 22,
+    "pinned_files": 104,
+    "wal64_committed_records": 4923,
+    "wal64_digest_mismatches": 0,
+    "wal64_uncommitted_tail_bytes": 0,
+    "wasm32_modules": 1
+  },
+  "verdict": "STAGE38_CERTIFIED_PASS"
+}

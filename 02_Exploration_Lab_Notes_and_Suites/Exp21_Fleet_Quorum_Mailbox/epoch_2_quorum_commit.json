@@ -1,0 +1,168 @@
+{
+  "epoch": 2,
+  "task_id": "task_xor_parity",
+  "kernel_kind": "xor_parity_u64",
+  "kernel_symbol": "savce_kernel_xor_parity_u64",
+  "c_source_sha256": "83d6433cde3f0620f4ab8dcfc3151b6dd4cf9acbba711e1e8cea5e6e0899f39c",
+  "c_source_bytes": 1473,
+  "qwen_inference": {
+    "tokens_generated": 20,
+    "wall_ns": 2739216370,
+    "tok_per_sec_milli": 7301,
+    "k6_holonomy_checks_passed": 20,
+    "raw_output_preview": "op=SIMD, width=64, vec_len=512, trials=1"
+  },
+  "fleet_n_workers": 5,
+  "quorum_q": 3,
+  "epoch_wall_ns": 405303819,
+  "worker_statuses": {
+    "w0": {
+      "pid": 8683,
+      "role": "honest",
+      "status": "RESPONDED_SIG_VALID",
+      "exit_code": 0,
+      "ed25519_sig_valid": true,
+      "gate_status": "ACCEPTED",
+      "worker_wall_ns": 69067585
+    },
+    "w1": {
+      "pid": 8684,
+      "role": "honest",
+      "status": "RESPONDED_SIG_VALID",
+      "exit_code": 0,
+      "ed25519_sig_valid": true,
+      "gate_status": "ACCEPTED",
+      "worker_wall_ns": 191329556
+    },
+    "w2": {
+      "pid": 8685,
+      "role": "honest",
+      "status": "RESPONDED_SIG_VALID",
+      "exit_code": 0,
+      "ed25519_sig_valid": true,
+      "gate_status": "ACCEPTED",
+      "worker_wall_ns": 112953972
+    },
+    "w3": {
+      "pid": 8686,
+      "role": "byzantine",
+      "status": "QUARANTINED_DROPPED",
+      "exit_code": 0,
+      "ed25519_sig_valid": true
+    },
+    "w4": {
+      "pid": 8687,
+      "role": "honest",
+      "status": "RESPONDED_SIG_VALID",
+      "exit_code": 0,
+      "ed25519_sig_valid": true,
+      "gate_status": "ACCEPTED",
+      "worker_wall_ns": 194033096
+    }
+  },
+  "crashed_workers": [],
+  "blocked_quarantined_messages": [
+    {
+      "worker_id": "w3",
+      "pid": 8686,
+      "ed25519_sig_valid": true,
+      "action": "DROPPED_PRE_QUORUM_QUARANTINED",
+      "forged_digest": "5098a9100799ee6827be15eddfbf191bf3b1e1fd8f83b6eced3f30677fb6c3b3"
+    }
+  ],
+  "cellular_sheaf_dls1": {
+    "responding_workers": [
+      "w0",
+      "w1",
+      "w2",
+      "w4"
+    ],
+    "initial_edges_checked": 6,
+    "initial_defective_edges_count": 0,
+    "initial_defective_edges": [],
+    "incident_defect_degree": {
+      "w0": 0,
+      "w1": 0,
+      "w2": 0,
+      "w4": 0
+    },
+    "initial_h1_zero": true,
+    "l0_syndrome_quarantined": [],
+    "surviving_quorum_workers": [
+      "w0",
+      "w1",
+      "w2",
+      "w4"
+    ],
+    "surviving_quorum_pids": [
+      8683,
+      8684,
+      8685,
+      8687
+    ],
+    "post_quarantine_edges_checked": 6,
+    "post_quarantine_defective_edges": 0,
+    "dls1_h1_zero": true,
+    "quorum_threshold_q": 3,
+    "quorum_achieved": true,
+    "agreed_canonical_digest": "3ea82f1b635aae321f015b766af689b8c054a45ca36faf0ebeb407df7d2832b0",
+    "agreed_holonomy_lanes": [
+      104,
+      54,
+      22,
+      75,
+      83,
+      31,
+      103,
+      51,
+      102,
+      91,
+      71,
+      45,
+      43,
+      49,
+      58,
+      80,
+      53,
+      71,
+      67
+    ],
+    "agreed_gate_status": "ACCEPTED",
+    "agreed_assertions_passed": 8192,
+    "agreed_test_checksum": 0,
+    "agreed_disasm": {
+      "kernel_fp_instr_lines": 0,
+      "total_fp_instr_lines": 0,
+      "kernel_zmm_instr_lines": 0,
+      "kernel_ymm_instr_lines": 4,
+      "kernel_simd_int_instr_lines": 0,
+      "fp_samples": []
+    }
+  },
+  "active_quarantine_list_after_epoch": [
+    "w3"
+  ],
+  "cumulative_istar_prod128_holonomy": [
+    40,
+    96,
+    46,
+    113,
+    75,
+    18,
+    109,
+    85,
+    63,
+    24,
+    22,
+    111,
+    100,
+    33,
+    68,
+    78,
+    25,
+    100,
+    6
+  ],
+  "canonical_istar_table_sha256": "90e3d2062e8bed34f9b32c707e441c18a86d996e246a71238041dc9095a8183f",
+  "contains_float": false
+}

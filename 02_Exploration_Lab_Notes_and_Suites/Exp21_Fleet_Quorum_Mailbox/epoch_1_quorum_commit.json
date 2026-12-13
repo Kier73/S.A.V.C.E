@@ -1,0 +1,189 @@
+{
+  "epoch": 1,
+  "task_id": "task_dot_i16",
+  "kernel_kind": "dot_i16",
+  "kernel_symbol": "savce_kernel_dot_i16",
+  "c_source_sha256": "766471422599baaa42df9650d93e6bbdb6c974224a2e2322b68b101b9ac2171e",
+  "c_source_bytes": 1360,
+  "qwen_inference": {
+    "tokens_generated": 20,
+    "wall_ns": 2443916129,
+    "tok_per_sec_milli": 8183,
+    "k6_holonomy_checks_passed": 20,
+    "raw_output_preview": "```cpp\nop=dot_product\nwidth=256\nvec_len=256"
+  },
+  "fleet_n_workers": 5,
+  "quorum_q": 3,
+  "epoch_wall_ns": 411588137,
+  "worker_statuses": {
+    "w0": {
+      "pid": 8650,
+      "role": "honest",
+      "status": "RESPONDED_SIG_VALID",
+      "exit_code": 0,
+      "ed25519_sig_valid": true,
+      "gate_status": "ACCEPTED",
+      "worker_wall_ns": 195127165
+    },
+    "w1": {
+      "pid": 8651,
+      "role": "honest",
+      "status": "RESPONDED_SIG_VALID",
+      "exit_code": 0,
+      "ed25519_sig_valid": true,
+      "gate_status": "ACCEPTED",
+      "worker_wall_ns": 170390633
+    },
+    "w2": {
+      "pid": 8652,
+      "role": "honest",
+      "status": "RESPONDED_SIG_VALID",
+      "exit_code": 0,
+      "ed25519_sig_valid": true,
+      "gate_status": "ACCEPTED",
+      "worker_wall_ns": 209245935
+    },
+    "w3": {
+      "pid": 8653,
+      "role": "byzantine",
+      "status": "RESPONDED_SIG_VALID",
+      "exit_code": 0,
+      "ed25519_sig_valid": true,
+      "gate_status": "ACCEPTED",
+      "worker_wall_ns": 214928144
+    },
+    "w4": {
+      "pid": 8654,
+      "role": "crash",
+      "status": "CRASHED",
+      "exit_code": 73
+    }
+  },
+  "crashed_workers": [
+    {
+      "worker_id": "w4",
+      "pid": 8654,
+      "role": "crash",
+      "exit_code": 73,
+      "expected_crash_code_73": true
+    }
+  ],
+  "blocked_quarantined_messages": [],
+  "cellular_sheaf_dls1": {
+    "responding_workers": [
+      "w0",
+      "w1",
+      "w2",
+      "w3"
+    ],
+    "initial_edges_checked": 6,
+    "initial_defective_edges_count": 3,
+    "initial_defective_edges": [
+      {
+        "u": "w0",
+        "v": "w3",
+        "lane_l0_defect": 7,
+        "digest_mismatch": 1,
+        "total_defect": 8
+      },
+      {
+        "u": "w1",
+        "v": "w3",
+        "lane_l0_defect": 7,
+        "digest_mismatch": 1,
+        "total_defect": 8
+      },
+      {
+        "u": "w2",
+        "v": "w3",
+        "lane_l0_defect": 7,
+        "digest_mismatch": 1,
+        "total_defect": 8
+      }
+    ],
+    "incident_defect_degree": {
+      "w0": 1,
+      "w1": 1,
+      "w2": 1,
+      "w3": 3
+    },
+    "initial_h1_zero": false,
+    "l0_syndrome_quarantined": [
+      "w3"
+    ],
+    "surviving_quorum_workers": [
+      "w0",
+      "w1",
+      "w2"
+    ],
+    "surviving_quorum_pids": [
+      8650,
+      8651,
+      8652
+    ],
+    "post_quarantine_edges_checked": 3,
+    "post_quarantine_defective_edges": 0,
+    "dls1_h1_zero": true,
+    "quorum_threshold_q": 3,
+    "quorum_achieved": true,
+    "agreed_canonical_digest": "e2c9d128f39cc8a0a033e59a8a710065ff056b1f1d475c48b7c388cebc1675f4",
+    "agreed_holonomy_lanes": [
+      60,
+      69,
+      114,
+      77,
+      65,
+      66,
+      98,
+      12,
+      36,
+      32,
+      8,
+      93,
+      7,
+      15,
+      95,
+      108,
+      7,
+      57,
+      32
+    ],
+    "agreed_gate_status": "ACCEPTED",
+    "agreed_assertions_passed": 64,
+    "agreed_test_checksum": -373660,
+    "agreed_disasm": {
+      "kernel_fp_instr_lines": 0,
+      "total_fp_instr_lines": 0,
+      "kernel_zmm_instr_lines": 0,
+      "kernel_ymm_instr_lines": 273,
+      "kernel_simd_int_instr_lines": 162,
+      "fp_samples": []
+    }
+  },
+  "active_quarantine_list_after_epoch": [
+    "w3"
+  ],
+  "cumulative_istar_prod128_holonomy": [
+    60,
+    69,
+    114,
+    77,
+    65,
+    66,
+    98,
+    12,
+    36,
+    32,
+    8,
+    93,
+    7,
+    15,
+    95,
+    108,
+    7,
+    57,
+    32
+  ],
+  "canonical_istar_table_sha256": "90e3d2062e8bed34f9b32c707e441c18a86d996e246a71238041dc9095a8183f",
+  "contains_float": false
+}

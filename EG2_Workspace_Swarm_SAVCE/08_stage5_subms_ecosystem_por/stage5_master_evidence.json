@@ -1,0 +1,41 @@
+{
+  "bundle_filename": "stage5_breakthrough_certified_bundle.tar.gz",
+  "bundle_sha256": "75597fe616541cb53a84d7f0c3aede8d8bd11d369ccae97975b1687969757fdf",
+  "bundle_size_bytes": 2289759,
+  "certification_sha256": "b41aeb349008f368e8675cd6cd0fac0f5b26240843757da496dee34e7a148bfc",
+  "contains_float": false,
+  "date": "2026-12-10",
+  "overall_verdict": "STAGE5_CERTIFIED_PASS",
+  "pinned_artifact_count": 54,
+  "schema": "SAVCE_STAGE5_MASTER_EVIDENCE_V1",
+  "stage5_1_highlights": {
+    "c99_entries_verified": 9925,
+    "c99_mismatches": 0,
+    "e2e_p50_ns_strict_fsync": 20334,
+    "full_wall_tps_strict_fsync": 41206,
+    "shani_fix": "_mm256_zeroupper() eliminated 168 AVX-to-SSE stalls/frame",
+    "spsc_verified_fps_after": 1719814,
+    "verify_frame_ns_after": 354,
+    "verify_frame_ns_before": 17147
+  },
+  "stage5_2_highlights": {
+    "kuramoto_bulk_parity_ppm": 999995,
+    "kuramoto_k5_iters_per_sec": 542946,
+    "libkuramoto_q16_fp_ops": 0,
+    "sheafproof_vld_parity": "PASS",
+    "vl1_mailcpu_adversarial_rejected": 5,
+    "vl1_mailcpu_adversarial_total": 5
+  },
+  "stage5_3_highlights": {
+    "adversarial_substitutions_caught": 10,
+    "adversarial_substitutions_total": 10,
+    "c99_semantic_wal_mismatches": 0,
+    "c99_semantic_wal_verified": 1100,
+    "corpus_chunks": 3072,
+    "hw_por_p50_us": 143,
+    "hw_por_qps_pipeline": 6607,
+    "recall_at_10_1bit_bps": 260,
+    "recall_at_10_2bit_peeled_bps": 8190,
+    "recall_at_10_gain_bps": 7930
+  }
+}

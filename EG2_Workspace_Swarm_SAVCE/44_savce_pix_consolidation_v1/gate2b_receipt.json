@@ -1,0 +1,129 @@
+{
+  "gate": "consolidation_gate_2b",
+  "component": "gate2_adversarial_oracles",
+  "contains_float": false,
+  "root_dir": "/tmp/savce_consolidation_v1/gate2_adversarial_oracles",
+  "shared_abi_core": {
+    "include_dir": "/tmp/savce_consolidation_v1/libsavce_core/include",
+    "lib_path": "/tmp/savce_consolidation_v1/libsavce_core/lib/libsavce_core.a",
+    "lib_sha256": "a96310d8a1a073b207f1361625420d4f078586f69af5c6cfb6f7db5f0af6aa6f",
+    "sha256_backend": "shani"
+  },
+  "artifacts": {
+    "gate2b_runner": {
+      "path": "/tmp/savce_consolidation_v1/gate2_adversarial_oracles/bin/gate2b_runner",
+      "sha256": "ac22c2b6cd9d1b09e7147ba3206bf776b30ce41cc65108a137fb9dbffe3ab38b"
+    },
+    "gate2b_structural_wal": {
+      "path": "/tmp/savce_consolidation_v1/gate2_adversarial_oracles/gate2b_structural.wal",
+      "sha256": "9dc6f80601ca38d088589c3e4bf5a6e6fe7f3782c7f430d9a40d2547b1ce6b45",
+      "bytes": 26112
+    },
+    "user_objects": {
+      "oracle1_pareto_inquiry.o": {
+        "fp_ops": 0,
+        "scalar_xmm_moves": 0,
+        "sha256": "c3e1929e39986b72436beb96a978363868b73ac471aae914909d603b0c0a6b86"
+      },
+      "oracle2_structural_memory.o": {
+        "fp_ops": 0,
+        "scalar_xmm_moves": 0,
+        "sha256": "c65e4cebb3ef0cab3bd2738fff3c2487348da5a8cae15c210ab89be1bf7dab22"
+      },
+      "oracle3_wal_congruence.o": {
+        "fp_ops": 0,
+        "scalar_xmm_moves": 0,
+        "sha256": "7efdd1f46fe3567a96824c180861376d5d94a37a378d398aebf36cf26c4cc965"
+      },
+      "gate2b_runner.o": {
+        "fp_ops": 0,
+        "scalar_xmm_moves": 0,
+        "sha256": "03e2b812877099782fcdd8c235b272861b10a27e5285a58a85247b5960445db9"
+      }
+    }
+  },
+  "oracle1_pareto_inquiry": {
+    "hypotheses": 64,
+    "probes": 16,
+    "samples_per_probe": 16,
+    "instances_tested": 16,
+    "instances_passed": 16,
+    "total_admissible_probes": 111,
+    "total_inadmissible_probes": 145,
+    "total_frontier_members": 56,
+    "overlapping_p90_instances": 10,
+    "dominance_violations": 0,
+    "inadmissible_selections": 0,
+    "frontier_mismatches": 0,
+    "pass": true
+  },
+  "oracle2_structural_memory": {
+    "smuggling_vectors_tested": 5,
+    "smuggling_vectors_rejected": 5,
+    "png_rejected": true,
+    "bmp_rejected": true,
+    "jpeg_rejected": true,
+    "netpbm_p6_rejected": true,
+    "rgba_slab_rejected": true,
+    "legit_payloads_tested": 200,
+    "legit_payloads_accepted": 200,
+    "sweep_proposals": 200,
+    "forged_witness_proposals": 20,
+    "admitted_edges": 96,
+    "rejected_above_threshold": 104,
+    "rejected_forged_witness": 20,
+    "false_promotions_above_400k": 0,
+    "unwitnessed_promotions": 0,
+    "boundary_399999_admitted": true,
+    "boundary_400000_admitted": true,
+    "boundary_400001_rejected": true,
+    "wal_records_written": 96,
+    "wal_bytes_written": 26112,
+    "pass": true
+  },
+  "oracle3_wal_congruence": {
+    "max_supported_states": 1024,
+    "deserialized_states": 32,
+    "deserialized_actions": 3,
+    "deserialized_edges": 96,
+    "minimized_classes": 12,
+    "replay_depth": 5,
+    "clean_paths_checked": 7776,
+    "clean_steps_checked": 11616,
+    "clean_divergences": 0,
+    "corrupt_overmerge_divergences": 3491,
+    "corrupt_edge_divergences": 3126,
+    "corrupt_obs_divergences": 1200,
+    "corruptions_injected": 3,
+    "corruptions_caught_by_core_verifier": 3,
+    "pass": true
+  },
+  "dual_auditor_v5_verify": {
+    "auditor": "dual_auditor_v5",
+    "contains_float": false,
+    "sha256_backend": "shani",
+    "mode": "verify",
+    "path": "/tmp/savce_consolidation_v1/gate2_adversarial_oracles/gate2b_structural.wal",
+    "format": "SAV7",
+    "status": "OK",
+    "status_code": 0,
+    "valid": true,
+    "total_records": 96,
+    "sav6_records": 0,
+    "sav7_records": 96,
+    "original_bytes": 26112,
+    "valid_bytes": 26112,
+    "truncated_tail_bytes": 0,
+    "first_bad_seq": -1,
+    "head_hash_hex": "9a999a18d1983762ff4480c6ef53df8930944c9be18feeaad160182b3dfd1c8e"
+  },
+  "zero_float_zero_trust_audit": {
+    "fp_ops_in_user_objects": 0,
+    "scalar_xmm_in_non_shani_tus": 0,
+    "libm_references": 0,
+    "mmap_shm_references": 0,
+    "dual_auditor_v5_status": "OK",
+    "status": "PASS"
+  },
+  "overall_pass": true
+}

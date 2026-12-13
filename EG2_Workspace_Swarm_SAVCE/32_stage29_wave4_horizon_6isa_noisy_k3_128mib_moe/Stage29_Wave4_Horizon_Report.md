@@ -1,0 +1,25 @@
+# Stage 29 — Wave-4 Horizon: 6-Substrate Multi-ISA Portability, Noisy Bounded-Residual VGI-K3 Lifting & Sub-1% RAM 128 MiB External-Space Paged MoE
+
+**Status**: `STAGE29_CERTIFIED_PASS` (Independently Certified by Zero-Trust Architecture Auditor) **Date**: 2026-12-12 **Host Silicon**: Intel(R) Xeon(R) Platinum 8481C (Sapphire Rapids: AVX-512, GFNI, VPOPCNTDQ, SHA-NI; 2 vCPUs, 7.8 GiB RAM) **Canonical Certification Seal**: `c53636c3446f694feb35450a8c7287e3e25636f495f3f98b38ac56236fafeb3f` (`36` pinned files, `contains_float: false`) **Total WAL64 Frames Audited (`dual_auditor_v4`)**: `674` (`16 + 368 + 290`, `0` mismatches, `0` `dual_div`)
+
+## Executive Summary
+
+Stage 29 attacks the three fundamental real-world adoption walls of the unified 15/15 SAVCE virtual compute architecture in parallel:
+
+1. **Track 29.1 (6-Substrate Multi-ISA Portability)**: Proves exact bit-level invariance (`0 / 1,000` divergence) across **6 heterogeneous execution substrates** — native `x86_64` (AVX-512), cross-compiled `AArch64` (`-march=armv8-a+nofp+nosimd -mgeneral-regs-only`, verified via `qemu-aarch64`), cross-compiled `RISC-V` (`riscv64`, verified via `qemu-riscv64`), zero-import `WASM32` (Node V8), portable `C99`, and `Python` oracle — all producing the identical aggregate SHA-256 `493c2045adc5e47f107422a86b181563c8284a37e11f4f614c5b73574ecd0070`.  
+2. **Track 29.2 (Noisy Bounded-Residual VGI Law Lifting & Calibrated Kleene \$\\mathcal{K}\_3\$ Uncertainty Balls)**: Extends exact VGI law lifting to noisy, non-stationary real-world streams using integer outer/inner bounding balls (`VLKC-Ball` capsules, magic `0x564C4B42`), achieving `0 / 100` stationary false alarms (`22,400 / 22,400` \= `100%` containment), `100 / 100` mid-stream regime shifts caught with `max_detection_lag = 0` frames, `64 / 64` boundary-band frames emitting `K3_UNKNOWN`, and `12,172 MB/s` (`40.9x` over scalar) 2T AVX-512 throughput.  
+3. **Track 29.3 (Sub-1% RAM 128 MiB External-Space Paged Tropical–Ternary MoE over Live TLSv1.3 mTLS)**: Streams a real `134,217,728`\-byte (`128 MiB`, `8L x 16E = 128` experts, `469,762,048` 2-bit ternary weights) external-space model via pure `pread()` (`0` `mmap`/`shm_*`) using only **`439,552` B (`0.3274%` / `3,274 ppm`)** peak local MoE RAM at **`447 tok/s`** over live OpenSSL `TLSv1.3` (`TLS_AES_256_GCM_SHA384`) mTLS, with `256 / 256` live GFNI `RS(32,28)` Rowhammer heals (`0` logit drift) and `32 / 32` tampered pages rejected.
+
+## Verification Matrix
+
+| Track | Artifact / Binary | Key Quantitative Metrics | Zero-Float / Isolation | WAL64 Audit (`dual_auditor_v4`) |
+| :---- | :---- | :---- | :---- | :---- |
+| **29.1 Multi-ISA (6 Substrates)** | `eg2_multi_isa_x86_64_v29` (`45,536` B), `aarch64` (`71,208` B), `riscv64` (`46,136` B), `multi_isa_v29.wasm` (`21,189` B, `0` imports) | `0/1,000` divergence across all 6 substrates; `1,000/1,000` roundtrips; `64/64` adversarial rejects; `256/256` Q16.16 Birkhoff-Monoid compositions (`5/5` Catalan identical, `0` mass drift); `12,323x` `t=10^6` jump speedup (`11,891 ns` vs `146.54 ms`) | `0` FP, `0` `libm`, `0` `mmap`/`shm_*` across all 3 native ELFs | `16` frames, `0` mismatches, `2I=7`, tip `47c7c184ef45843fe262514f2b265139` |
+| **29.2 Noisy VGI \$\\mathcal{K}\_3\$ Lifter** | `eg2_noisy_vgi_k3_lifter_v29` (`41,688` B) | `0/100` stationary false alarms (`22,400/22,400` containment); `100/100` regime shifts caught (`max_detection_lag=0`); `64/64` boundary `K3_UNKNOWN`; `12,172 MB/s` (`40.9x` vs scalar `297 MB/s`); `0` 3-mode parity mismatches | `0` FP arith/cmp/cvt, `0` `libm`, `0` `mmap`/`shm_*` (*note: `32` GCC `vinsertps $0xe` integer-lane move idioms in `avx512_scan_worker`*) | `368` frames, `0` mismatches, `2I=49`, tip `7ba8b829a77a2c6421d909c9180b6d2d` |
+| **29.3 Sub-1% RAM 128 MiB Paged MoE** | `eg2_extspace_128mib_paged_moe_v29` (`58,064` B) \+ `moe_128mib_128experts.eg2ext` (`134,217,728` B) | `439,552` B (`0.3274%`) peak MoE RAM; `447 tok/s` (`256` tokens / `8` streams in `571 ms`, `536.87 MiB` paged across `131,072` SHA-NI verified pages) over live `TLSv1.3`; `256/256` GFNI `RS(32,28)` Rowhammer heals (`0` drift); `32/32` tamper rejects | `0` FP/idiom, `0` `libm`, `0` `mmap`/`shm_*`; `NEEDED`: `libssl.so.3`, `libcrypto.so.3`, `libc.so.6` | `290` frames, `0` mismatches, `2I=119`, tip `db37f08eb60cf70d912e537e5c4fe03c` |
+
+## Independent Audit & Archive Integrity
+
+- **Certification Receipt**: `stage29_final_audit_certification.json` (`15,075` B, SHA-256 `ad4d24ab0654eaacc1ed05b0d50fa1148c25f056a87f3429c2607ab16d930604`, `contains_float: false`).  
+- **Source & Evidence Bundle**: `stage29_wave4_horizon_certified_bundle.tar.gz` (`118 KB`, SHA-256 `ec4246a1adbcc736c5a012f74f11d602840a2787bb11bebddbd98126681ee4cf`).  
+- **Mathematics Ledger Entry**: `15_Stage29_Wave4_Horizon_6ISA_NoisyK3_128MiB_PagedMoE_Ledger.md` in `SAVCE_Mathematics_Ledger`.

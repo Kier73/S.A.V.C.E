@@ -1,0 +1,314 @@
+{
+  "audit_date": "2026-12-11",
+  "auditor": "Independent Zero-Trust Architecture Auditor (Stage 14 Final Certification)",
+  "certification_sha256": "77d721d4f41799c7947a25a14380c30d8b4de59e0868c7944c281a6679849fa1",
+  "contains_float": false,
+  "gates": {
+    "master_zero_float_receipts": {
+      "stage14_1_report_floats": 0,
+      "stage14_2_report_floats": 0,
+      "stage14_3_report_floats": 0,
+      "stage14_4_report_floats": 0,
+      "total_float_hits": 0,
+      "verdict": "PASS"
+    },
+    "stage14_1_closed_loop_upgrade": {
+      "all_zero_libm": true,
+      "entries_per_node": 1178,
+      "final_holonomy": 20,
+      "honest_head_sha256": "5f89be13858b35cc3299a00e324e7beb2ef066146da3fa1ca7e59bd5c78eb859",
+      "honest_wals_audited": 5,
+      "libeg2_self_emitted_hotswap_v14_fp_ops": 0,
+      "libeg2_tampered_rogue_v14_fp_ops": 0,
+      "max_audit_entries_per_sec": 13724804,
+      "min_audit_entries_per_sec": 12140074,
+      "mismatches": 0,
+      "report_contains_float": false,
+      "rollback_to_identity": true,
+      "savce_autonomous_loop_v14_fp_ops": 0,
+      "verdict": "PASS"
+    },
+    "stage14_2_gsdg_v2_and_training": {
+      "all_zero_libm": true,
+      "eg2_gsdg_eval_v14_fp_ops": 0,
+      "jsonl_records_verified": 1210,
+      "jsonl_sha256": "44212dbf19a59d4278071af82a99bfdf12dc581afdb4ecaa72c05e7e827d9c77",
+      "jsonl_sha256_matches_report": true,
+      "libint_matmul_v14_fp_ops": 0,
+      "pillar_counts": {
+        "1": 311,
+        "2": 124,
+        "3": 364,
+        "4": 411
+      },
+      "report_contains_float": false,
+      "spot_compiled_pillar2_fp_ops": 0,
+      "verdict": "PASS"
+    },
+    "stage14_3_nonstationary_sheaf_resonance": {
+      "dual_auditor_v3_entries_verified": 48,
+      "dual_auditor_v3_final_holonomy": 64,
+      "dual_auditor_v3_head_sha256": "4547b2f4cdba43aa366dc0a608780c4367b3b3f7f5cc93061f674bc32fc971a4",
+      "dual_auditor_v3_mismatches": 0,
+      "dual_auditor_v3_rollback_to_identity": true,
+      "ecpu_rcpu_resonance_v14_fp_ops": 0,
+      "links_libm": false,
+      "live_cwd_independent_spot_run_head_matches_disk": true,
+      "report_contains_float": false,
+      "stage13_seq_mismatch_remediated": true,
+      "verdict": "PASS"
+    },
+    "stage14_4_ultrametric_moe_curiosity": {
+      "all_zero_libm": true,
+      "libeg2_ultrametric_moe_v14_fp_ops": 0,
+      "libeg2_ultrametric_moe_v14_isa": {
+        "sha256rnds2": 96,
+        "vpdpbusd": 65,
+        "vpmuldq": 74,
+        "vpopcntq": 260
+      },
+      "live_spot_run_rc": 0,
+      "report_contains_float": false,
+      "ultrametric_moe_v14_fp_ops": 0,
+      "verdict": "PASS"
+    }
+  },
+  "host_platform": "Intel Xeon Platinum 8481C (AVX-512/VNNI/VPOPCNTQ/GFNI/SHA-NI/MOVDIR64B/RDTSCP/CLFLUSHOPT, Linux 6.12.105+)",
+  "overall_verdict": "STAGE14_CERTIFIED_PASS",
+  "pinned_artifacts": {
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/bin/savce_autonomous_loop_v14": {
+      "sha256": "4b7f7ba968cb451c49074ed1fee288faacec49493a25a798452b7d3fd31d34d9",
+      "size_bytes": 325184
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/emitted/builder_fused_block_v14.c": {
+      "sha256": "b760e966e58b51f3e7cec28075bbcba68865592804b8d0855b39112c6caac3ad",
+      "size_bytes": 20570
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/emitted/builder_fused_block_v14.receipt.txt": {
+      "sha256": "9397469355d8f7294a429d7106e89b636d953b007e4e345ef43396961928eed4",
+      "size_bytes": 367
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/emitted/libeg2_self_emitted_hotswap_v14.so": {
+      "sha256": "0d1a218a086a2827d0f8cec6e92f3772cfc84dd5a7b44415cd83433c0fe80bfb",
+      "size_bytes": 49272
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/emitted/libeg2_tampered_rogue_v14.so": {
+      "sha256": "aae94d0a13db30bb2542b78c25ddd00caf04eecd30460ee53f60b773f84622ae",
+      "size_bytes": 15280
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/emitted/self_emitted_hotswap_v14.c": {
+      "sha256": "a321e45a3206a121590547c46808f3316249f6bc220ee7c89f7ee0452ec0175c",
+      "size_bytes": 46776
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/logs/autonomous_loop_v14_run.json": {
+      "sha256": "9d0d8325bd7072e08bc2609d8f48f021accc484e58fa6ea874ed93cd52613ccc",
+      "size_bytes": 9406
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/logs/k7_spec_merkle_vl1.jsonl": {
+      "sha256": "7727c89382218ecfd891c113bba9135ba2f1ee47a246f6fe205d7e63ad647317",
+      "size_bytes": 1459
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/memory/engineering_memory_v4.eg2m": {
+      "sha256": "3102e05d3b626879803d1f94a55aa624a458488c6e450726ede1d92e63355f02",
+      "size_bytes": 3504
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/src/audit_and_report_stage14_1.py": {
+      "sha256": "ca627d733cc949111d6eea60243671cd72431fde911ea7ed7415fdd1b3e0419f",
+      "size_bytes": 14667
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/src/eg2_hotswap_abi_v13.h": {
+      "sha256": "1ec44349ec5a0e9125a847ebf4c52ec9f4222dfbae46e92ca458bcf0d180cf62",
+      "size_bytes": 5423
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/src/eg2_hotswap_v14_abi_bridge.c.inc": {
+      "sha256": "21f619babb3324c686c2295c1f303800aa7380d6099c8f320a2fa41df38ff38e",
+      "size_bytes": 26189
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/src/eg2_tampered_rogue_v14.c": {
+      "sha256": "99710eb7b30dd7c8b58c8b8e58d4c69d27f1508e42c2407fed76705969435a83",
+      "size_bytes": 2227
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/src/eg2_v11_luts.h": {
+      "sha256": "df35c086e0ac45b31d120e5546f789262e1b2e68968003a1f0369e421815c685",
+      "size_bytes": 238499
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/src/eg2_v13_speculative_engine.c": {
+      "sha256": "06648c545d3b1352262d0e93e3fa5094d142ab2ca0b4263c8599ca3075742411",
+      "size_bytes": 101497
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/src/kn_primitives.h": {
+      "sha256": "a33b26ed141e35e4b0b1b02b6e1f801c7e58cfd134725f973ab57c9ae0bedcbc",
+      "size_bytes": 8821
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/src/rcpu_gfni_resonance_v14.h": {
+      "sha256": "e0b61dba2e05dcb733143bea4a1e76688c9145eb6d75fdab2282cc291c82b2ff",
+      "size_bytes": 8799
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/src/savce_autonomous_loop_v14.c": {
+      "sha256": "a3756a5351da3bad6149686d14a2613deb7e9318dc72c1a4f99e831a8b76a10c",
+      "size_bytes": 105208
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/src/wal_frame64.h": {
+      "sha256": "87227cc6263bf19bff42782a6784508b8a8a0bbd4614e6e2bfa4cb5dbcb12764",
+      "size_bytes": 10339
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/stage14_1_report.json": {
+      "sha256": "90ca806dc7d1288a85828d6288684b10ecb2082847ffd4572c7f8552de6bc859",
+      "size_bytes": 19632
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/wal/node_0.wal64": {
+      "sha256": "34561d392c1224a3546437bdfd5128299f210f784122fd8e2e37429aed73b067",
+      "size_bytes": 75392
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/wal/node_1.wal64": {
+      "sha256": "34561d392c1224a3546437bdfd5128299f210f784122fd8e2e37429aed73b067",
+      "size_bytes": 75392
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/wal/node_2.wal64": {
+      "sha256": "34561d392c1224a3546437bdfd5128299f210f784122fd8e2e37429aed73b067",
+      "size_bytes": 75392
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/wal/node_3.wal64": {
+      "sha256": "34561d392c1224a3546437bdfd5128299f210f784122fd8e2e37429aed73b067",
+      "size_bytes": 75392
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/wal/node_4.wal64": {
+      "sha256": "34561d392c1224a3546437bdfd5128299f210f784122fd8e2e37429aed73b067",
+      "size_bytes": 75392
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/wal/node_5.wal64": {
+      "sha256": "34561d392c1224a3546437bdfd5128299f210f784122fd8e2e37429aed73b067",
+      "size_bytes": 75392
+    },
+    "/tmp/stage14_autonomous_loop/stage14_1_closed_loop_upgrade/wal/node_6.wal64": {
+      "sha256": "34561d392c1224a3546437bdfd5128299f210f784122fd8e2e37429aed73b067",
+      "size_bytes": 75392
+    },
+    "/tmp/stage14_autonomous_loop/stage14_2_gsdg_v2_and_training/bin/eg2_gsdg_eval_v14": {
+      "sha256": "6edc6af6a7afdba8bbb98927e32d9b710bb7293b4c9a6e21355e48a3d4f1c7c7",
+      "size_bytes": 30120
+    },
+    "/tmp/stage14_autonomous_loop/stage14_2_gsdg_v2_and_training/bin/libint_matmul_v14.so": {
+      "sha256": "e64363df35ba7f524531293782d8402b0b008c4c3a892831c8bfbfbb2110004b",
+      "size_bytes": 15976
+    },
+    "/tmp/stage14_autonomous_loop/stage14_2_gsdg_v2_and_training/data/gsdg_v14_factory_summary.json": {
+      "sha256": "2ac110daf76ac3dbb243c73727796ed39ad671a0f1db58cdd72ed9a170b4783b",
+      "size_bytes": 4148
+    },
+    "/tmp/stage14_autonomous_loop/stage14_2_gsdg_v2_and_training/models/gsdg_rag_v14.eg2r": {
+      "sha256": "fc500639d7e67122e42ec2eba5f853c5438d07e8e8f6ae5a27fe8922447bfd49",
+      "size_bytes": 20088
+    },
+    "/tmp/stage14_autonomous_loop/stage14_2_gsdg_v2_and_training/models/savce_gsdg_b158_v14.eg2t": {
+      "sha256": "76fa52b9865e47725e30e6d8b0a780f1be250517cdd9fc28bc2e22aa9d9b9c95",
+      "size_bytes": 5178588
+    },
+    "/tmp/stage14_autonomous_loop/stage14_2_gsdg_v2_and_training/models/train_summary_v14.json": {
+      "sha256": "4bf66413198bc96da02dce2bc1c92607513f89fc84fdfcf11c9a70434d0be4c1",
+      "size_bytes": 1600
+    },
+    "/tmp/stage14_autonomous_loop/stage14_2_gsdg_v2_and_training/savce_gsdg_verified_v14.jsonl": {
+      "sha256": "44212dbf19a59d4278071af82a99bfdf12dc581afdb4ecaa72c05e7e827d9c77",
+      "size_bytes": 1125503
+    },
+    "/tmp/stage14_autonomous_loop/stage14_2_gsdg_v2_and_training/scripts/gsdg_factory_v14.py": {
+      "sha256": "9828b2c8f44998daa3eb97f73120c810419a7453c4f076f531f295f3512c9cdc",
+      "size_bytes": 136837
+    },
+    "/tmp/stage14_autonomous_loop/stage14_2_gsdg_v2_and_training/scripts/run_stage14_2_eval.py": {
+      "sha256": "85a3cc158afa5b3cd6fa5ca8befb2682703965ee5e7b1798df41fca702578c55",
+      "size_bytes": 14697
+    },
+    "/tmp/stage14_autonomous_loop/stage14_2_gsdg_v2_and_training/scripts/train_gsdg_b158_v14.py": {
+      "sha256": "01b4f928ad1fdd3fd49acdf8509d4ba18d0ddcdbc580ba3a622928b667102655",
+      "size_bytes": 25024
+    },
+    "/tmp/stage14_autonomous_loop/stage14_2_gsdg_v2_and_training/src/eg2_gsdg_eval_v14.c": {
+      "sha256": "ffda91b1f6dafc68fa97ad28425fef0f28a6b0828e6c2f1435e3fb035bd2ba99",
+      "size_bytes": 34108
+    },
+    "/tmp/stage14_autonomous_loop/stage14_2_gsdg_v2_and_training/src/int_matmul_v14.c": {
+      "sha256": "4e1b24e709e58141356b6cddeb8c0f5a0013709422e5c890289c0ecfba03350e",
+      "size_bytes": 2080
+    },
+    "/tmp/stage14_autonomous_loop/stage14_2_gsdg_v2_and_training/stage14_2_report.json": {
+      "sha256": "859f1e2fa25bd55d70f716d1a43f5c73edb668f4dd2fabc36f7800e1372eb175",
+      "size_bytes": 27467
+    },
+    "/tmp/stage14_autonomous_loop/stage14_3_nonstationary_sheaf_resonance/Chimera_Bifurcation_and_Seam_Obstruction_v14.md": {
+      "sha256": "78065fbc7c3bee0e93a969f4bb1716a35e852e8655e855f08c19bd7530f50f89",
+      "size_bytes": 6212
+    },
+    "/tmp/stage14_autonomous_loop/stage14_3_nonstationary_sheaf_resonance/bin/ecpu_rcpu_resonance_v14": {
+      "sha256": "2c0f0ef297bffeca7f2a88d9465847bc8ae585673c7392c42c9c27e88b821bcd",
+      "size_bytes": 91960
+    },
+    "/tmp/stage14_autonomous_loop/stage14_3_nonstationary_sheaf_resonance/logs/ecpu_rcpu_v14_run.json": {
+      "sha256": "6979721868a2c94e353026bebb0657e63ef82d31cf3716ac8f6d7104b16efe8b",
+      "size_bytes": 10757
+    },
+    "/tmp/stage14_autonomous_loop/stage14_3_nonstationary_sheaf_resonance/src/audit_and_report_stage14_3.py": {
+      "sha256": "f60ccdbf784cb2eee9da537b425fffec98dbf3218f0d3b8d996fcb2f04e30801",
+      "size_bytes": 13227
+    },
+    "/tmp/stage14_autonomous_loop/stage14_3_nonstationary_sheaf_resonance/src/ecpu_rcpu_resonance_v14.c": {
+      "sha256": "53b245719fc2cf7303490ae2f4011cd199cc3cbf8e572caa6eeb79219a6894a0",
+      "size_bytes": 106711
+    },
+    "/tmp/stage14_autonomous_loop/stage14_3_nonstationary_sheaf_resonance/src/kn_primitives.h": {
+      "sha256": "a33b26ed141e35e4b0b1b02b6e1f801c7e58cfd134725f973ab57c9ae0bedcbc",
+      "size_bytes": 8821
+    },
+    "/tmp/stage14_autonomous_loop/stage14_3_nonstationary_sheaf_resonance/src/wal_frame64.h": {
+      "sha256": "87227cc6263bf19bff42782a6784508b8a8a0bbd4614e6e2bfa4cb5dbcb12764",
+      "size_bytes": 10339
+    },
+    "/tmp/stage14_autonomous_loop/stage14_3_nonstationary_sheaf_resonance/stage14_3_report.json": {
+      "sha256": "a0b925cea98dba6e15fc50916d47f41bac8a54f1546de2ce871e7a4214057f89",
+      "size_bytes": 13487
+    },
+    "/tmp/stage14_autonomous_loop/stage14_3_nonstationary_sheaf_resonance/wal/ecpu_rcpu_v14.wal64": {
+      "sha256": "e9d39193486854d18bc168de51c7080183dfb399cff87c4902f77fe20ca5e96a",
+      "size_bytes": 3072
+    },
+    "/tmp/stage14_autonomous_loop/stage14_4_ultrametric_moe_curiosity/Ultrametric_5adic_Ternary_MoE_Findings_v14.md": {
+      "sha256": "a62c0a5fbf443626999c5f317e2525b2bae15d167b37e496d361f6b8ecf818d5",
+      "size_bytes": 8311
+    },
+    "/tmp/stage14_autonomous_loop/stage14_4_ultrametric_moe_curiosity/bin/ultrametric_moe_v14": {
+      "sha256": "243053f0894c20bc4bc23d6719920cdd07402ba95c4b0d13b06aceaf9d6d6237",
+      "size_bytes": 33912
+    },
+    "/tmp/stage14_autonomous_loop/stage14_4_ultrametric_moe_curiosity/include/eg2_ultrametric_moe_v14.h": {
+      "sha256": "c5542b5c2d793aa0c47c3a4eec84d47d9992be7e5e9f52cdc5901b332f873e00",
+      "size_bytes": 7654
+    },
+    "/tmp/stage14_autonomous_loop/stage14_4_ultrametric_moe_curiosity/lib/libeg2_ultrametric_moe_v14.so": {
+      "sha256": "11f1422eb316b1ec134b20bf4d2993f62975e18e3add4c79d72564d548c1c23f",
+      "size_bytes": 79208
+    },
+    "/tmp/stage14_autonomous_loop/stage14_4_ultrametric_moe_curiosity/logs/ultrametric_moe_v14_run.json": {
+      "sha256": "ae39299c2e98ae57a4fc81afed53fec95ea7b874634731f3e6d4841026b8e441",
+      "size_bytes": 9736
+    },
+    "/tmp/stage14_autonomous_loop/stage14_4_ultrametric_moe_curiosity/src/audit_and_report_stage14_4.py": {
+      "sha256": "288272ca897dda3037d952f2c136359d2ef5ba8fafb26df1a7dcf75d744fa046",
+      "size_bytes": 7885
+    },
+    "/tmp/stage14_autonomous_loop/stage14_4_ultrametric_moe_curiosity/src/eg2_ultrametric_moe_v14.c": {
+      "sha256": "5a9b6b65d05fd132b30e6f5e570d3462c1a3f9b8a78e117e4bd313dcb2aacce5",
+      "size_bytes": 80292
+    },
+    "/tmp/stage14_autonomous_loop/stage14_4_ultrametric_moe_curiosity/src/ultrametric_moe_v14.c": {
+      "sha256": "828b0c27c88b534e8ade03ccbd347ff163615c82062e279d0d729280ea36a517",
+      "size_bytes": 37117
+    },
+    "/tmp/stage14_autonomous_loop/stage14_4_ultrametric_moe_curiosity/stage14_4_report.json": {
+      "sha256": "e22a690467d03af12368434f095e92cd66cf7b2c5e0ff543078959d63daf03ca",
+      "size_bytes": 12587
+    }
+  },
+  "pinned_artifacts_count": 58,
+  "schema_version": "stage14_final_audit_certification_v1"
+}

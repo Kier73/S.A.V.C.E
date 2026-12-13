@@ -1,0 +1,190 @@
+{
+  "stage": "39.1",
+  "track": "Physically Separated TLSv1.3 mTLS Multi-Observer Fleet + E-CPU High-Water Authority & VGI GroundMorphism Witnesses",
+  "discharges": [
+    "PIX-006",
+    "PIX-012 Seam 3"
+  ],
+  "contains_float": false,
+  "all_tests_pass": true,
+  "lingering_processes_count": 0,
+  "static_zero_float_zero_trust_audit": {
+    "translation_units": {
+      "observer_raw_bytesd.o": {
+        "fp_op_count": 0,
+        "xmm_ref_count": 0,
+        "has_shani_insns": false,
+        "has_vzeroupper": false
+      },
+      "observer_raster_structd.o": {
+        "fp_op_count": 0,
+        "xmm_ref_count": 0,
+        "has_shani_insns": false,
+        "has_vzeroupper": false
+      },
+      "observer_affordance_ctrld.o": {
+        "fp_op_count": 0,
+        "xmm_ref_count": 0,
+        "has_shani_insns": false,
+        "has_vzeroupper": false
+      },
+      "observer_common.o": {
+        "fp_op_count": 0,
+        "xmm_ref_count": 0,
+        "has_shani_insns": false,
+        "has_vzeroupper": false
+      },
+      "crypto_tls_util.o": {
+        "fp_op_count": 0,
+        "xmm_ref_count": 0,
+        "has_shani_insns": false,
+        "has_vzeroupper": false
+      },
+      "ecpu_vgi_coordinator.o": {
+        "fp_op_count": 0,
+        "xmm_ref_count": 0,
+        "has_shani_insns": false,
+        "has_vzeroupper": false
+      },
+      "sha256_shani.o": {
+        "fp_op_count": 0,
+        "xmm_ref_count": 0,
+        "has_shani_insns": true,
+        "has_vzeroupper": true
+      }
+    },
+    "binaries": {
+      "observer_raw_bytesd": {
+        "sha256": "688600c6a4e683e0a2cce3fc18945e6aacca53038712f997fc25634b64849e3a",
+        "fp_op_count": 0,
+        "libm_count": 0,
+        "forbidden_mmap_shm_count": 0,
+        "forbidden_mmap_shm_syms": []
+      },
+      "observer_raster_structd": {
+        "sha256": "598542c95936ea97fde52ec6a8b23edc0bade3087dc6be076cb2388995a0bae8",
+        "fp_op_count": 0,
+        "libm_count": 0,
+        "forbidden_mmap_shm_count": 0,
+        "forbidden_mmap_shm_syms": []
+      },
+      "observer_affordance_ctrld": {
+        "sha256": "14574b3043e05f55abd1d7c60253663ac083f113f88aa1805d383c7717affcac",
+        "fp_op_count": 0,
+        "libm_count": 0,
+        "forbidden_mmap_shm_count": 0,
+        "forbidden_mmap_shm_syms": []
+      },
+      "ecpu_vgi_coordinator": {
+        "sha256": "9d323b79b1c04c5a90bd9975eb9adc43335af742a35a8b05e0b798033975eb71",
+        "fp_op_count": 0,
+        "libm_count": 0,
+        "forbidden_mmap_shm_count": 0,
+        "forbidden_mmap_shm_syms": []
+      }
+    }
+  },
+  "runtime_falsification_results": {
+    "coordinator_pid": 65662,
+    "observers": {
+      "ground_1_raw_bytes": {
+        "pid": 65659,
+        "tls_version": "TLSv1.3",
+        "cert_sha256": "a671daf70a1cab11a30eefc5433dc741fc18c9fd6ba9e66b3643172322745496",
+        "ed25519_pub": "026259dd9fff052877fbedd1b4bb3794a1acbb317762f4bd54d7da9b8c23d88d"
+      },
+      "ground_2_raster_struct": {
+        "pid": 65660,
+        "tls_version": "TLSv1.3",
+        "cert_sha256": "0f6cf51da875cddef28948ce0892920e1b2178c36a2e88aef3c4a845f2282a34",
+        "ed25519_pub": "a69fdc136953c6aecb6ecde4c9f98125df31cc04139260e58849e5f678e021ac",
+        "vgi_morphism_g1_g2": "8cc4eef5ca16d8e290b6b864f3e6095600e36b21c6555d5667fdb8b90671d1d1"
+      },
+      "ground_3_affordance_ctrl": {
+        "pid": 65661,
+        "tls_version": "TLSv1.3",
+        "cert_sha256": "4daffcd956f0d8c17ad5cbd4774f8a603a2ece4c3a8440da48bbfe1c79aba38b",
+        "ed25519_pub": "3195d5d0c4d3ce8c4134a6b18d92a3e5e8d76af8df7a2979ed37d47b7b020037",
+        "vgi_morphism_g2_g3": "37eb7630632d2286e5b1d7f1d284658b7350115d0b33a634b6e3e38a99220b79"
+      }
+    },
+    "falsification_matrix": {
+      "test_1_valid_3_observer_join": {
+        "code": 0,
+        "status": "ADMITTED",
+        "pass": true
+      },
+      "test_2_correlated_observer_spoofing": {
+        "code": 2,
+        "status": "REJECTED_CORRELATED_OBSERVERS",
+        "pass": true
+      },
+      "test_3a_tampered_vgi_morphism": {
+        "code": 6,
+        "status": "REJECTED_UNWITNESSED_MORPHISM",
+        "pass": true
+      },
+      "test_3b_omitted_vgi_morphism": {
+        "code": 6,
+        "status": "REJECTED_UNWITNESSED_MORPHISM",
+        "pass": true
+      },
+      "test_4_ecpu_high_water_regression": {
+        "code": 5,
+        "status": "REJECTED_HIGH_WATER_REGRESSION",
+        "pass": true
+      },
+      "test_5a_precondition_borrowing_unknown": {
+        "code": 7,
+        "status": "REJECTED_PRECONDITION_BORROWING",
+        "pass": true
+      },
+      "test_5b_precondition_borrowing_false": {
+        "code": 7,
+        "status": "REJECTED_PRECONDITION_BORROWING",
+        "pass": true
+      }
+    },
+    "test_6_sustained_load": {
+      "warmup_joins_admitted": 32,
+      "target_joins": 1024,
+      "admitted_joins": 1024,
+      "final_high_water_epoch": 1157,
+      "total_elapsed_us": 788798,
+      "latency_min_us": 735,
+      "latency_avg_us": 770,
+      "latency_p50_us": 764,
+      "latency_p95_us": 792,
+      "latency_p99_us": 853,
+      "latency_max_us": 1718,
+      "throughput_joins_per_sec": 1298,
+      "vmrss_kib": {
+        "ecpu_vgi_coordinator": {
+          "before": 2720,
+          "after": 2720,
+          "delta_kib": 0,
+          "delta_bytes": 0
+        },
+        "observer_raw_bytesd": {
+          "before": 2660,
+          "after": 2660,
+          "delta_kib": 0,
+          "delta_bytes": 0
+        },
+        "observer_raster_structd": {
+          "before": 2708,
+          "after": 2708,
+          "delta_kib": 0,
+          "delta_bytes": 0
+        },
+        "observer_affordance_ctrld": {
+          "before": 2664,
+          "after": 2664,
+          "delta_kib": 0,
+          "delta_bytes": 0
+        }
+      },
+      "pass": true
+    }
+  }
+}

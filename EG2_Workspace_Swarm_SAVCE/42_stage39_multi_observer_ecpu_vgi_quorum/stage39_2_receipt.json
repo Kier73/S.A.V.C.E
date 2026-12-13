@@ -1,0 +1,308 @@
+{
+  "stage": "39.2",
+  "track": "Fail-Closed JoinSession, Sheaf H1 CONFLICT Preservation & Conflict-Driven Inquiry Loop (4-ISA Bit-Exact Quorum)",
+  "contains_float": false,
+  "status": "PASS",
+  "quorum_summary": {
+    "mandatory_scenarios_passed": 6,
+    "mandatory_scenarios_total": 6,
+    "counterfactual_scenarios_passed": 2,
+    "counterfactual_scenarios_total": 2,
+    "isa_quorum_bit_exact": "4/4",
+    "total_targets_bit_exact_including_x86_portable": "5/5"
+  },
+  "stage38_2_calibrated_p90_ns_profile": {
+    "reveal": 99070,
+    "step_full": 435157,
+    "step_roi": 68783
+  },
+  "zero_float_and_zero_trust_audit": {
+    "x86_64_core_fp_or_xmm_instructions": 0,
+    "shani_tu_has_sha256rnds2": true,
+    "shani_tu_has_vzeroupper": true,
+    "shani_tu_fp_arith_instructions": 0,
+    "aarch64_user_fp_instructions": 0,
+    "riscv64_user_fp_instructions": 0,
+    "libm_linked_count": 0,
+    "forbidden_mmap_shm_symbol_count": 0,
+    "wasm32_imports": 0,
+    "wasm32_fp_types": 0,
+    "wasm32_binary_bytes": 10833
+  },
+  "mandatory_scenarios": {
+    "1_ADMIT_CLEAN": {
+      "quorum_4_of_4_bit_exact": true,
+      "quorum_5_of_5_with_portable_bit_exact": true,
+      "decision_witness_sha256": "0d3e978195c32acf271aed31da0475fe9732ceb5b51b062ab2de194a05ee2c75",
+      "isa_digests": {
+        "x86_64_shani": "0d3e978195c32acf271aed31da0475fe9732ceb5b51b062ab2de194a05ee2c75",
+        "x86_64_portable": "0d3e978195c32acf271aed31da0475fe9732ceb5b51b062ab2de194a05ee2c75",
+        "aarch64_qemu": "0d3e978195c32acf271aed31da0475fe9732ceb5b51b062ab2de194a05ee2c75",
+        "riscv64_qemu": "0d3e978195c32acf271aed31da0475fe9732ceb5b51b062ab2de194a05ee2c75",
+        "wasm32_wasmtime": "0d3e978195c32acf271aed31da0475fe9732ceb5b51b062ab2de194a05ee2c75"
+      },
+      "result": {
+        "scenario": 1,
+        "status": "ADMITTED",
+        "distinct_observers": 3,
+        "h1_obstructions": 0,
+        "majority_vote_forbidden": 1,
+        "verifier_ran": 1,
+        "verifier_counted_as_observer": 0,
+        "cross_modality_forbidden": 1,
+        "conflict_pred": 0,
+        "conflict_true": 0,
+        "conflict_false": 0,
+        "inquiry_status": "NOT_INVOKED",
+        "inquiry_probe": "none",
+        "inquiry_obs_cost": 0,
+        "inquiry_int_cost": 0,
+        "inquiry_frontier": 0,
+        "inquiry_blocked": 0,
+        "witness_a": "0000000000000000000000000000000000000000000000000000000000000000",
+        "witness_b": "0000000000000000000000000000000000000000000000000000000000000000",
+        "digest": "0d3e978195c32acf271aed31da0475fe9732ceb5b51b062ab2de194a05ee2c75"
+      }
+    },
+    "2_REFUSE_CORRELATED_OBSERVERS": {
+      "quorum_4_of_4_bit_exact": true,
+      "quorum_5_of_5_with_portable_bit_exact": true,
+      "decision_witness_sha256": "0268f1379af589304d0e919081bae46ee9fca5f088f3ea1f15d12bc5bb826c49",
+      "isa_digests": {
+        "x86_64_shani": "0268f1379af589304d0e919081bae46ee9fca5f088f3ea1f15d12bc5bb826c49",
+        "x86_64_portable": "0268f1379af589304d0e919081bae46ee9fca5f088f3ea1f15d12bc5bb826c49",
+        "aarch64_qemu": "0268f1379af589304d0e919081bae46ee9fca5f088f3ea1f15d12bc5bb826c49",
+        "riscv64_qemu": "0268f1379af589304d0e919081bae46ee9fca5f088f3ea1f15d12bc5bb826c49",
+        "wasm32_wasmtime": "0268f1379af589304d0e919081bae46ee9fca5f088f3ea1f15d12bc5bb826c49"
+      },
+      "result": {
+        "scenario": 2,
+        "status": "REFUSED_CORRELATED",
+        "distinct_observers": 2,
+        "h1_obstructions": 0,
+        "majority_vote_forbidden": 1,
+        "verifier_ran": 0,
+        "verifier_counted_as_observer": 0,
+        "cross_modality_forbidden": 1,
+        "conflict_pred": 0,
+        "conflict_true": 0,
+        "conflict_false": 0,
+        "inquiry_status": "NOT_INVOKED",
+        "inquiry_probe": "none",
+        "inquiry_obs_cost": 0,
+        "inquiry_int_cost": 0,
+        "inquiry_frontier": 0,
+        "inquiry_blocked": 0,
+        "witness_a": "0000000000000000000000000000000000000000000000000000000000000000",
+        "witness_b": "0000000000000000000000000000000000000000000000000000000000000000",
+        "digest": "0268f1379af589304d0e919081bae46ee9fca5f088f3ea1f15d12bc5bb826c49"
+      }
+    },
+    "3_REFUSE_STALE_REVISION": {
+      "quorum_4_of_4_bit_exact": true,
+      "quorum_5_of_5_with_portable_bit_exact": true,
+      "decision_witness_sha256": "2db581a02f31466d152cd36ee6f4db0b587b2fdd641822d5292fd22b917b0764",
+      "isa_digests": {
+        "x86_64_shani": "2db581a02f31466d152cd36ee6f4db0b587b2fdd641822d5292fd22b917b0764",
+        "x86_64_portable": "2db581a02f31466d152cd36ee6f4db0b587b2fdd641822d5292fd22b917b0764",
+        "aarch64_qemu": "2db581a02f31466d152cd36ee6f4db0b587b2fdd641822d5292fd22b917b0764",
+        "riscv64_qemu": "2db581a02f31466d152cd36ee6f4db0b587b2fdd641822d5292fd22b917b0764",
+        "wasm32_wasmtime": "2db581a02f31466d152cd36ee6f4db0b587b2fdd641822d5292fd22b917b0764"
+      },
+      "result": {
+        "scenario": 3,
+        "status": "REFUSED_STALE_PIN",
+        "distinct_observers": 3,
+        "h1_obstructions": 0,
+        "majority_vote_forbidden": 1,
+        "verifier_ran": 0,
+        "verifier_counted_as_observer": 0,
+        "cross_modality_forbidden": 1,
+        "conflict_pred": 0,
+        "conflict_true": 0,
+        "conflict_false": 0,
+        "inquiry_status": "NOT_INVOKED",
+        "inquiry_probe": "none",
+        "inquiry_obs_cost": 0,
+        "inquiry_int_cost": 0,
+        "inquiry_frontier": 0,
+        "inquiry_blocked": 0,
+        "witness_a": "0000000000000000000000000000000000000000000000000000000000000000",
+        "witness_b": "0000000000000000000000000000000000000000000000000000000000000000",
+        "digest": "2db581a02f31466d152cd36ee6f4db0b587b2fdd641822d5292fd22b917b0764"
+      }
+    },
+    "4_PRESERVE_SHEAF_CONFLICT_2V1": {
+      "quorum_4_of_4_bit_exact": true,
+      "quorum_5_of_5_with_portable_bit_exact": true,
+      "decision_witness_sha256": "c7ca6a630585ae5f271179bcdd6f7a619fc0f30f0c612b3a6e4d3adb6aaef796",
+      "isa_digests": {
+        "x86_64_shani": "c7ca6a630585ae5f271179bcdd6f7a619fc0f30f0c612b3a6e4d3adb6aaef796",
+        "x86_64_portable": "c7ca6a630585ae5f271179bcdd6f7a619fc0f30f0c612b3a6e4d3adb6aaef796",
+        "aarch64_qemu": "c7ca6a630585ae5f271179bcdd6f7a619fc0f30f0c612b3a6e4d3adb6aaef796",
+        "riscv64_qemu": "c7ca6a630585ae5f271179bcdd6f7a619fc0f30f0c612b3a6e4d3adb6aaef796",
+        "wasm32_wasmtime": "c7ca6a630585ae5f271179bcdd6f7a619fc0f30f0c612b3a6e4d3adb6aaef796"
+      },
+      "result": {
+        "scenario": 4,
+        "status": "CONFLICT_PRESERVED",
+        "distinct_observers": 3,
+        "h1_obstructions": 1,
+        "majority_vote_forbidden": 1,
+        "verifier_ran": 0,
+        "verifier_counted_as_observer": 0,
+        "cross_modality_forbidden": 1,
+        "conflict_pred": 1,
+        "conflict_true": 2,
+        "conflict_false": 1,
+        "inquiry_status": "SELECTED",
+        "inquiry_probe": "step_roi",
+        "inquiry_obs_cost": 68783,
+        "inquiry_int_cost": 20,
+        "inquiry_frontier": 1,
+        "inquiry_blocked": 1,
+        "witness_a": "0b8ce1552aea3d4190b587f50c252a6c7574f05e290940c87aacf23feadc5112",
+        "witness_b": "7f763d52fd8efd5b1d35db276b0d4dcfdbbf5bde397c05c31df741a88cdde6db",
+        "digest": "c7ca6a630585ae5f271179bcdd6f7a619fc0f30f0c612b3a6e4d3adb6aaef796"
+      }
+    },
+    "5_REFUSE_MODEL_PRECONDITION": {
+      "quorum_4_of_4_bit_exact": true,
+      "quorum_5_of_5_with_portable_bit_exact": true,
+      "decision_witness_sha256": "d025397335c78281618d56075c97a42b5e5d45b916cb73ad8e0a60c33d8c18ac",
+      "isa_digests": {
+        "x86_64_shani": "d025397335c78281618d56075c97a42b5e5d45b916cb73ad8e0a60c33d8c18ac",
+        "x86_64_portable": "d025397335c78281618d56075c97a42b5e5d45b916cb73ad8e0a60c33d8c18ac",
+        "aarch64_qemu": "d025397335c78281618d56075c97a42b5e5d45b916cb73ad8e0a60c33d8c18ac",
+        "riscv64_qemu": "d025397335c78281618d56075c97a42b5e5d45b916cb73ad8e0a60c33d8c18ac",
+        "wasm32_wasmtime": "d025397335c78281618d56075c97a42b5e5d45b916cb73ad8e0a60c33d8c18ac"
+      },
+      "result": {
+        "scenario": 5,
+        "status": "REFUSED_PRECONDITION",
+        "distinct_observers": 3,
+        "h1_obstructions": 0,
+        "majority_vote_forbidden": 1,
+        "verifier_ran": 1,
+        "verifier_counted_as_observer": 0,
+        "cross_modality_forbidden": 1,
+        "conflict_pred": 0,
+        "conflict_true": 0,
+        "conflict_false": 0,
+        "inquiry_status": "NOT_INVOKED",
+        "inquiry_probe": "none",
+        "inquiry_obs_cost": 0,
+        "inquiry_int_cost": 0,
+        "inquiry_frontier": 0,
+        "inquiry_blocked": 0,
+        "witness_a": "0000000000000000000000000000000000000000000000000000000000000000",
+        "witness_b": "0000000000000000000000000000000000000000000000000000000000000000",
+        "digest": "d025397335c78281618d56075c97a42b5e5d45b916cb73ad8e0a60c33d8c18ac"
+      }
+    },
+    "6_REFUSE_INSUFFICIENT_OBSERVATION": {
+      "quorum_4_of_4_bit_exact": true,
+      "quorum_5_of_5_with_portable_bit_exact": true,
+      "decision_witness_sha256": "0d0e30619edc8f11db71456db40206c661c70efdfa4a2b2f6c3a1fa1c41c2be0",
+      "isa_digests": {
+        "x86_64_shani": "0d0e30619edc8f11db71456db40206c661c70efdfa4a2b2f6c3a1fa1c41c2be0",
+        "x86_64_portable": "0d0e30619edc8f11db71456db40206c661c70efdfa4a2b2f6c3a1fa1c41c2be0",
+        "aarch64_qemu": "0d0e30619edc8f11db71456db40206c661c70efdfa4a2b2f6c3a1fa1c41c2be0",
+        "riscv64_qemu": "0d0e30619edc8f11db71456db40206c661c70efdfa4a2b2f6c3a1fa1c41c2be0",
+        "wasm32_wasmtime": "0d0e30619edc8f11db71456db40206c661c70efdfa4a2b2f6c3a1fa1c41c2be0"
+      },
+      "result": {
+        "scenario": 6,
+        "status": "REFUSED_INSUFFICIENT",
+        "distinct_observers": 3,
+        "h1_obstructions": 0,
+        "majority_vote_forbidden": 1,
+        "verifier_ran": 1,
+        "verifier_counted_as_observer": 0,
+        "cross_modality_forbidden": 1,
+        "conflict_pred": 0,
+        "conflict_true": 0,
+        "conflict_false": 0,
+        "inquiry_status": "NOT_INVOKED",
+        "inquiry_probe": "none",
+        "inquiry_obs_cost": 0,
+        "inquiry_int_cost": 0,
+        "inquiry_frontier": 0,
+        "inquiry_blocked": 0,
+        "witness_a": "0000000000000000000000000000000000000000000000000000000000000000",
+        "witness_b": "0000000000000000000000000000000000000000000000000000000000000000",
+        "digest": "0d0e30619edc8f11db71456db40206c661c70efdfa4a2b2f6c3a1fa1c41c2be0"
+      }
+    }
+  },
+  "counterfactual_inquiry_scenarios": {
+    "7_PRESERVE_SHEAF_CONFLICT_2V1_LATENCY_FLIP": {
+      "quorum_4_of_4_bit_exact": true,
+      "quorum_5_of_5_with_portable_bit_exact": true,
+      "decision_witness_sha256": "ef1c8f86251bbcd47737c4920302b75bae54ff1ba7f433bb7ba8280473be2ce7",
+      "isa_digests": {
+        "x86_64_shani": "ef1c8f86251bbcd47737c4920302b75bae54ff1ba7f433bb7ba8280473be2ce7",
+        "x86_64_portable": "ef1c8f86251bbcd47737c4920302b75bae54ff1ba7f433bb7ba8280473be2ce7",
+        "aarch64_qemu": "ef1c8f86251bbcd47737c4920302b75bae54ff1ba7f433bb7ba8280473be2ce7",
+        "riscv64_qemu": "ef1c8f86251bbcd47737c4920302b75bae54ff1ba7f433bb7ba8280473be2ce7",
+        "wasm32_wasmtime": "ef1c8f86251bbcd47737c4920302b75bae54ff1ba7f433bb7ba8280473be2ce7"
+      },
+      "result": {
+        "scenario": 7,
+        "status": "CONFLICT_PRESERVED",
+        "distinct_observers": 3,
+        "h1_obstructions": 1,
+        "majority_vote_forbidden": 1,
+        "verifier_ran": 0,
+        "verifier_counted_as_observer": 0,
+        "cross_modality_forbidden": 1,
+        "conflict_pred": 1,
+        "conflict_true": 2,
+        "conflict_false": 1,
+        "inquiry_status": "SELECTED",
+        "inquiry_probe": "step_full",
+        "inquiry_obs_cost": 1133087,
+        "inquiry_int_cost": 20,
+        "inquiry_frontier": 1,
+        "inquiry_blocked": 1,
+        "witness_a": "0b8ce1552aea3d4190b587f50c252a6c7574f05e290940c87aacf23feadc5112",
+        "witness_b": "7f763d52fd8efd5b1d35db276b0d4dcfdbbf5bde397c05c31df741a88cdde6db",
+        "digest": "ef1c8f86251bbcd47737c4920302b75bae54ff1ba7f433bb7ba8280473be2ce7"
+      }
+    },
+    "8_PRESERVE_SHEAF_CONFLICT_2V1_INADMISSIBLE": {
+      "quorum_4_of_4_bit_exact": true,
+      "quorum_5_of_5_with_portable_bit_exact": true,
+      "decision_witness_sha256": "8896573da85af9416eb1a83151c64e0a2f2a6adb21cdf18fc803440289f14bae",
+      "isa_digests": {
+        "x86_64_shani": "8896573da85af9416eb1a83151c64e0a2f2a6adb21cdf18fc803440289f14bae",
+        "x86_64_portable": "8896573da85af9416eb1a83151c64e0a2f2a6adb21cdf18fc803440289f14bae",
+        "aarch64_qemu": "8896573da85af9416eb1a83151c64e0a2f2a6adb21cdf18fc803440289f14bae",
+        "riscv64_qemu": "8896573da85af9416eb1a83151c64e0a2f2a6adb21cdf18fc803440289f14bae",
+        "wasm32_wasmtime": "8896573da85af9416eb1a83151c64e0a2f2a6adb21cdf18fc803440289f14bae"
+      },
+      "result": {
+        "scenario": 8,
+        "status": "CONFLICT_PRESERVED",
+        "distinct_observers": 3,
+        "h1_obstructions": 1,
+        "majority_vote_forbidden": 1,
+        "verifier_ran": 0,
+        "verifier_counted_as_observer": 0,
+        "cross_modality_forbidden": 1,
+        "conflict_pred": 1,
+        "conflict_true": 2,
+        "conflict_false": 1,
+        "inquiry_status": "NO_COMPLETE_POLICY",
+        "inquiry_probe": "none",
+        "inquiry_obs_cost": 0,
+        "inquiry_int_cost": 0,
+        "inquiry_frontier": 0,
+        "inquiry_blocked": 3,
+        "witness_a": "0b8ce1552aea3d4190b587f50c252a6c7574f05e290940c87aacf23feadc5112",
+        "witness_b": "7f763d52fd8efd5b1d35db276b0d4dcfdbbf5bde397c05c31df741a88cdde6db",
+        "digest": "8896573da85af9416eb1a83151c64e0a2f2a6adb21cdf18fc803440289f14bae"
+      }
+    }
+  }
+}

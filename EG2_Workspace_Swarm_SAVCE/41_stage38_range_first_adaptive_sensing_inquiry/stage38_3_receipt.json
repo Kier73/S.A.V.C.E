@@ -1,0 +1,92 @@
+{
+  "stage": "38.3",
+  "track": "Blind Resolver, HTTP 412 Torn-Revision Chaos & FileVisor WAL64 Crash-Tail Recovery",
+  "contains_float": false,
+  "status": "PASS",
+  "transport": {
+    "protocol": "TLSv1.3",
+    "mtls_enforced": true,
+    "pxrd_signature_alg": "Ed25519",
+    "payload_digest_alg": "SHA-256-SHA-NI",
+    "hidden_state_transmitted": false
+  },
+  "suites": {
+    "suite_a_clean_blind_resolution": {
+      "hidden_states": 4,
+      "intentions": 3,
+      "total_cases": 12,
+      "passed_cases": 12,
+      "post_hoc_audit_agreed": 12,
+      "pass": true
+    },
+    "suite_b_http412_torn_revision_storm": {
+      "injected_advances": 64,
+      "http_412_aborts": 64,
+      "byte_identical_revision_aborts": 32,
+      "mixed_revision_joins": 0,
+      "clean_repin_completions": 64,
+      "pass": true
+    },
+    "suite_c_adversarial_tampering_rejection": {
+      "attack_classes": 4,
+      "rejected_fail_closed": 4,
+      "classes_verified": [
+        "modified_payload_digest_1bit_flip",
+        "wrong_probe_order_step_roi_before_reveal",
+        "outcome_not_in_pinned_policy_branch",
+        "forged_or_stale_revision_pin_replay"
+      ],
+      "pass": true
+    },
+    "suite_d_crash_tail_recovery": {
+      "trials": 64,
+      "recoveries_passed": 64,
+      "exit_73_trials": 32,
+      "sigkill_trials": 32,
+      "duplicate_external_probes": 0,
+      "digest_drifts": 0,
+      "truncated_tail_bytes_total": 11808,
+      "pass": true
+    },
+    "suite_e_sustained_load_memory_hygiene": {
+      "inquiries_total": 2048,
+      "inquiries_passed": 2048,
+      "client_vmrss_pre_kib": 2808,
+      "client_vmrss_post_kib": 2808,
+      "client_vmrss_delta_kib": 0,
+      "host_vmrss_pre_kib": 2784,
+      "host_vmrss_post_kib": 2784,
+      "host_vmrss_delta_kib": 0,
+      "pass": true
+    }
+  },
+  "zero_float_and_zero_trust_audit": {
+    "non_shani_fp_instructions": 0,
+    "non_shani_xmm_move_idioms": 0,
+    "shani_tu_fp_instructions": 0,
+    "shani_tu_has_sha256rnds2": true,
+    "shani_tu_has_vzeroupper": true,
+    "linked_binaries_fp_instructions": 0,
+    "libm_dependencies": 0,
+    "mmap_or_shm_symbols": 0
+  },
+  "artifacts": {
+    "measurement_hostd": {
+      "path": "/tmp/stage38_range_first_adaptive_sensing_inquiry/stage38_3_blind_resolver_torn_revision_chaos/measurement_hostd",
+      "bytes": 32264,
+      "sha256": "9095b594e61ad29483840d71ac45f88cb5c14bd4e05279b19638357cc5afbf22"
+    },
+    "blind_resolver_harness": {
+      "path": "/tmp/stage38_range_first_adaptive_sensing_inquiry/stage38_3_blind_resolver_torn_revision_chaos/blind_resolver_harness",
+      "bytes": 41496,
+      "sha256": "797fdf19cc1e3fa26506ec7a7bb99d093cb445a93396056d83fabc3658ad6124"
+    },
+    "wal64_journal": {
+      "path": "/tmp/stage38_range_first_adaptive_sensing_inquiry/stage38_3_blind_resolver_torn_revision_chaos/stage38_3_wal64.bin",
+      "bytes": 1260288,
+      "committed_records": 4923,
+      "record_stride_bytes": 256,
+      "sha256": "03c939739aa231c92a5c3215d872d35a506da48948d536f5ad4ca393bf764e56"
+    }
+  }
+}

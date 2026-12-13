@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.zip binary
+*.tar.gz binary
+*.gz binary
+*.docx binary
+*.pdf binary
+*.eg2t binary
+*.eg2v binary

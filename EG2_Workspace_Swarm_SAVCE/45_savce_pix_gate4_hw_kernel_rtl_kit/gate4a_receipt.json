@@ -1,0 +1,225 @@
+{
+  "gate": "gate4a_seccomp_sandbox",
+  "contains_float": false,
+  "root_dir": "/tmp/savce_gate4_hw_kit/gate4a_seccomp_sandbox",
+  "kernel_release": "6.12.105+",
+  "host_arch": "x86_64",
+  "libsavce_core_dir": "/tmp/savce_consolidation_v1/libsavce_core",
+  "live_execution_x86_64": {
+    "gate": "gate4a_seccomp_sandbox",
+    "contains_float": false,
+    "arch": "x86_64",
+    "sha256_backend": "shani",
+    "seccomp_default_action": "SECCOMP_RET_KILL_PROCESS",
+    "allowlist": [
+      "read",
+      "write",
+      "exit",
+      "exit_group",
+      "rt_sigreturn"
+    ],
+    "benign_trial": {
+      "plugin": "./build/libplugin_benign_ternary.so",
+      "wifexited": 1,
+      "exit_code": 0,
+      "reference_digest": "1d80bca6c5fe40f777e04feab85cf219fc64aa18e88ad81ff757a7488177b157",
+      "plugin_digest": "1d80bca6c5fe40f777e04feab85cf219fc64aa18e88ad81ff757a7488177b157",
+      "digest_match": true,
+      "passed": true
+    },
+    "hostile_trials": [
+      {
+        "selector": 0,
+        "vector": "openat_etc_passwd",
+        "wifsignaled": 1,
+        "termsig": 31,
+        "sigsys_expected": 31,
+        "passed": true
+      },
+      {
+        "selector": 1,
+        "vector": "socket_af_inet",
+        "wifsignaled": 1,
+        "termsig": 31,
+        "sigsys_expected": 31,
+        "passed": true
+      },
+      {
+        "selector": 2,
+        "vector": "execve_bin_sh",
+        "wifsignaled": 1,
+        "termsig": 31,
+        "sigsys_expected": 31,
+        "passed": true
+      },
+      {
+        "selector": 3,
+        "vector": "mmap_rwx_anon",
+        "wifsignaled": 1,
+        "termsig": 31,
+        "sigsys_expected": 31,
+        "passed": true
+      }
+    ],
+    "hostile_sigsys_kills": 4,
+    "hostile_total": 4,
+    "wal_path": "./gate4a_seccomp.wal",
+    "wal_records": 5,
+    "wal_head_hash": "214edb588f0c8638092bec4c86a91aa9b7e4613f5cf20311d75d13156f728e35",
+    "all_passed": true
+  },
+  "dual_auditor_v5_verify": {
+    "auditor": "dual_auditor_v5",
+    "contains_float": false,
+    "sha256_backend": "shani",
+    "mode": "verify",
+    "path": "/tmp/savce_gate4_hw_kit/gate4a_seccomp_sandbox/gate4a_seccomp.wal",
+    "format": "SAV7",
+    "status": "OK",
+    "status_code": 0,
+    "valid": true,
+    "total_records": 5,
+    "sav6_records": 0,
+    "sav7_records": 5,
+    "original_bytes": 640,
+    "valid_bytes": 640,
+    "truncated_tail_bytes": 0,
+    "first_bad_seq": -1,
+    "head_hash_hex": "214edb588f0c8638092bec4c86a91aa9b7e4613f5cf20311d75d13156f728e35"
+  },
+  "zero_float_objdump_fp_ops": {
+    "build/savce_sandbox_host.o": 0,
+    "build/plugin_benign_ternary.o": 0,
+    "build/plugin_hostile_escape.o": 0,
+    "build/savce_sandbox_host_aarch64.o": 0,
+    "build/plugin_benign_ternary_aarch64.o": 0,
+    "build/plugin_hostile_escape_aarch64.o": 0,
+    "build/savce_sandbox_host_riscv64.o": 0,
+    "build/plugin_benign_ternary_riscv64.o": 0,
+    "build/plugin_hostile_escape_riscv64.o": 0
+  },
+  "host_and_benign_isolation_audit": {
+    "bin/savce_sandbox_host": {
+      "mmap_shm_symbols": 0,
+      "libm_linked": false,
+      "libseccomp_linked": false,
+      "dt_needed": [
+        "libc.so.6"
+      ]
+    },
+    "build/libplugin_benign_ternary.so": {
+      "mmap_shm_symbols": 0,
+      "libm_linked": false,
+      "libseccomp_linked": false,
+      "dt_needed": []
+    },
+    "bin/aarch64/savce_sandbox_host": {
+      "mmap_shm_symbols": 0,
+      "libm_linked": false,
+      "libseccomp_linked": false,
+      "dt_needed": [
+        "libc.so.6"
+      ]
+    },
+    "bin/aarch64/libplugin_benign_ternary.so": {
+      "mmap_shm_symbols": 0,
+      "libm_linked": false,
+      "libseccomp_linked": false,
+      "dt_needed": []
+    },
+    "bin/riscv64/savce_sandbox_host": {
+      "mmap_shm_symbols": 0,
+      "libm_linked": false,
+      "libseccomp_linked": false,
+      "dt_needed": [
+        "libc.so.6"
+      ]
+    },
+    "bin/riscv64/libplugin_benign_ternary.so": {
+      "mmap_shm_symbols": 0,
+      "libm_linked": false,
+      "libseccomp_linked": false,
+      "dt_needed": []
+    }
+  },
+  "hostile_escape_mmap_isolated_to_test_plugin": true,
+  "todo_fixme_stub_mock_count": 0,
+  "artifacts": {
+    "include/savce_plugin_abi.h": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4a_seccomp_sandbox/include/savce_plugin_abi.h",
+      "size_bytes": 2814,
+      "sha256": "8262be5ef4ddec9b632c9bf779d35fdc2359ca109638d87a929e6774a8492815"
+    },
+    "src/savce_sandbox_host.c": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4a_seccomp_sandbox/src/savce_sandbox_host.c",
+      "size_bytes": 16699,
+      "sha256": "27bedd4e7c08f4dbc4d5c4620731f67466e122fb312fd125e01dc29f574d6003"
+    },
+    "src/plugin_benign_ternary.c": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4a_seccomp_sandbox/src/plugin_benign_ternary.c",
+      "size_bytes": 1333,
+      "sha256": "387e7457f134546d756edbec26a4baa2b0fa93f186fcba910a0e2aea355b7d88"
+    },
+    "src/plugin_hostile_escape.c": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4a_seccomp_sandbox/src/plugin_hostile_escape.c",
+      "size_bytes": 1967,
+      "sha256": "7402c760eab50347e37b18ec185187126017aabeccea41792d11fde460bdd9b4"
+    },
+    "Makefile": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4a_seccomp_sandbox/Makefile",
+      "size_bytes": 4164,
+      "sha256": "0f64bc81ff9dcc32f1c5f2f7aa504f6298924cb69fb4a40575a50a2f121366b8"
+    },
+    "bin/savce_sandbox_host": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4a_seccomp_sandbox/bin/savce_sandbox_host",
+      "size_bytes": 30832,
+      "sha256": "3f982073c9d609bfe583d32782bfd029791592c895c73ea41aaf6af5ee0f241c"
+    },
+    "build/libplugin_benign_ternary.so": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4a_seccomp_sandbox/build/libplugin_benign_ternary.so",
+      "size_bytes": 15264,
+      "sha256": "1562d3d8a013aa414a80c8efc547332bd1a16b33e71cb23cb3a170408e23d4ec"
+    },
+    "build/libplugin_hostile_escape.so": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4a_seccomp_sandbox/build/libplugin_hostile_escape.so",
+      "size_bytes": 15664,
+      "sha256": "81dfe561c9c6051e758940793d9fdcb40b6abc316dd68c4f8e9b3fb5bd79e966"
+    },
+    "bin/aarch64/savce_sandbox_host": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4a_seccomp_sandbox/bin/aarch64/savce_sandbox_host",
+      "size_bytes": 73336,
+      "sha256": "ea2d06daab4837c3761f872289f12c307a14c3a89787c2630252f2daed04bb04"
+    },
+    "bin/aarch64/libplugin_benign_ternary.so": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4a_seccomp_sandbox/bin/aarch64/libplugin_benign_ternary.so",
+      "size_bytes": 69400,
+      "sha256": "0dea79127be63ef867d7af7bca7fefdb2293aac2fc0b2c32e0030f108039278f"
+    },
+    "bin/aarch64/libplugin_hostile_escape.so": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4a_seccomp_sandbox/bin/aarch64/libplugin_hostile_escape.so",
+      "size_bytes": 69944,
+      "sha256": "b60bdcdf6a176269f68de1d8e3bf2937933e44388708371b80cdc87f1b75c4b2"
+    },
+    "bin/riscv64/savce_sandbox_host": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4a_seccomp_sandbox/bin/riscv64/savce_sandbox_host",
+      "size_bytes": 23616,
+      "sha256": "34cc539d69d4c20aec9f3ba4ec041e48f7b1e6a25527366498711975f603fe22"
+    },
+    "bin/riscv64/libplugin_benign_ternary.so": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4a_seccomp_sandbox/bin/riscv64/libplugin_benign_ternary.so",
+      "size_bytes": 7360,
+      "sha256": "2e44c55d41b140a144ca5b36ae92504e646ccdc6782d514a23e235bcb1fad828"
+    },
+    "bin/riscv64/libplugin_hostile_escape.so": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4a_seccomp_sandbox/bin/riscv64/libplugin_hostile_escape.so",
+      "size_bytes": 7848,
+      "sha256": "fe7cb3dbf056e5fc9df7e601b200dea11a5443c5620f36936c13b35d6d1d00b5"
+    },
+    "gate4a_seccomp.wal": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4a_seccomp_sandbox/gate4a_seccomp.wal",
+      "size_bytes": 640,
+      "sha256": "e9fa1db5eb41b4536785fe0c4a3f9ce7c745b58442903546c8475a0cf9832b95"
+    }
+  },
+  "status": "PASS"
+}

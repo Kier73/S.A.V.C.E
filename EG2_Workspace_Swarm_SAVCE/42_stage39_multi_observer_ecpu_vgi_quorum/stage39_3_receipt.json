@@ -1,0 +1,139 @@
+{
+  "stage": "39.3",
+  "track": "PIX-005 5-State Exactly-Once Action Lifecycle & PIX-006 Partial-Join Crash Recovery over Sharded WAL64 under SIGKILL & Byzantine Spoofing",
+  "discharges": [
+    "PIX-005",
+    "PIX-006"
+  ],
+  "contains_float": false,
+  "all_tests_pass": true,
+  "static_audit_pass": true,
+  "lingering_processes_count": 0,
+  "lingering_processes": [],
+  "artifacts": {
+    "effect_ownerd_bin": "/tmp/stage39_multi_observer_ecpu_vgi_quorum/stage39_3_action_lifecycle_wal64_chaos/bin/effect_ownerd",
+    "action_lifecycle_harness_bin": "/tmp/stage39_multi_observer_ecpu_vgi_quorum/stage39_3_action_lifecycle_wal64_chaos/bin/action_lifecycle_harness",
+    "wal64_journal": {
+      "path": "/tmp/stage39_multi_observer_ecpu_vgi_quorum/stage39_3_action_lifecycle_wal64_chaos/stage39_3_wal64.bin",
+      "size_bytes": 1536512,
+      "sha256": "defbd2a5564bb1c6fc1627e5d7b45bf4ddc6b82b604a1e4ab2339ab8bc7e2529"
+    },
+    "receipt_path": "/tmp/stage39_multi_observer_ecpu_vgi_quorum/stage39_3_action_lifecycle_wal64_chaos/stage39_3_receipt.json"
+  },
+  "static_zero_float_zero_trust_audit": {
+    "translation_units": {
+      "effect_ownerd.o": {
+        "fp_op_count": 0,
+        "xmm_ref_count": 0,
+        "xmm_move_idiom_count": 0,
+        "has_shani_insns": false,
+        "has_vzeroupper": false
+      },
+      "action_lifecycle_harness.o": {
+        "fp_op_count": 0,
+        "xmm_ref_count": 0,
+        "xmm_move_idiom_count": 0,
+        "has_shani_insns": false,
+        "has_vzeroupper": false
+      },
+      "wal64.o": {
+        "fp_op_count": 0,
+        "xmm_ref_count": 0,
+        "xmm_move_idiom_count": 0,
+        "has_shani_insns": false,
+        "has_vzeroupper": false
+      },
+      "crypto_tls_util.o": {
+        "fp_op_count": 0,
+        "xmm_ref_count": 0,
+        "xmm_move_idiom_count": 0,
+        "has_shani_insns": false,
+        "has_vzeroupper": false
+      },
+      "sha256_shani.o": {
+        "fp_op_count": 0,
+        "xmm_ref_count": 0,
+        "xmm_move_idiom_count": 0,
+        "has_shani_insns": true,
+        "has_vzeroupper": true
+      }
+    },
+    "binaries": {
+      "effect_ownerd": {
+        "path": "/tmp/stage39_multi_observer_ecpu_vgi_quorum/stage39_3_action_lifecycle_wal64_chaos/bin/effect_ownerd",
+        "sha256": "597366e4f68d4d40b25c4d4719238690877b2b19f89bbd7203b277873ca89347",
+        "fp_op_count": 0,
+        "libm_count": 0,
+        "forbidden_mmap_shm_count": 0,
+        "forbidden_mmap_shm_syms": []
+      },
+      "action_lifecycle_harness": {
+        "path": "/tmp/stage39_multi_observer_ecpu_vgi_quorum/stage39_3_action_lifecycle_wal64_chaos/bin/action_lifecycle_harness",
+        "sha256": "1128b142735987f6aef155097e18297e09ff71da29abd6d791e8b2554445a15f",
+        "fp_op_count": 0,
+        "libm_count": 0,
+        "forbidden_mmap_shm_count": 0,
+        "forbidden_mmap_shm_syms": []
+      }
+    }
+  },
+  "runtime_falsification_results": {
+    "harness_pid": 66065,
+    "total_elapsed_us": 1985782,
+    "wal64": {
+      "record_size_bytes": 256,
+      "valid_records": 6002,
+      "valid_bytes": 1536512,
+      "truncation_events": 96,
+      "truncated_bytes_total": 18864
+    },
+    "suite_a_mid_commit_crash_recovery": {
+      "trials_total": 64,
+      "exit73_passed": 32,
+      "sigkill_passed": 32,
+      "total_passed": 64,
+      "wal64_tail_truncations": 64,
+      "duplicate_external_dispatches": 0,
+      "passed": true
+    },
+    "suite_b_indeterminate_retry_blocking": {
+      "trials_total": 32,
+      "blocked_fail_closed": 32,
+      "blind_retries": 0,
+      "controlled_redispatch_after_absence_proof_passed": 32,
+      "passed": true
+    },
+    "suite_c_pix006_partial_join_resume": {
+      "trials_total": 32,
+      "exit73_passed": 16,
+      "sigkill_passed": 16,
+      "exact_1fetch_resume_passed": 32,
+      "redundant_observer_refetches": 0,
+      "passed": true
+    },
+    "suite_d_byzantine_spoofing": {
+      "attacks_total": 4,
+      "attacks_rejected": 4,
+      "forged_ed25519_receipt_rejected": true,
+      "regressed_source_revision_rejected": true,
+      "mismatched_intention_digest_rejected": true,
+      "replayed_action_id_duplicate_rejected": true,
+      "passed": true
+    },
+    "suite_e_sustained_load_memory_hygiene": {
+      "lifecycles_total": 1024,
+      "lifecycles_completed": 1024,
+      "duplicate_executions": 0,
+      "elapsed_us": 334259,
+      "harness_vmrss_before_kib": 4872,
+      "harness_vmrss_after_kib": 4872,
+      "harness_vmrss_delta_kib": 0,
+      "daemon_vmrss_before_kib": 3020,
+      "daemon_vmrss_after_kib": 3020,
+      "daemon_vmrss_delta_kib": 0,
+      "passed": true
+    },
+    "effect_ownerd_pid": 66064,
+    "effect_ownerd_exit_code": 0
+  }
+}

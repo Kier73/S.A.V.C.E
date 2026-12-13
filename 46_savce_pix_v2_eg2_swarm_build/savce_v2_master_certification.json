@@ -1,0 +1,58 @@
+{
+  "schema": "savce.pix.v2.master_certification.v1",
+  "certified_at_utc": "2026-12-13T00:44:46.886832+00:00",
+  "overall_status": "SAVCE_PIX_V2_CERTIFIED_PASS",
+  "zero_float_all_c11_libraries": true,
+  "shared_libraries_live_load": {
+    "m1_eg2ext_engine/libeg2_runtime.so": {
+      "loaded": true,
+      "size_bytes": 25064,
+      "sha256": "40cf6f08a913f3237991433a9179a49425c1c7ecba81dfd3481d1c1637984636"
+    },
+    "m2_m4_transport_adapters/libvipc_transport.so": {
+      "loaded": true,
+      "size_bytes": 20976,
+      "sha256": "b84192b0ebfabb49ab7a09102c3d51fa03535a4910b34d913cdfe54567c6f622"
+    },
+    "m3_memory_compaction/libvlk_compactor.so": {
+      "loaded": true,
+      "size_bytes": 24248,
+      "sha256": "2b4256037be377b7d76503354cb7270d2e8a991fdf806eefc405640aa6a3c9f8"
+    },
+    "m5_swarm_gatekeeper/libistar_holonomy.so": {
+      "loaded": true,
+      "size_bytes": 24848,
+      "sha256": "1a7aae3bf16a6aaf32a5537aa61909d84cbf181f80870e91a3de095f4ccbf7cd"
+    }
+  },
+  "milestone_statuses": {
+    "M1_eg2ext_airlock_runtime": "CERTIFIED",
+    "M2_vipc_filevisor_M4_ingress": "CERTIFIED_PASS",
+    "M3_vlk_compaction_proof_dag": "CERTIFIED",
+    "M4_istar_rtl_M5_swarm_gatekeeper": "CERTIFIED_PASS"
+  },
+  "key_metrics": {
+    "m1_bits_per_weight": 1.6081,
+    "m1_matryoshka_4_dims_exact": true,
+    "m1_online_softmax_32perm_divergence_ppm": 0,
+    "m1_lora_adapters_verified": 5,
+    "m1_zero_leak_unmount": true,
+    "m2_vipc_frames_per_sec": 212422,
+    "m2_vipc_avg_latency_us": 4.707,
+    "m2_vipc_os_exit_73_replayed": 0,
+    "m2_filevisor_503_healed": "3/3",
+    "m4_structural_vision_redundant_reduction": "94.44%",
+    "m3_transitions_compacted": 10240,
+    "m3_quotient_compaction_ratio": 156.2791,
+    "m3_replay_bit_divergence": 0,
+    "m3_merkle_inclusion": "129/129 (100%)",
+    "m4_istar_single_lane_ns": 2.369,
+    "m4_istar_8lane_ns": 5.303,
+    "m4_istar_rtl_vectors_passed": "256/256",
+    "m4_istar_yosys_cells": 3679,
+    "m5_promoted_winner": "cand2_swar_4x",
+    "m5_speedup_vs_baseline": 6.963,
+    "m5_feistel_zero_residual_all": true,
+    "m5_k5_quorum_passed": true
+  }
+}

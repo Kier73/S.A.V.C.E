@@ -1,0 +1,61 @@
+# 00 — SAVCE Mathematics Index & Master Taxonomy
+
+**Ledger Track:** Stage 17.4 — Mathematical Frontier Researcher & Drive/Internet Knowledge Archivist  
+**Date:** 2026-12-11  
+**Workspace:** `/tmp/stage17_unified_frontier/stage17_4_math_frontier_ledger/`  
+**Substrate Anchor:** Intel Xeon Platinum 8481C (Sapphire Rapids: AVX-512 VNNI/VPOPCNTQ/BITALG, GFNI, SHA-NI, MOVDIR64B; 2 MiB L2 / 105 MiB L3; zero-float runtime invariant)
+
+---
+
+## 1\. Purpose & Reading Guide
+
+This ledger establishes the authoritative mathematical map of **Substrate Agnostic Virtual Computation Explorations (SAVCE)** across Explorations 01–11 and Stages 1–17. It separates what has been **empirically verified on silicon**, what has been **partially explored in Google Drive archives**, and what represents a **brand-new frontier combination** grounded in 2025–2026 live mathematical literature.
+
+### Ledger Structure
+
+1. [**00\_SAVCE\_Mathematics\_Index.md**](./00_SAVCE_Mathematics_Index.md) *(this document)* — Master taxonomy of all mathematical domains in SAVCE, maturity status, hardware ISA bindings, and cross-document navigation.  
+2. [**01\_Drive\_Mathematical\_Inventory.md**](./01_Drive_Mathematical_Inventory.md) — Exhaustive 20-term Google Drive audit across `EG2_Workspace_Swarm` and wider Drive repositories, documenting exact titles, verified Drive URLs, prior coverage depth, and explicit mathematical gaps.  
+3. [**02\_Recent\_Advancements\_and\_Novel\_Combinations.md**](./02_Recent_Advancements_and_Novel_Combinations.md) — Synthesis of 17 verified live internet/arXiv advancements (2025–2026) across cellular sheaves, \$p\$-adic/Bruhat–Tits geometry, tropical/ternary/finite-field algebra, and higher-order simplicial Kuramoto dynamics, culminating in **5 concrete, falsifiable cross-domain mathematical combinations** uniquely enabled by SAVCE's zero-float silicon substrate.  
+4. [**03\_Mathematical\_Formulations\_Log\_Stage1\_to\_Stage17.md**](./03_Mathematical_Formulations_Log_Stage1_to_Stage17.md) — Formal mathematical log of exact definitions, theorems, equations, fixed-point scalings, and empirical falsification boundaries from Explorations 01–11 and Stages 1–17.  
+5. [**stage17\_4\_math\_ledger\_manifest.json**](./stage17_4_math_ledger_manifest.json) — Zero-float (`contains_float == False`) cryptographic manifest containing SHA-256 digests of all 4 ledger files, verified Drive hit counts, and verified live internet URLs.
+
+---
+
+## 2\. Master Taxonomy of SAVCE Mathematical Domains
+
+Each domain is classified into one of three strict maturity statuses:
+
+- **`Empirically Verified`**: Implemented in zero-float C99/C11/Verilog or verified Python harnesses, audited on live Sapphire Rapids silicon (or formal dual-auditor parity), with recorded falsification boundaries.  
+- **`Partially Explored in Drive`**: Present in Drive lab notes, prototypes, or theoretical audits (`SPECULATION.md`, `PAPER_03`, `SheafProof-VL`, `COMPLEXITY_DYNAMICS_LOG`, etc.) but not yet fused into the live Stage 1–16 SAVCE C11/AVX-512 runtime.  
+- **`Novel Frontier Combination`**: Newly synthesized in Stage 17.4 by fusing 2025–2026 external mathematical breakthroughs with SAVCE's zero-float hardware primitives; carries explicit falsifiable predictions for Stage 17+.
+
+| Domain ID | Mathematical Domain | Core Algebraic / Geometric Objects | SAVCE Hardware / Runtime Binding | Status | Primary Ledger Ref |
+| :---- | :---- | :---- | :---- | :---- | :---- |
+| **M-01** | **Cellular Sheaf Cohomology & Spectral Fiedler Seams** | Coboundary \$\\delta^0\$, \$H^0 \= \\ker \\delta^0\$, \$H^1 \= C^1/\\operatorname{im}\\delta^0\$, Laplacian \$L(G\_c)\$, Fiedler \$\\lambda\_2 \= \\lvert B\\rvert\$, frustrated 2-simplices \$\\lvert\\mathcal{T}\_{\\text{frust}}\\rvert \= \\lvert A'\\rvert\\lvert B\\rvert\\lvert B'\\rvert\$ | Pure integer shifted power iteration (`ecpu_rcpu_asymmetric_chimera_v15`), \$K\_5/K\_7/K\_9\$ MOVDIR64B SHM | `Empirically Verified` | `03` (§1, §5, §6) |
+| **M-02** | **Non-Abelian Binary Icosahedral (\$2I\$) & \$\\operatorname{Spin}(4)\$ Gauge Holonomy** | \$2I \\subset S^3\$ (\$\\lvert 2I\\rvert \= 120\$) over \$\\mathbb{Z}\[\\varphi\]\$, \$\\operatorname{Spin}(4) \= 2I \\times 2I\$ (\$14{,}400\$ states), \$2I^3\$ (\$1.728\\text{M}\$ states), Discrete Bianchi Identity on \$\\Delta^4\$, Barrington order-10 commutators | 16/24-int \$\\mathbb{Z}\[\\varphi\]\$ LUTs, `savce_wal64_abi_v16.h` (`holonomy in [0,119]`), zero-multiplier Verilog `savce_k5_2i_self_healer.v` | `Empirically Verified` | `03` (§1, §2, §6) |
+| **M-03** | **\$p\$-Adic Valuation & 5-Adic Bruhat–Tits Ultrametric Geometry** | \$v\_5(x)\$, \$d\_5(x,y) \= 5^{-v\_5(x-y)}\$, LPS Ramanujan quaternions \$g\_0=1+2i, g\_1=1+2k\$ in \$\\mathbb{Q}\_5\$, 3-level 5-adic prefix trees (\$5^3=125\$ leaves) | Zero-softmax MoE routing (`ultrametric_moe_400m_v15`), 64-hop `vl.proof-sheaf-genome.v1`, 1,597-chunk BPE navigator | `Empirically Verified` | `03` (§4, §5, §6) |
+| **M-04** | **BitNet b1.58 Ternary Arithmetic & Bit-Parallel Popcount Algebra** | \$W \\in {-1, 0, \+1}^{m \\times n}\$, \$K=16\$ outlier split, exact Q16.16 ties-to-even, integer RMSNorm/RoPE/SwiGLU | Adaptive L2 `vpdpbusd` (VNNI) / L3 `vpopcntq` \+ `vpandq` hybrid dispatcher, `vpmuldq` | `Empirically Verified` | `03` (§3, §4, §5) |
+| **M-05** | **Finite-Field \$\\text{GF}(2^8)\$, Reed–Solomon & Golay(24,12,8) Coding Theory** | \$\\text{GF}(2^8) \\cong \\mathbb{F}\_2\[x\]/(x^8+x^4+x^3+x+1)\$ (`0x11b`), \$\\text{RS}(30,20)\$, extended binary Golay(24,12,8) with Q16.16 Soft-LLR Chase-II | Hardware GFNI (`vgf2p8mulb`, `vgf2p8affineqb`), zero-shared-RAM physical beacon (`rcpu_attested_telemetry_v10`) | `Empirically Verified` | `03` (§3, §4) |
+| **M-06** | **Projective Finite Geometry \$\\text{PG}(d, \\mathbb{F}\_2)\$ & Sylvester FWHT Flag-Prisms** | Incidence matrix \$I\_{2^{d+1}-1}\$, dyadic intertwiner \$Q\_{62} \= (I\_{63} \- \\frac{31}{63}J\_{63})/4\$, Sylvester FWHT-64/128 factorization, DiodeGLU | Zero-multiplier Verilog (`savce_pg6_fwht128_rx.v`, 631 adders), 7-subsystem wavefield runtime | `Empirically Verified` | `03` (§1, §2) |
+| **M-07** | **Kuramoto / Kuramoto–Sakaguchi Phase Synchronization & Chimera Bifurcation** | Pairwise Q16.16 Kuramoto \$\\dot{\\theta}*i \= \\omega\_i \+ \\frac{K}{N}\\sum \\sin(\\theta\_j \- \\theta\_i)\$, global order parameter \$R \\in \[0, 65536\]\$, sub-clique \$R*\\alpha, R\_\\beta\$ | `libkuramoto_q16.so` (999,995 ppm parity vs FP64, 542,946 iters/s), `ecpu_rcpu_resonance_v14` | `Empirically Verified` | `03` (§2, §5) |
+| **M-08** | **Kleene 3-Valued Epistemic Logic (\$\\mathcal{K}\_3\$), Moore Quotients & Exact-\$\\mathbb{Q}\$ Rational Bounds** | \$\\mathcal{K}\_3 \= {\\mathsf{FALSE}, \\mathsf{UNKNOWN}, \\mathsf{TRUE}}\$, pairwise NOC-002 router certificates, Moore bisimulation quotients (\$160 \\to 11\$ states), Parseval INT8 floor | `savce_q16_16_event_core.v`, `dual_auditor_v3`, decimal-string-to-rational airlock (Stage 16.3) | `Empirically Verified` | `03` (§1, §6) |
+| **M-09** | **Tropical / Max-Plus & Min-Plus Semiring Algebra** | \$(\\mathbb{R} \\cup {-\\infty}, \\max, \+)\$, tropical matrix product \$(A \\odot B)*{ij} \= \\max\_k(A*{ik}+B\_{kj})\$, tropical projective space \$\\mathbb{TP}^{d-1}\$, Hilbert projective metric \$d\_H\$ | Prototype scripts (`explore_alien_modes.py`, `test_fluid_transit_study.py`), negative Smooth-LSE result (`PAPER_03`); **not in C11 SAVCE runtime** | `Partially Explored in Drive` | `01` (§2), `02` (§2.3, §3.2) |
+| **M-10** | **Simplicial Hodge 1-Laplacians & Discrete Ollivier–Ricci Flow** | Simplicial Hodge \$L\_1 \= B\_1^\\top B\_1 \+ B\_2 B\_2^\\top\$, boundary operators \$B\_1, B\_2\$, Ollivier–Ricci edge curvature \$\\kappa(e)\$ | `SheafProof-VL v0.2/v0.3` proof-manifold geometry (`ricci_hodge_flow.py`), `Lab Note 06`; **not yet in \$K\_N\$ oscillator dynamics** | `Partially Explored in Drive` | `01` (§2), `02` (§2.4, §3.5) |
+| **M-11** | **Directed / Temporal Cellular Sheaves & Cooperative Sheaf Laplacians** | Directed \$L\_{\\mathcal{F}}^{\\text{out}}, L\_{\\mathcal{F}}^{\\text{in}}\$, conformal source/target maps \$\\mathbf{S}\_i, \\mathbf{T}\_i\$, temporal functors \$\\text{Inc}(G\_t) \\to \\text{Vect}\_k\$, \$2t\$-hop receptive field | Absent from Drive (`01` Gap \#1); directly addresses Stage 16.3 dynamic \$N\>8\$ / asymmetric WAN membership | `Novel Frontier Combination` | `02` (§2.1, §3.1) |
+| **M-12** | **Bruhat–Tits 5-Adic Trees \$\\times\$ Cellular Sheaf Laplacians (Ultrametric Sheaf Routing)** | Cellular sheaf \$\\mathcal{F}\$ tethered to a 5-adic Bruhat–Tits tree \$T\_5\$; \$p\$-adic character activation \$\\chi: \\mathbb{Z}\_5 \\to \\mathbb{Q}\_5^\\times\$ over \$\\mathbb{Z}/5^E\\mathbb{Z}\$; \$H^0\$ consensus across hierarchical experts | Combines SAVCE Stage 15–16 5-adic MoE (`M-03`) with Mihara 2026 & Tozzi 2026 (`02` §2.2) | `Novel Frontier Combination` | `02` (§3.1) |
+| **M-13** | **Tropical–Ternary Integer Attention (Zero-Softmax \$\\mathbb{TP}^{d-1}\$ Attention)** | Max-plus tropical attention \$(Q \\odot K^\\top)*{ij} \= \\max\_k(q*{ik} \+ k\_{jk})\$ over ternary/INT8 quantized projections \+ Hilbert projective metric \$d\_H\$ | Eliminates Q16.16 `exp`/softmax LUT entirely on AVX-512 (`vpmaxsd` \+ `vpaddd` \+ `vpopcntq`) | `Novel Frontier Combination` | `02` (§3.2) |
+| **M-14** | **\$2I\$-Twisted Non-Abelian Cooperative Sheaf Holonomy for Dynamic \$N\>8\$ Quorums** | Directed conformal maps \$\\mathbf{S}\_i, \\mathbf{T}\_i \\in {0} \\cup 2I\$ enforcing exact non-flat discrete triangle holonomy (resolving arXiv:2607.19514's non-causal \$\\mathrm{SO}(2)\$ twist critique) | Upgrades Stage 15.3/16.1 undirected \$K\_7\$ sheaf to directed/temporal \$2I\$-twisted cliques with `LISTEN`/`BROADCAST`/`ISOLATE` quarantine | `Novel Frontier Combination` | `02` (§3.3) |
+| **M-15** | **\$\\text{GF}(2^8)\$-Coded / Reed–Solomon Protected KV-Cache & Token Watermarking** | Interleaved \$\\text{RS}(n,k)\$ over \$\\text{GF}(2^8)\$ protecting quantized integer KV-cache pages \+ FEC-framed classifier decoding (arXiv:2611.18239v2) | Uses Sapphire Rapids `vgf2p8mulb` / `vgf2p8affineqb` already verified at 64.99 Gops/s (Stage 12.2) | `Novel Frontier Combination` | `02` (§3.4) |
+| **M-16** | **Higher-Order Simplicial Kuramoto–Sakaguchi Chimera Consensus (\$1\$- & \$2\$-Simplex)** | Mixed 2-body \$\\sin(\\theta\_k \- \\theta\_j \- \\alpha)\$ \+ weak 3-body \$\\sin(\\theta\_k \+ \\theta\_l \- 2\\theta\_j \- \\alpha)\$ on \$K\_7\$ triangles (\$N\_2 \= 35\$), Kuramoto–Daido \$R\_2\$ detector, integer \$Y\_a^{(2)}, Y\_s^{(2)}\$ | Directly leverages Muolo et al. (2026) weak-\$K\_2\$ basin deepening & \$K\_7\$ triangle frustration \$\\lvert\\mathcal{T}\_{\\text{frust}}\\rvert\$ | `Novel Frontier Combination` | `02` (§3.5) |
+
+---
+
+## 3\. Architectural Throughline Summary
+
+Across Stages 1–16, SAVCE proved that **exact algebraic structure replaces floating-point heuristics**:
+
+- **Determinism:** Zero-float Q16.16 / ternary integer execution achieves **6/6 (100%)** cross-order SHA-256 bit-exactness where IEEE-754 FP32 scores **0/6 (0%, up to 6,771 ULP drift)**.  
+- **Memory & Throughput:** L2/L3-resident ternary packing \+ 5-adic ultrametric Top-2 routing \+ speculative coalescing inverted the 454M DRAM wall by **38.88×** (`2,935.22 tok/s` vs `75.50 tok/s` dense) without softmax or floats.  
+- **Epistemic Safety:** Combining \$K\_7\$ cellular sheaf coboundary energy, exact integer Fiedler eigenvalue \$\\lambda\_2 \= \\lvert B\\rvert\$, \$2I\$ non-abelian holonomy, and \$\\mathcal{K}*3\$ abstention separates genuine consensus, Byzantine rogues, and asymmetric minority chimeras (\$K\_3 \\cup*{{2}} K\_5\$, \$K\_4 \\cup\_{{2,3}} K\_5\$) with **0 poisoned commits leaked across 500,000+ audited WAL64 frames**.
+
+Stage 17's mathematical expansion—documented in `02_Recent_Advancements_and_Novel_Combinations.md`—targets the exact gaps surfaced by Stage 16.3's self-imposed limits audit (KV-cache integer attention, dynamic \$N\>8\$ switching topologies, and higher-order triangle-coupled quorum stability).

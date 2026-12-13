@@ -1,0 +1,104 @@
+# 02 — Recent Mathematical Advancements (2025–2026) & Novel SAVCE Combinations
+
+**Ledger Track:** Stage 17.4 — Mathematical Frontier Researcher  
+**Date:** 2026-12-11  
+**Source Verification Policy:** Every external URL below was retrieved and verified live via `google:search` and/or `google:browse` during this session. Zero URLs are invented or extrapolated.
+
+---
+
+## 1\. Verified Live Internet & arXiv Frontier Literature (2025–2026)
+
+### 1.1 Cellular Sheaf Cohomology, Directed/Temporal Sheaves & Non-Abelian Holonomy
+
+1. **Cooperative Sheaf Neural Networks (CSNN)** — A. Ribeiro, A. L. Tenório, J. Belieni, A. H. Souza, D. Mesquita (arXiv:2507.00647v1, Jul 2025 / ICLR 2026 revision Aug 2026\) — [arXiv HTML](https://arxiv.org/html/2507.00647v1)  
+   - **Core Advance:** Proves undirected sheaf diffusion cannot express asymmetric cooperation (setting \$\\mathcal{F}*{i\\unlhd e}^\\top \= 0\$ kills both send and receive). Introduces directed cellular sheaves with out-degree and in-degree sheaf Laplacians: \$\$L*{\\mathcal{F}}^{\\text{out}}(\\mathbf{X})*i \= \\sum*{j \\in N(i)} \\left(\\mathbf{S}\_i^\\top \\mathbf{S}\_i \\mathbf{x}\_i \- \\mathbf{T}\_i^\\top \\mathbf{S}\_j \\mathbf{x}*j\\right), \\qquad \\left((L*{\\mathcal{F}}^{\\text{in}})^\\top(\\mathbf{X})\\right)*i \= \\sum*{j \\in N(i)} \\left(\\mathbf{T}\_i^\\top \\mathbf{T}\_i \\mathbf{x}\_i \- \\mathbf{T}\_i^\\top \\mathbf{S}\_j \\mathbf{x}\_j\\right)\$\$ where \$\\mathbf{S}\_i, \\mathbf{T}\_i\$ are conformal source/target maps encoding four discrete node roles: `STANDARD` (\$\\mathbf{S}\_i, \\mathbf{T}\_i \\neq 0\$), `LISTEN` (\$\\mathbf{S}\_i \= 0\$), `BROADCAST` (\$\\mathbf{T}\_i \= 0\$), and `ISOLATE` (\$\\mathbf{S}*i \= \\mathbf{T}i \= 0\$). Composing \$(\\Delta{\\mathcal{F}}^{\\text{in}})^\\top \\Delta*{\\mathcal{F}}^{\\text{out}}\$ yields a **\$2t\$-hop receptive field** in \$t\$ layers (Proposition 4.2) and eliminates over-squashing on NeighborsMatch (100% accuracy through \$r=8\$ where GCN/GAT collapse at \$r=4,5\$).  
+2. **Gluing Local Contexts into Global Meaning: A Sheaf-Theoretic Decomposition of Transformer Representations** (NeurIPS 2026, arXiv:2610.17117v2, Oct 30 2026\) — [arXiv PDF](https://arxiv.org/pdf/2610.17117)  
+   - **Core Advance:** Constructs a cellular sheaf over a paraphrase graph on frozen Transformer hidden states, using the coboundary \$\\delta^0\$ and sheaf Laplacian \$L\_{\\mathcal{F}} \= (\\delta^0)^\\top \\delta^0\$ to decompose representations into global content \$H^0 \= \\ker(\\delta^0)\$ vs. local syntactic variation.  
+3. **A Temporal Cellular Sheaf Framework for Multi-Agent Systems with Switching Communication Topologies** (arXiv:2610.40991v1, Oct 29 2026\) — [arXiv PDF](https://arxiv.org/pdf/2610.40991)  
+   - **Core Advance:** Models time-varying multi-agent communication graphs as covariant functors \$\\mathcal{G}: \\text{Inc}(G\_t) \\to \\text{Vect}\_k\$ with sheaf morphisms \$(T, \\alpha): \\mathcal{F} \\to \\mathcal{G}\$ tracking global coordination across link failures and membership switches.  
+4. **Selective Adaptation of Beliefs and Communication on Cellular Sheaves** (arXiv:2601.22431v1, Jan 30 2026\) — [arXiv HTML](https://arxiv.org/html/2601.22431v1) (building on Hansen & Ghrist's foundational *Opinion Dynamics on Discourse Sheaves*, [arXiv:2005.12798v1](https://arxiv.org/html/2005.12798v1))  
+   - **Core Advance:** Proves stubborn beliefs reduce sheaf diffusion to a sheaf Poisson equation, and exposes a timescale-separation failure mode: if communication maps adapt faster than beliefs, agents achieve **spurious surface harmony** without genuine epistemic convergence.  
+5. **Do Sheaf Neural Networks Use Holonomy? A Measure–Intervene–Control Study** (arXiv:2607.19514v3, Jul 21 2026\) — [arXiv HTML](https://arxiv.org/html/2607.19514v3)  
+   - **Core Advance (Critical Adversarial Warning):** Intervening on frozen \$\\mathrm{SO}(2)\$ Neural Sheaf Diffusion checkpoints (replacing learned connections with cycle-flat, shuffled, or identity transports) shows that learned non-flat twist does **not** causally drive triangle-counting accuracy. This strongly validates SAVCE's design choice: holonomy must be **algebraically enforced** (via exact \$2I\$ group structure), never left as an unconstrained learned float parameter.  
+6. **Deep Neural Sheaf Diffusion (DNSD)** (arXiv:2605.19021, May 18 2026\) — [arXiv Abstract](https://arxiv.org/abs/2605.19021)  
+   - **Core Advance:** Identifies vanishing disagreement signals in deep sheaf Laplacians and replaces \$L\_{\\mathcal{F}}\$ with a normalized sheaf adjacency operator (+30 pp on long-range graph benchmarks).
+
+### 1.2 \$p\$-Adic & Ultrametric Geometry / Bruhat–Tits Trees
+
+7. **\$p\$-adic Character Neural Network** — Tomoki Mihara (arXiv:2603.29905v1, Mar 31 2026\) — [arXiv HTML](https://arxiv.org/html/2603.29905v1)  
+   - **Core Advance:** Proves **Theorem 3.1 (\$p\$-adic Universal Approximation Theorem)** using a *single* injective \$p\$-adic character \$\\chi \= a^\\bullet: \\mathbb{Z}\_p \\to \\mathbb{Q}\_p^\\times\$ (\$a \\in (1 \+ p\\mathbb{Z}*p)\\setminus{1,-1}\$, e.g., \$\\exp\_p(px)\$) instead of infinitely many characteristic functions. Because \$A \\in M*{D,N}(\\mathbb{Z}\_p)\$ preserves the compact domain \$\\mathbb{Z}\_p^N\$, network optimization under the \$\\ell^\\infty\$ ultrametric norm reduces **exactly** to polynomial feasibility modulo \$p^E\$ (\$\\mathbb{Z}/p^E\\mathbb{Z}\$), solvable via Mahler series, truncated Taylor expansion, binary modular powering, and base-\$p\$ `DigitDynamicProgramming`—100% pure integer modular arithmetic\!  
+8. **A Bruhat–Tits Ultrametric Logic for Hierarchical Inference** — Arturo Tozzi (Preprints.org, Aug 6 2026\) — [Preprints.org](https://www.preprints.org/manuscript/202608.0449)  
+   - **Core Advance:** Formalizes hierarchical inference on Bruhat–Tits trees where propositions at insufficient tree depth evaluate to logical indeterminacy \$T(P) \= \\text{undefined}\$ until refined to a resolving ultrametric ball—an exact structural match to SAVCE's Kleene \$\\mathcal{K}\_3\$ (`UNKNOWN` / `EPISTEMIC_ABSTAIN`) gate.
+
+### 1.3 Tropical / Max-Plus Algebra, BitNet b1.58 Ternary & Finite-Field \$\\text{GF}(2^8)\$ / RS Coding
+
+9. **Tropical Attention: Neural Algorithmic Reasoning for Combinatorial Algorithms** (NeurIPS 2025, arXiv:2505.17190v1, May 22 2025\) — [NeurIPS 2025 Poster](https://neurips.cc/virtual/2025/poster/120059)  
+   - **Core Advance:** Maps attention queries/keys into tropical projective space \$\\mathbb{TP}^{d-1}\$, replacing dot-product softmax with max-plus matrix multiplication \$(A \\odot B)*{ij} \= \\max\_t(A*{it} \+ B\_{tj})\$ and the tropical Hilbert projective metric \$d\_H(x,y) \= \\max\_k(x\_k \- y\_k) \- \\min\_k(x\_k \- y\_k)\$, proving exact simulation of dynamic programming / tropical circuits and strong OOD length generalization.  
+10. **Phylogenetic Tree Inference with Tropical Axial Attention** — C. Teska, K. Pasque, R. Yoshida, B. Hashemi (arXiv:2605.13894v2, Aug 6 2026\) — [arXiv PDF](https://arxiv.org/pdf/2605.13894)  
+    - **Core Advance:** Demonstrates that replacing Euclidean softmax attention with tropical axial attention preserves **ultrametric / tree-metric consistency** under severe distribution shift.  
+11. **BitNet b1.58 2B4T Technical Report** (arXiv:2504.12285v1, Apr 16 2025\) — [arXiv HTML](https://arxiv.org/html/2504.12285v1)  
+    - **Core Advance:** First open-weight natively trained 2B ternary LLM (\${-1, 0, \+1}\$ absmean weights, 8-bit absmax activations, `subln`, squared ReLU \$\\text{ReLU}^2\$, 128,256 byte-level BPE) matching full-precision Qwen2.5-1.5B (54.19% vs. 55.23% avg across 16 benchmarks) in **0.4 GB RAM**, **0.028 J/token**, and **29 ms** CPU latency.  
+12. **Neural Classifiers as Error-Correcting Codes** (arXiv:2611.18239v2, Nov 18 2026\) — [arXiv HTML](https://arxiv.org/html/2611.18239v2)  
+    - **Core Advance:** Formalizes neural classifier heads (and Neural Collapse simplex ETFs) as forward error-correction (FEC) decoders over noisy discrete channels, unifying representation robustness with coding-theoretic minimum distance \$d\_{\\min}\$.  
+13. **Concrete Cryptanalysis of the Permuted Reed–Solomon Pseudorandom Code for LLM Watermarking** — S. Liu, A. Sakzad (arXiv:2611.39688v1, Nov 29 2026\) — [arXiv HTML](https://arxiv.org/html/2611.39688v1) & **RMCW: A Deletion-Robust Watermark Based on Reed–Muller Codes for Language Models** (arXiv:2610.02817, Oct 2 2026\) — [arXiv PDF](https://arxiv.org/pdf/2610.02817)  
+    - **Core Advance:** Establishes sharp Guruswami–Sudan list-decoding radius bounds (\$\\bar{p} \\ge 1 \- 1/\\sqrt{2}\$) and local Reed–Solomon consistency over \$\\mathbb{F}\_q\$ for tamper- and deletion-robust language model outputs.
+
+### 1.4 Higher-Order Simplicial / Hypergraph Kuramoto–Sakaguchi Dynamics
+
+14. **When higher-order interactions enhance synchronization: the case of the Kuramoto model on random hypergraphs** — R. Muolo, H. Nakao, M. Coraggio (arXiv:2508.10992v2 / v4, Jan–Sep 2026\) — [arXiv HTML v2](https://arxiv.org/html/2508.10992v2) \| [arXiv HTML v4](https://arxiv.org/html/2508.10992v4)  
+    - **Core Advance:** Studies mixed 2-body (1-simplex) and 3-body (2-simplex) Kuramoto dynamics: \$\$\\dot{\\theta}*j \= \\omega\_j \+ \\frac{K\_1}{\\langle d^{(1)}\\rangle}\\sum\_k A*{jk}^{(1)}\\sin(\\theta\_k \- \\theta\_j) \+ \\frac{K\_2}{2\\langle d^{(2)}\\rangle}\\sum\_{k,l} A\_{jkl}^{(2)}\\sin(\\theta\_k \+ \\theta\_l \- 2\\theta\_j)\$\$ vectorized via integer incidence/auxiliary matrices \$B^{(1)}, Y\_a^{(2)}, Y\_s^{(2)} \\in \\mathbb{Z}^{N\_0 \\times 3N\_2}\$. Proves that while strong \$K\_2\$ shrinks the attraction basin ("deeper but smaller"), **weak \$K\_2 \> 0\$ deepens the basin before shrinking it**, strictly enhancing global synchronization \$R\$ and outperforming pure pairwise allocation under any fixed interaction budget. Also tracks the Kuramoto–Daido second-order parameter \$R\_2 \= \\lvert\\frac{1}{N\_0}\\sum e^{2i\\theta\_j}\\rvert\$ to detect two-cluster anti-phase splits.  
+15. **Synchronization in Networks of Heterogeneous Kuramoto–Sakaguchi Oscillators with Higher-order Interactions** (arXiv:2512.10593v2, Aug 3 2026\) — [arXiv HTML](https://arxiv.org/html/2512.10593v2)  
+    - **Core Advance:** Extends 1-simplex \+ 2-simplex coupling to frustrated Kuramoto–Sakaguchi oscillators with additive noise, proving via Ott–Antonsen reduction that higher-order coupling shifts the backward saddle-node bifurcation point to widen the bistable synchronization hysteresis region without moving the forward critical point.
+
+---
+
+## 2\. Five Concrete, Falsifiable Mathematical Combinations Uniquely Enabled by SAVCE
+
+Each combination below fuses a verified 2025–2026 external breakthrough with SAVCE's zero-float Sapphire Rapids silicon primitives (`vpdpbusd`, `vpopcntq`, `vpmaxsd`, `vgf2p8mulb`, `sha256rnds2`, `movdir64b`, Q16.16, \$2I\$) and specifies a **quantitative falsification criterion**.
+
+---
+
+### Combination 1: Bruhat–Tits 5-Adic Trees \$\\times\$ Cellular Sheaf Laplacians \+ \$p\$-Adic Character Routing
+
+- **Mathematical Fusion:** Equip the 3-level 5-adic Bruhat–Tits tree \$T\_5\$ (125 leaves, Stage 16.4) with a cellular sheaf \$\\mathcal{F}\$ whose stalks \$\\mathcal{F}(v) \= (\\mathbb{Z}/5^E\\mathbb{Z})^d\$ carry Mihara's (2026) injective 5-adic character activation \$\\chi(x) \= 6^x \\bmod 5^E\$ (\$6 \\in 1 \+ 5\\mathbb{Z}*5\$) computed via pure integer binary modular powering (`CharacterBinaryModular`). Across the Top-2 active experts \$(e\_1, e\_2)\$ selected at depth \$k\$, compute the local ultrametric sheaf coboundary: \$\$\\delta^0*{e\_1,e\_2}(y) \= \\mathcal{F}*{e\_1 \\unlhd \\text{lca}}(y*{e\_1}) \- \\mathcal{F}*{e\_2 \\unlhd \\text{lca}}(y*{e\_2}) \\pmod{5^E}\$\$ Following Tozzi's (2026) Bruhat–Tits ultrametric logic, if \$v\_5(\\delta^0\_{e\_1,e\_2}) \< \\tau\_{\\text{ref}}\$ (insufficient ultrametric agreement at the lowest common ancestor), the router emits \$T(P) \= \\text{undefined}\$ (`EPISTEMIC_ABSTAIN`) rather than blending incompatible expert logits.  
+- **Why SAVCE Uniquely Enables It:** Standard float MoEs average Top-2 experts with softmax weights, silently blending contradictory branches. SAVCE already runs 0-float 5-adic tree routing at 5.22 \$\\mu\$s and enforces \$\\mathcal{K}\_3\$ refusal; adding modulo-\$5^E\$ character checks requires zero floats and fits in L1d.  
+- **Falsifiable Prediction (Stage 17 Test):** On a 4-branch mixed-domain prompt suite containing 50% cross-branch adversarial hybrid prompts, the Bruhat–Tits Sheaf Router achieves **\$\\ge 98%\$ cross-branch contradiction abstention** with **\$\< 15,\\mu\\text{s}\$** routing latency and **0 floating-point instructions**, beating naive Top-2 additive MoE blending by \$\\ge 40\$ percentage points on hallucination suppression.
+
+---
+
+### Combination 2: Tropical–Ternary Integer Attention (Zero-Softmax \$\\mathbb{TP}^{d-1}\$ Attention)
+
+- **Mathematical Fusion:** Replace Stage 11.1's Q16.16 `exp`/softmax attention with a pure-integer **Tropical Projective Attention** layer (fusing NeurIPS 2025 Tropical Attention and BitNet b1.58 ternary projections):  
+  1. Compute \$Q, K, V\$ via SAVCE's zero-float ternary projections (\$W\_Q, W\_K, W\_V \\in {-1, 0, \+1}\$ using `vpdpbusd` / `vpopcntq`), producing int16/int32 tokens in tropical projective coordinates \$\\mathbb{TP}^{d-1}\$.  
+  2. Replace dot-product \+ softmax with the max-plus tropical matrix product and Hilbert projective metric \$d\_H\$: \$\$S\_{ij} \= \-d\_H(q\_i, k\_j) \= \-\\left(\\max\_{m}(q\_{im} \- k\_{jm}) \- \\min\_{m}(q\_{im} \- k\_{jm})\\right), \\qquad O\_{im} \= \\max\_{j \\le i} \\left(S\_{ij} \+ v\_{jm}\\right)\$\$  
+  3. Notice that \$d\_H\$ is **strictly invariant under additive constant shifts** (\$x \\mapsto x \+ c\\mathbf{1}\$), eliminating the need for Q16.16 softmax normalization, division, or `exp` LUTs completely\!  
+- **Why SAVCE Uniquely Enables It:** On Sapphire Rapids AVX-512, `vpmaxsd`, `vpminsd`, `vpsubd`, and `vpaddd` execute at **16 int32 lanes/cycle** with 0 FP ops, 0 `vpgatherdd` LUT stalls, and exact associative determinism across arbitrary thread schedules (since \$\\max\$ is strictly associative, unlike IEEE-754 floating-point summation).  
+- **Falsifiable Prediction (Stage 17 Test):** On a 256-token autoregressive KV-cache benchmark (Stage 16.4 BPE \+ Stage 11.1 Turbo Transformer), Tropical–Ternary Attention achieves **\$\\ge 2.5\\times\$ faster attention-core latency** than Q16.16 LUT softmax (`< 4.0 us/layer` at KV=256), **100% 3-mode bit-exact SHA-256 parity**, and **\$\\ge 95%\$ exact retrieval accuracy** on synthetic multi-hop tree/pointer algorithmic reasoning tasks under \$2\\times\$ OOD length extrapolation.
+
+---
+
+### Combination 3: \$2I\$-Twisted Directed Cooperative Sheaf Holonomy for Dynamic \$N\>8\$ Quorums
+
+- **Mathematical Fusion:** Fuse Ribeiro et al.'s (2025/2026) **Cooperative Sheaf Neural Network** directed Laplacians (\$L\_{\\mathcal{F}}^{\\text{out}}, L\_{\\mathcal{F}}^{\\text{in}}\$) and temporal switching sheaves (arXiv:2610.40991) with SAVCE's exact **Binary Icosahedral (\$2I\$) gauge group** (\$\\lvert 2I\\rvert \= 120\$ over \$\\mathbb{Z}\[\\varphi\]\$). Assign every quorum node \$i \\in {0,\\dots,N-1}\$ discrete source/target maps: \$\$\\mathbf{S}\_i, \\mathbf{T}\_i \\in {0} \\cup 2I\$\$  
+  - A suspected rogue node is placed in `LISTEN` (\$\\mathbf{S}\_i \= 0, \\mathbf{T}\_i \\in 2I\$) so it can catch up via WAL64 replay without poisoning peers; a confirmed Byzantine node is set to `ISOLATE` (\$\\mathbf{S}\_i \= \\mathbf{T}\_i \= 0\$); a verified RFC/external oracle acts as `BROADCAST` (\$\\mathbf{T}\_i \= 0, \\mathbf{S}\_i \\in 2I\$).  
+  - Unlike arXiv:2607.19514v3's unconstrained \$\\mathrm{SO}(2)\$ learned weights, triangle holonomy \$U\_{ijk} \= (\\mathbf{T}\_i^\\top \\mathbf{S}\_j)(\\mathbf{T}\_j^\\top \\mathbf{S}\_k)(\\mathbf{T}*k^\\top \\mathbf{S}i) \\in 2I\$ is **exact and algebraically causal** (flat iff \$U{ijk} \= \+1\$; order-swap flips \$U*{ijk} \\neq \+1\$ deterministically).  
+- **Why SAVCE Uniquely Enables It:** Stage 16.3 explicitly deferred dynamic \$N\>8\$ WAN membership because undirected \$K\_7\$ cliques cannot isolate asymmetric or lagging nodes without dropping them from the graph. Composing \$(L\_{\\mathcal{F}}^{\\text{in}})^\\top L\_{\\mathcal{F}}^{\\text{out}}\$ over sparse \$2I\$-twisted expander graphs scales to \$N \\in {16, 32}\$ in \$O(\\lvert E\\rvert)\$ integer table lookups while preserving \$2t\$-hop reachability.  
+- **Falsifiable Prediction (Stage 17 Test):** On a 16-node (\$N=16\$) switching-topology quorum with 2 active Byzantine equivocators and 2 lagging WAN nodes (`LISTEN` mode), the \$2I\$-Twisted Cooperative Sheaf achieves **100% 1-shot rogue quarantine**, **0 poisoned WAL64 commits**, **0 false isolations of lagging `LISTEN` nodes**, and **\$\< 5,\\mu\\text{s}\$** per-round classification latency.
+
+---
+
+### Combination 4: \$\\text{GF}(2^8)\$ Reed–Solomon Coded Integer KV-Cache & FEC Classifier Head
+
+- **Mathematical Fusion:** Fuse SAVCE's GFNI \$\\text{GF}(2^8)\$ Reed–Solomon engine (`vgf2p8mulb`, verified at 64.99 Gops/s in Stage 12.2) with the **Neural Classifiers as Error-Correcting Codes** paradigm (arXiv:2611.18239v2) and RS consistency bounds (arXiv:2611.39688v1):  
+  1. Pack INT8 quantized KV-cache pages into systematic \$\\text{RS}(32, 28)\$ codewords over \$\\text{GF}(2^8)\$ (12.5% parity overhead, correcting up to \$t=2\$ arbitrary byte corruptions or \$e=4\$ dropped WAN/CXL sub-blocks per 32-byte stripe).  
+  2. Encode the final LM vocabulary projection over a structured Reed–Solomon / Hadamard FEC codebook so noisy low-bit (INT4/ternary) logit perturbations within Hamming distance \$\\le t\$ decode uniquely, and perturbations beyond the Guruswami–Sudan / bounded-distance radius fail closed to `EPISTEMIC_ABSTAIN`.  
+- **Why SAVCE Uniquely Enables It:** Sapphire Rapids executes 64 parallel \$\\text{GF}(2^8)\$ multiplications per instruction (`vgf2p8mulb` on ZMM registers) with 0 FP ops, allowing KV-cache parity encoding/syndrome checking to hide completely inside memory-fetch latency.  
+- **Falsifiable Prediction (Stage 17 Test):** Under synthetic 1%–5% random KV-cache byte-corruption / packet-drop injection across a 256-token autoregressive generation, the GFNI \$\\text{RS}(32,28)\$ KV-cache sustains **100% bit-identical token-stream SHA-256 recovery** for up to 2 corrupted bytes per 32-byte stripe with **\$\< 3%\$ end-to-end tok/s overhead** and **0 FP ops**.
+
+---
+
+### Combination 5: Higher-Order Simplicial Kuramoto–Sakaguchi Chimera Consensus on \$K\_7\$ Triangles
+
+- **Mathematical Fusion:** Upgrade SAVCE's pairwise `libkuramoto_q16.so` (1-simplex) with Muolo, Nakao & Coraggio's (2026) and arXiv:2512.10593v2's **2-simplex (3-body triangle) Kuramoto–Sakaguchi dynamics** directly on \$K\_7\$'s \$\\binom{7}{3} \= 35\$ triangles: \$\$\\dot{\\theta}*j \= \\omega\_j \+ \\frac{K\_1}{\\langle d^{(1)}\\rangle}\\sum*{k} A\_{jk}^{(1)} \\sin(\\theta\_k \- \\theta\_j \- \\alpha) \+ \\frac{K\_2}{2\\langle d^{(2)}\\rangle}\\sum\_{k,l} A\_{jkl}^{(2)} \\sin(\\theta\_k \+ \\theta\_l \- 2\\theta\_j \- \\alpha)\$\$ where \$A\_{jkl}^{(2)} \= 1\$ iff triangle \$(j,k,l)\$ has **zero** \$2I\$ holonomy frustration (\$\\sigma\_{jk}\\sigma\_{kl}\\sigma\_{lj} \= \+1\$). Using the integer auxiliary matrices \$Y\_a^{(2)}, Y\_s^{(2)}\$ (entries in \${-1, 0, 2}\$) in Q16.16 fixed-point arithmetic, pair weak \$K\_2 \> 0\$ with simultaneous monitoring of both \$R\_1 \= \\lvert\\frac{1}{N}\\sum e^{i\\theta\_j}\\rvert\$ and the **Kuramoto–Daido second-order parameter** \$R\_2 \= \\lvert\\frac{1}{N}\\sum e^{2i\\theta\_j}\\rvert\$.  
+- **Why SAVCE Uniquely Enables It:** In Stage 15.3 Regime 5 (\$K\_4 \\cup\_{{2,3}} K\_5\$, 12/35 frustrated triangles), scalar pairwise \$R\_1 \= 55{,}742\$ crept dangerously close to the lock threshold \$58{,}982\$. Suppressing 3-body coupling on frustrated triangles (\$A\_{jkl}^{(2)} \= 0\$ on the 12 frustrated 2-simplices) while keeping weak \$K\_2\$ on the 23 unfrustrated triangles deepens the honest consensus basin (Muolo et al. 2026\) **and** amplifies the \$R\_1\$ vs. \$R\_2\$ separation on split-brain/chimera seams.  
+- **Falsifiable Prediction (Stage 17 Test):** On all 6 Stage 15.3 \$K\_7\$ epistemic regimes in pure Q16.16 C11 (0 FP ops), adding weak 2-simplex coupling (\$K\_2 / K\_1 \\in \[0.15, 0.30\]\$ gated by unfrustrated triangles) simultaneously: (a) accelerates honest split-brain re-lock by **\$\\ge 20%\$** (fewer ticks to \$R\_1 \\ge 58{,}982\$), and (b) widens the safety margin between Regime 5 (\$K\_4 \\cup\_{{2,3}} K\_5\$) and the lock threshold while cleanly separating anti-phase chimeras via \$R\_2 \- R\_1 \> 16{,}384\$ (Q16).

@@ -1,0 +1,30 @@
+# SAVCE Mathematics Frontier Ledger — Entry \#16: Stage 30 Wave-5 Convergence (Heterogeneous 4-ISA Byzantine Quorum, Real-Corpus Zero-Float Trained 128 MiB Paged MoE & Remote TLSv1.3 Byte-Range Paging \+ Zero-Idiom VGI-K3 Gate)
+
+**Certification Status**: `STAGE30_CERTIFIED_PASS` (Zero-Trust Architecture Auditor, 2026-12-12) **Canonical Self-Seal (`certification_sha256`)**: `de351dfb664d5cd0e7c951c68e8bd222536a99a5756c83bf96c3b43df8c06f97` (`72` pinned files, `contains_float: false`) **Total WAL64 Frames Independently Verified (`dual_auditor_v4`)**: `1,335` (`225 + 294 + 816`, `0` mismatches, `0` `dual_div`)
+
+## 1\. Mathematical & Algorithmic Advances Certified in Stage 30
+
+### 1.1 Heterogeneous Multi-ISA Byzantine Consensus over Kleene \$\\mathcal{K}\_3\$ (`Track 30.1`)
+
+- **Formal Mechanism**: Let \$\\mathcal{S} \= {\\text{x86\_64}, \\text{AArch64}, \\text{RISC-V}, \\text{WASM32}}\$ be four independent instruction-set architectures executing the identical zero-float SAVCE algebraic map \$F(r, s, x) \= (\\text{RCPU}(x), \\text{Birkhoff}\_4(s), \\text{TropTern}(x)) \\mapsto H \\in {0,1}^{256}\$. Because \$F\$ is strictly integer/algebraic with zero IEEE-754 rounding non-associativity, any honest execution across heterogeneous silicon yields bit-exact identical \$H\$.  
+- **Quorum Consensus Rule (\$\\mathcal{K}\_3\$ Supermajority)**:  
+  - \$\|{\\arg\\max}\_H \\text{count}(H)\| \= 4 \\implies \\mathbf{K3\_TRUE}\$ (unanimous 4/4 commit).  
+  - \$\|{\\arg\\max}\_H \\text{count}(H)\| \= 3 \\implies \\mathbf{K3\_TRUE}\$ (Byzantine 1-of-4 fault isolated and blamed to the dissenting ISA, outvoted by 3-of-4 supermajority).  
+  - \$\\max\_H \\text{count}(H) \\le 2 \\implies \\mathbf{K3\_UNKNOWN}\$ (fail-closed split-brain).  
+- **Silicon Verification**: `128 / 128` unanimous 4-ISA live `TLSv1.3` rounds (`0` divergence); `64 / 64` live Byzantine 1-of-4 sabotages blamed (`16` each to `x86_64`, `AArch64`, `RISC-V`, `WASM32`) and outvoted (`0` corrupted commits); `32 / 32` live `2 vs 2` split-brains emitting `K3_UNKNOWN`; `896 / 896` R-CPU reversible roundtrips and Q16.16 Birkhoff-Monoid `B_8^(65536)` 5/5 Catalan associativity (`0` mass drift); `225` WAL64 frames (`0` mismatches, `2I=98`, tip `b011a5591bdad65d53e18636b4dca6ec`).
+
+### 1.2 Real-Corpus Zero-Float Integer Deep-QAT / STE Training of a `128 MiB` External-Space Paged Tropical–Ternary MoE (`Track 30.2`)
+
+- **Formal Mechanism**: Pure integer Q16.16 fixed-point log-softmax (`eg2_luts_v30.h`, zero `libm`, zero FP) \+ integer Straight-Through Estimator (STE) ternary quantization \$W \\in {-1, 0, \+1}\$ packed into an exact `134,217,728`\-byte (`128 MiB`, `8L x 16E = 128` experts, `469,762,048` 2-bit ternary weights) `EG2EXT` external-space container with 4 KiB SHA-NI page commitments and GFNI `RS(32,28)` Rowhammer parity.  
+- **Zero-Leakage Real-Corpus Validation**: Harvested `3,147,676` B (`118` files: `104` train `2,697,389` B / `14` held-out validation `450,287` B, `0` file overlap, `0` non-ASCII bytes).  
+  - Uniform baseline: `256.00` PPL (`25600`)  
+  - Untrained `128 MiB` init: `260.86` PPL (`26086`)  
+  - Held-out unigram baseline: `23.68` PPL (`2368`)  
+  - Trained `128 MiB` MoE (monotonically improving across 3 epochs): Epoch 1 **`7.90`** (`790`) \-\> Epoch 2 **`7.55`** (`755`) \-\> Epoch 3 **`7.54`** (`754`), with **`0` drift** between in-memory evaluation and `44,992`\-byte (`335 ppm` \= `0.0335%` of `128 MiB`) streamed `pread()` evaluation across `1,048,576` verified pages\!  
+- **Microarchitectural Discovery (SHA-NI Translation-Unit Isolation)**: Moving `sha256_compress_shani` into an isolated `-msse4.1 -msha -mno-avx` translation unit paired with `_mm256_zeroupper()` eliminated the VEX/EVEX-to-legacy-SHA-NI transition stall on Sapphire Rapids, boosting live `TLSv1.3` mTLS serving of the trained `128 MiB` model from `116 tok/s` to **`4,527 tok/s`** (`39.0x` end-to-end speedup\!) at **`44,992` B (`335 ppm`)** peak local MoE RAM, with `128/128` live GFNI `RS(32,28)` Rowhammer heals (`0` drift), `32/32` tampered pages rejected, `0` 3-mode parity drift, and `294` WAL64 frames (`0` mismatches, `2I=119`, tip `1cff16d58034fc32f7b6369bf7093325`).
+
+### 1.3 Remote HTTP/1.1 `TLSv1.3` Byte-Range External-Space Paging & Zero-Idiom VGI \$\\mathcal{K}\_3\$ Live Gate (`Track 30.3`)
+
+- **Formal Mechanism**: Decouples model storage from compute across the network — an edge client holding **`0` B of local model storage** and only **`280,320` B (`2,088 ppm` \= `0.21%` of `128 MiB`)** peak local MoE RAM executes multi-layer Tropical–Ternary MoE inference by streaming only routed expert pages via persistent HTTP/1.1 `TLSv1.3` `Range: bytes=start-end` (`206 Partial Content`), verifying every 4 KiB page via SHA-NI and healing wire-injected bitflips via GFNI `RS(32,28)`.  
+- **Zero-Idiom AVX-512 Reduction**: Eliminated all `32` GCC `vinsertps $0xe` integer-lane move idioms observed in Stage 29.2 by compiling with `-fno-tree-vectorize -fno-tree-slp-vectorize` and explicit `_mm512_reduce_max_epi32`/`_mm512_reduce_min_epi32`/`_mm512_reduce_add_epi64` integer intrinsics, achieving **`0` FP ops AND `0` FP/XMM move idioms** across all 10 Stage 30 native ELFs while nearly doubling VGI \$\\mathcal{K}\_3\$ scan throughput from `12,172 MB/s` to **`21,939 MB/s`** (`21.94 GB/s`, `69.6x` over scalar `315 MB/s`).  
+- **Silicon Verification**: **`290 tok/s`** over live HTTP/1.1 `TLSv1.3` `206 Partial Content` (`6,144` live HTTP 206 requests, `272.4 MB` over TLS, `65,536` SHA-NI verified pages), `0` 3-way parity drift (`remote_tls_range == local_pread_avx512 == local_pread_scalar`), `128/128` wire Rowhammer heals, `32/32` wire tamper rejects, `0/100` stationary FA (`22,400/22,400` containment), `100/100` \+ `16/16` live regime shifts caught at `lag=0`, `64/64` `K3_UNKNOWN`, and `816` WAL64 frames (`0` mismatches, `2I=64`, tip `4a18e339f41b4bf25df98df138e1e330`).

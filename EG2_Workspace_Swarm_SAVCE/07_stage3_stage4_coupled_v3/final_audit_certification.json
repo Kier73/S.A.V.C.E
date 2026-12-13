@@ -1,0 +1,183 @@
+{
+  "artifact_root": "/tmp/stage3_coupled",
+  "blockers_remaining": [],
+  "certification_sha256": "18f08a1966ec478ce4fd1a2b256050f53072f9227513d20a4d22b4ef495497e5",
+  "certified_artifacts": {
+    "bin/dual_auditor_c99": {
+      "bytes": 33520,
+      "sha256": "13ee6bc6810788845ae7623b4ca37617ab802beb712af55e1581b8276acef9b5"
+    },
+    "closed_loop_v3_report.json": {
+      "bytes": 9028,
+      "sha256": "5493b46ce63bf163bf9eb36c9080d10185847326006ef61b3fc5da77e901da35"
+    },
+    "ecpu_control_plane_v3.py": {
+      "bytes": 68604,
+      "sha256": "8651467b7646554a7e3af459ca23899c0378fbf1be39d04931533d5ebb8c59d6"
+    },
+    "ecpu_plane_report.json": {
+      "bytes": 7122,
+      "sha256": "c537d7a96ab9bd1e557601e51f81e58fd95214e7900f9df3f61a5c19cf3857a0"
+    },
+    "gate4_0_hardening_report.json": {
+      "bytes": 4084,
+      "sha256": "2b7b4eee196d8f0a3d0f7a822a4c9d4d181edc5659f3bf557d4a5d2645d475c0"
+    },
+    "include/savce_frame_v2.h": {
+      "bytes": 3860,
+      "sha256": "bede4f638dc7958f3a9e3a40381b3fb3ed6b7e57a4d4d76d4e425777b685620f"
+    },
+    "lib/libecpu_iouring_v2.so": {
+      "bytes": 15912,
+      "sha256": "751b28a383e3c211369f0c2c167c5181cc094c1096ea93dcb45ac7c6b93354ed"
+    },
+    "lib/libecpu_shm_ring.so": {
+      "bytes": 20992,
+      "sha256": "5ec3a53f57d036697907d1dcbc592e99abaaccc4289b1aba46c5ddb9a440b588"
+    },
+    "lib/libeg2_fairy_turbo_v3.so": {
+      "bytes": 36936,
+      "sha256": "43b8c0f976723c013c199994a121335111c23e0c5a4f6f5a9d3395e783cc697d"
+    },
+    "lib/libfleet_istar_v2.so": {
+      "bytes": 32560,
+      "sha256": "d7893dcfd09ec26a7cbfa08635cbb3b4688fe1b03312073fe77ef8ab2ea5ec20"
+    },
+    "lib/librcpu_stage3.so": {
+      "bytes": 37536,
+      "sha256": "cc3ac3928d8317735a32bc3ccc9598bd9c7b9b05a4cdd599850ba6369579393d"
+    },
+    "phase0_report.json": {
+      "bytes": 3276,
+      "sha256": "0470105783a5b2af041c21afd473a2c7353eacd115bdf656843ce654d121cc91"
+    },
+    "rcpu_stage3_report.json": {
+      "bytes": 4257,
+      "sha256": "ecc5b99f1a8bbcb1458661b311aa7cd30c47668090d499eec2ef266332ae9a87"
+    },
+    "run_closed_loop_v3.py": {
+      "bytes": 59980,
+      "sha256": "3f66e3fb46711bf7ed7700e0c34251d4d82d4be60544e0fb0cbbcf0c209eb5eb"
+    },
+    "run_stage4_falsification.py": {
+      "bytes": 33483,
+      "sha256": "d5cd43fb7a5c131b4e2d345476a9ee0f0de892623dea64efe8488c147a7da261"
+    },
+    "src/ecpu_iouring_v2.c": {
+      "bytes": 7778,
+      "sha256": "3f5a577a3ba0556819beb426f4a4d4b07c43ab084130507a1d192a282d55bde7"
+    },
+    "src/ecpu_shm_ring.c": {
+      "bytes": 27785,
+      "sha256": "b7aa0b210567052b0b91be4b7632b33910676da78db520551671545ad7fa0bfb"
+    },
+    "src/eg2_fairy_turbo_v3.c": {
+      "bytes": 31313,
+      "sha256": "2b8cc6b79976af3af4ed71b0533f02ccfe4566afc698c784dea9e6be75b3577b"
+    },
+    "src/fleet_istar_v2.c": {
+      "bytes": 78801,
+      "sha256": "ddf7b812d0149facac38b5267265097d2412b4fd8848fc5eae2734aa24ede7be"
+    },
+    "src/rcpu_stage3.c": {
+      "bytes": 49179,
+      "sha256": "8595bf01321e9effb5118b744e3b96a4059b6da2d15413c8d1eb1bbea8294314"
+    },
+    "stage4_falsification_report.json": {
+      "bytes": 5744,
+      "sha256": "bfefa46edf7cdd8f6b9be2bfae40192d5ae712b7800fd8b95761af60b83897d3"
+    },
+    "tests/bench_k5.c": {
+      "bytes": 1022,
+      "sha256": "5657efb0f9eff6e53e2b6f9374f294b2db4c24d652f04eee0224835fc50beeeb"
+    },
+    "tests/run_phase0_bench.py": {
+      "bytes": 17956,
+      "sha256": "c4a97eeeedc3960f0392a77fc9517947e97cd4ecae7973e1b9599f357a5639db"
+    },
+    "tests/test_eg2_v3_asan.c": {
+      "bytes": 8786,
+      "sha256": "805898007e97b7d7ad54066653a656eeef1f2a3d3ef33d8de924ca2c8bb67f07"
+    },
+    "tests/test_fleet_istar_v2.c": {
+      "bytes": 3468,
+      "sha256": "1aaddc164317b16520ffdbe522e34cc8dae0a3add3cee2173c300ca281c672a7"
+    },
+    "tests/verify_stage3.py": {
+      "bytes": 30111,
+      "sha256": "faaa1129cf57e81d23a6723d9d225b5db3695ad01c55fb485ca173f2e4bc7c9d"
+    },
+    "wal/closed_loop_v3.jsonl": {
+      "bytes": 3375229,
+      "sha256": "c62e5bcf80d6e75ed5ccfb8f68978671bf795f8de1c8fa03d11f0e492480c985"
+    }
+  },
+  "contains_float": false,
+  "date_iso": "2026-12-10",
+  "gate_verdicts": {
+    "gate_1_rcpu_linkage_and_zero_fp": {
+      "isa_verified": {
+        "librcpu_stage3_sha256rnds2": 32,
+        "librcpu_stage3_vgf2p8affineqb": 2,
+        "librcpu_stage3_vpopcntq": 2
+      },
+      "legacy_istar_refs": 0,
+      "needed_libs": [
+        "libfleet_istar_v2.so",
+        "libc.so.6"
+      ],
+      "objdump_fp_ops": {
+        "dual_auditor_c99": 0,
+        "eg2_v3_fairy_gemv_q16": 0,
+        "eg2_v3_fairy_gemv_q16_scratch": 0,
+        "libecpu_iouring_v2.so": 0,
+        "libecpu_shm_ring.so": 0,
+        "libfleet_istar_v2.so": 0,
+        "librcpu_stage3.so": 0
+      },
+      "runpath": "/tmp/stage3_coupled/lib",
+      "verdict": "PASS"
+    },
+    "gate_2_shm_ring_192b_movdir64b_shani": {
+      "exports_shm_ring_try_pop_verified": true,
+      "includes_savce_frame_v2_h": true,
+      "libecpu_shm_ring_sha256rnds2": 32,
+      "shm_ring_try_push_movdir64b_count": 3,
+      "shm_ring_try_push_sfence_count": 1,
+      "static_assert_192b": true,
+      "verdict": "PASS"
+    },
+    "gate_3_security_and_numerical_hardening": {
+      "all_10_private_keys_mode": "0600",
+      "certs_closed_loop_dir_mode": "0700",
+      "certs_dir_mode": "0700",
+      "eg2_v3_q16_avx512_64bit_accum": true,
+      "eg2_v3_q16_int128_product": true,
+      "eg2_v3_q16_ties_to_even": true,
+      "hardened_wal_persistent_fd": true,
+      "max_frame_bytes": 1048576,
+      "recv_frame_enforces_max_frame_bytes": true,
+      "verdict": "PASS"
+    },
+    "gate_4_cross_receipt_zero_float_and_c99_dual_audit": {
+      "dual_auditor_c99_entries_verified": 9925,
+      "dual_auditor_c99_external_deps": 0,
+      "dual_auditor_c99_head_sha256": "e2163d9b123a94fbdb83eed1c69a8a79de961ea5f72cef1246887d15707f25c7",
+      "dual_auditor_c99_mismatches": 0,
+      "final_istar_holonomy": 8,
+      "full_reverse_rollback_to_identity": true,
+      "head_sha256_matches_closed_loop_v3_report": true,
+      "istar_table_sha256": "90e3d2062e8bed34f9b32c707e441c18a86d996e246a71238041dc9095a8183f",
+      "receipts_audited": 6,
+      "stage4_adversarial_tests_passed": 7,
+      "stage4_adversarial_tests_total": 7,
+      "total_float_hits_across_all_receipts": 0,
+      "verdict": "PASS",
+      "window_16step_rollbacks_verified": 620
+    }
+  },
+  "host_cpu": "Intel(R) Xeon(R) Platinum 8481C",
+  "overall_verdict": "CERTIFIED_PASS",
+  "schema": "savce.gate4_3.final-audit-certification.v1",
+  "verified_utc": "2026-12-10T22:48:24Z"
+}

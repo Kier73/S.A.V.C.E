@@ -1,0 +1,46 @@
+{
+  "schema": "eg2.swarm.breakthrough-v2-report/1.0",
+  "verified_utc": "2026-12-10T21:23:27Z",
+  "host_isa": "Intel Xeon Platinum 8481C (AVX-512F/DQ/BW/VL/VNNI/VPOPCNTQ/BMI2)",
+  "breakthrough_1_fairyfuse_avx512": {
+    "paper_ref": "FairyFuse (arXiv:2604.20913, Apr 2026)",
+    "total_24layer_bitplanes_bytes": 688128,
+    "fits_in_2mib_l2_cache": true,
+    "mount_and_sha256_verify_ms": 4.61,
+    "v1_scalar_c11_24layer_ms": 5.912,
+    "v2_fairy_avx512_f64_24layer_ms": 0.8215,
+    "v2_fairy_avx512_f32_24layer_ms": 0.6745,
+    "v2_fairy_avx512_f32_koopman6_ms": 0.185,
+    "speedup_f64_vs_v1_scalar": 7.2,
+    "speedup_f32_vs_v1_scalar": 8.76,
+    "speedup_f32_vs_gas_v8": 66.7,
+    "f64_max_abs_err_vs_v1_and_v8": 2.220446049250313e-16,
+    "f64_int8_hex_bit_identical": true,
+    "f32_cosine_vs_f64": 0.9988848
+  },
+  "breakthrough_2_fast_turboquant_vpopcntq": {
+    "paper_ref": "Fast-TurboQuant (arXiv:2606.21448, Jun 2026)",
+    "vector_count": 100000,
+    "bytes_per_vector": 16,
+    "compression_vs_fp32": "32x",
+    "index_total_mib": 1.53,
+    "encode_100k_ms": 566.45,
+    "avx512_vpopcntq_search_100k_ms": 0.1371,
+    "search_million_vecs_per_sec": 729.3,
+    "recall_at_10_direct_1bit": 0.9,
+    "recall_at_10_top50_rerank": 1.0
+  },
+  "breakthrough_3_savce_exp20_istar_holonomy": {
+    "canonical_table_verified": true,
+    "canonical_table_sha256": "90e3d2062e8bed34f9b32c707e441c18a86d996e246a71238041dc9095a8183f",
+    "nonabelian_pairs_count": 13320,
+    "holonomy_abc": 26,
+    "holonomy_bac": 3,
+    "commutator_ab": 97,
+    "order_sensitivity_proven": true,
+    "byzantine_state_before_rollback": 14,
+    "state_after_algebraic_rollback": 26,
+    "exact_rollback_proven": true
+  },
+  "all_breakthroughs_verified": true
+}

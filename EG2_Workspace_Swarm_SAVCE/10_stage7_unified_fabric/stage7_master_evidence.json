@@ -1,0 +1,52 @@
+{
+  "bundle_filename": "stage7_unified_fabric_certified_bundle.tar.gz",
+  "bundle_sha256": "cbab02eb795eade26517802923b824241615cbed6e0ca255b4d7c2875d529d13",
+  "bundle_size_bytes": 157875,
+  "certification_sha256": "b77d9fb78c9aac4a38e1b5ff13e64c59d9a9c1466f5c01b21fce3df2c5b92fcc",
+  "contains_float": false,
+  "date": "2026-12-10",
+  "overall_verdict": "STAGE7_CERTIFIED_PASS",
+  "pinned_artifact_count": 37,
+  "schema": "SAVCE_STAGE7_MASTER_EVIDENCE_V1",
+  "stage7_1_byzantine_por_cluster": {
+    "collusion_refusals_and_rollbacks": 40,
+    "honest_head_sha256": "1fbc131135dc17baf27fd8d30678600122424ee5ef39392114c252c0a226f755",
+    "honest_nodes_bit_identical_entries": 120,
+    "ifs_equivocations_caught": 160,
+    "live_os_nodes": 5,
+    "merkle_inclusion_proofs_verified": 540,
+    "poisoned_leaks": 0,
+    "replicated_queries": 160,
+    "sigkill_catchup_us": 1442,
+    "vl1_native_epoch_capsules_verified_by_vl_core": 18
+  },
+  "stage7_2_ecpu_compute_in_path": {
+    "c99_v2_audited_entries": 50000,
+    "c99_v2_mismatches": 0,
+    "dram_baseline_mib": 128,
+    "dropped_movdir64b_frames": 0,
+    "fp_instructions": 0,
+    "hw_cache_miss_reduction_x100": 22401,
+    "hw_dtlb_miss_reduction_x100": 10252,
+    "l2_expert_pool_kib": 512,
+    "l2_throughput_fps": 11947,
+    "throttle_cycle_relief_x10": 155,
+    "throttle_detect_ticks": 3
+  },
+  "stage7_3_rcpu_substrate_genome": {
+    "c99_v2_tamper_rejected": true,
+    "c99_v2_unified_pass": true,
+    "codewords_recovered": 32,
+    "codewords_total": 32,
+    "effective_error_free_bps": 500,
+    "fp_instructions": 0,
+    "gfni_decode_ns": 20786,
+    "live_5adic_hops": 64,
+    "post_fec_ber_bps": 0,
+    "post_fec_bit_errors": 0,
+    "raw_ber_bps": 273,
+    "raw_bit_errors": 21,
+    "shared_ram_bytes": 0,
+    "vld_votes_verified": 4
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "audit_date": "2026-12-10",
+  "auditor": "Independent Zero-Trust Architecture Auditor (Stage 7 Final Certification)",
+  "certification_sha256": "b77d9fb78c9aac4a38e1b5ff13e64c59d9a9c1466f5c01b21fce3df2c5b92fcc",
+  "contains_float": false,
+  "gates": {
+    "master_zero_float_receipts": {
+      "float_hits_per_receipt": {
+        "stage7_1_cluster_report.json": 0,
+        "stage7_2_cip_report.json": 0,
+        "stage7_3_rcpu_genome_report.json": 0
+      },
+      "total_float_hits": 0,
+      "verdict": "PASS"
+    },
+    "stage7_1_byzantine_por_cluster": {
+      "honest_nodes": [
+        "node_0",
+        "node_1",
+        "node_3",
+        "node_4"
+      ],
+      "honest_nodes_bit_identical_head_sha256": "1fbc131135dc17baf27fd8d30678600122424ee5ef39392114c252c0a226f755",
+      "honest_nodes_entries_verified": 120,
+      "honest_nodes_final_istar_holonomy": 57,
+      "honest_nodes_full_reverse_rollback_to_identity": true,
+      "honest_nodes_mismatches": 0,
+      "quarantined_node": "node_2",
+      "quarantined_node_entries_verified": 80,
+      "quarantined_node_final_istar_holonomy": 34,
+      "quarantined_node_head_sha256": "a16a5a4d71f52bbd902330844bc3d1af67d1d03d436152fb4c31e5375c1453c5",
+      "quarantined_node_mismatches": 0,
+      "report_contains_float": false,
+      "verdict": "PASS"
+    },
+    "stage7_2_ecpu_compute_in_path": {
+      "ecpu_cip_bench_v7_fp_instructions": 0,
+      "libecpu_cip_v7_fp_instructions": 0,
+      "report_contains_float": false,
+      "verdict": "PASS",
+      "wal_entries_verified": 50000,
+      "wal_final_istar_holonomy": 66,
+      "wal_full_reverse_rollback_to_identity": true,
+      "wal_head_sha256": "8d5486dd8d5479e454bf85b936dbc07297a3842f2640df23a664ac8f69e2a68b",
+      "wal_mismatches": 0,
+      "wal_path": "/tmp/stage7_unified_cluster/stage7_2_ecpu_compute_in_path/wal/stage7_2_cip_50k.jsonl",
+      "wal_window_16step_rollbacks_verified": 3125
+    },
+    "stage7_3_rcpu_substrate_genome": {
+      "negative_5adic_tamper_rc": 1,
+      "negative_5adic_tamper_reason": "5-ADIC_OBSTRUCTION: Step-0 norm mismatch",
+      "negative_5adic_tamper_status": "FAIL",
+      "rcpu_covert_golay_v7_fp_instructions": 0,
+      "report_contains_float": false,
+      "sheafproof_5adic_hops": 64,
+      "sheafproof_active_h1_obstructions": 0,
+      "sheafproof_genome_digest": "2f79740a9933a73cd61957289cb2beb7ee2cd99ae794f6c2d253931018e4fabd",
+      "sheafproof_v03_pass": true,
+      "unified_dual_auditor_rc": 0,
+      "unified_dual_auditor_status": "PASS",
+      "verdict": "PASS",
+      "vld_certificate_digest": "556ab12751d0b862806199d7d78fbaef34a1f142665df38f09f6d1fc575d3bf6",
+      "vld_n_members": 5,
+      "vld_quorum_pass": true,
+      "vld_quorum_size": 3,
+      "vld_votes_verified": 4,
+      "wal_entries_verified": 64,
+      "wal_final_istar_holonomy": 1,
+      "wal_full_reverse_rollback_to_identity": true,
+      "wal_head_sha256": "998987b310c92f973718149df136f65464a33d3559e660580c2d5e110b81253c",
+      "wal_mismatches": 0
+    }
+  },
+  "host_platform": "Intel Xeon Platinum 8481C (AVX-512/GFNI/SHA-NI/MOVDIR64B, perf_event_open vPMU, Linux 6.12.105+)",
+  "overall_verdict": "STAGE7_CERTIFIED_PASS",
+  "pinned_artifacts": {
+    "/tmp/stage7_unified_cluster/stage7_1_byzantine_por/run_byzantine_por_cluster.py": {
+      "sha256": "ead3db378f172f3bbf234cf190c8d16107cfdc805ea095244c0fead3f9518586",
+      "size_bytes": 85329
+    },
+    "/tmp/stage7_unified_cluster/stage7_1_byzantine_por/stage7_1_cluster_report.json": {
+      "sha256": "9af012e34dfa848dfb25fc4173b4dd7aa67b17251908b1723ffd4fc53f306e22",
+      "size_bytes": 11881
+    },
+    "/tmp/stage7_unified_cluster/stage7_1_byzantine_por/wal/node_0.jsonl": {
+      "sha256": "d61aa1d2c5bb68eb9bc7e21b37ef918dd4a13faf0f2fdfe87a1b5e11243fbd39",
+      "size_bytes": 40520
+    },
+    "/tmp/stage7_unified_cluster/stage7_1_byzantine_por/wal/node_1.jsonl": {
+      "sha256": "d61aa1d2c5bb68eb9bc7e21b37ef918dd4a13faf0f2fdfe87a1b5e11243fbd39",
+      "size_bytes": 40520
+    },
+    "/tmp/stage7_unified_cluster/stage7_1_byzantine_por/wal/node_2.jsonl": {
+      "sha256": "f87151a2e9babdd3fb2d9050cd4371566546bebd84dd389431474b97a3aa67ab",
+      "size_bytes": 27016
+    },
+    "/tmp/stage7_unified_cluster/stage7_1_byzantine_por/wal/node_3.jsonl": {
+      "sha256": "d61aa1d2c5bb68eb9bc7e21b37ef918dd4a13faf0f2fdfe87a1b5e11243fbd39",
+      "size_bytes": 40520
+    },
+    "/tmp/stage7_unified_cluster/stage7_1_byzantine_por/wal/node_4.jsonl": {
+      "sha256": "d61aa1d2c5bb68eb9bc7e21b37ef918dd4a13faf0f2fdfe87a1b5e11243fbd39",
+      "size_bytes": 40520
+    },
+    "/tmp/stage7_unified_cluster/stage7_2_ecpu_compute_in_path/bin/ecpu_cip_bench_v7": {
+      "sha256": "603f215a082bd05e1de6091f5852a98c5681e5de67fd8b797bc7242e5d6f136f",
+      "size_bytes": 35096
+    },
+    "/tmp/stage7_unified_cluster/stage7_2_ecpu_compute_in_path/include/ecpu_cip_v7.h": {
+      "sha256": "0cc0662e109cbfceb692a6670d423a7ea66691d6b94562f9486279111252f98a",
+      "size_bytes": 5196
+    },
+    "/tmp/stage7_unified_cluster/stage7_2_ecpu_compute_in_path/lib/libecpu_cip_v7.so": {
+      "sha256": "faae03d79eeba52e8900d0b5489925f19b52009a4b95fc54e6f5d9294e5e5ccf",
+      "size_bytes": 25536
+    },
+    "/tmp/stage7_unified_cluster/stage7_2_ecpu_compute_in_path/src/ecpu_cip_bench_v7.c": {
+      "sha256": "bdedcd9c834ef4b58149134ac2d6c572aec272ea5110a4a3789ea2ed18d05fe4",
+      "size_bytes": 34884
+    },
+    "/tmp/stage7_unified_cluster/stage7_2_ecpu_compute_in_path/src/ecpu_cip_v7.c": {
+      "sha256": "8c5276552770295a153d5202d8ec2f479caef75d511a81efe25aa12096cb9dc1",
+      "size_bytes": 24295
+    },
+    "/tmp/stage7_unified_cluster/stage7_2_ecpu_compute_in_path/stage7_2_cip_report.json": {
+      "sha256": "d2a3830835e7a1d90f721bfba88a7188bf4942862bfe57521072ded0c54afce5",
+      "size_bytes": 9468
+    },
+    "/tmp/stage7_unified_cluster/stage7_2_ecpu_compute_in_path/wal/stage7_2_cip_50k.jsonl": {
+      "sha256": "4fb246d45ff34a56ba967baa5632defcb571591a2ee512902a41ddee8ffdb43e",
+      "size_bytes": 17148192
+    },
+    "/tmp/stage7_unified_cluster/stage7_3_rcpu_substrate_genome/bin/rcpu_covert_golay_v7": {
+      "sha256": "36a8855beb1a9ab0713004cefe1ab1bb1895653b2a82a25f7f59333a019f8f74",
+      "size_bytes": 21184
+    },
+    "/tmp/stage7_unified_cluster/stage7_3_rcpu_substrate_genome/compile_live_genome_v7.py": {
+      "sha256": "e52265d087b3d026d70a4c718f1a21e4f9461e74f01ece9abb5ba69cb2cf2edb",
+      "size_bytes": 29052
+    },
+    "/tmp/stage7_unified_cluster/stage7_3_rcpu_substrate_genome/data/live_1000us.json": {
+      "sha256": "31e2eadbee857ed0efe17110e906867a2e1f78ec9b1ffa6f00926588abc50476",
+      "size_bytes": 6123
+    },
+    "/tmp/stage7_unified_cluster/stage7_3_rcpu_substrate_genome/data/live_250us.json": {
+      "sha256": "2fe1179bdf25b5c2fc20506cb961871f06eedd91f43271cdef4184024148e820",
+      "size_bytes": 6130
+    },
+    "/tmp/stage7_unified_cluster/stage7_3_rcpu_substrate_genome/data/live_500us.json": {
+      "sha256": "2e45a5efffcf6bf63d55abae877c0bb55744791154a1f5e1ff6dfb4dceba50ed",
+      "size_bytes": 6127
+    },
+    "/tmp/stage7_unified_cluster/stage7_3_rcpu_substrate_genome/data/live_manch_1000us.json": {
+      "sha256": "a46a6ad7778b75adacd59d0b20c0e687ae40552018ecf072cd9a4521ef2baf14",
+      "size_bytes": 6329
+    },
+    "/tmp/stage7_unified_cluster/stage7_3_rcpu_substrate_genome/data/live_manch_2000us.json": {
+      "sha256": "5f999356c1f45819e2f605c4a55608beaeba9af2233b7f60e0588a3f59c1fb04",
+      "size_bytes": 6316
+    },
+    "/tmp/stage7_unified_cluster/stage7_3_rcpu_substrate_genome/data/live_manch_3000us.json": {
+      "sha256": "1f60a3163a409b2c1c74773339491b1e4ee4aec413a262333db0d30049f94ce2",
+      "size_bytes": 6313
+    },
+    "/tmp/stage7_unified_cluster/stage7_3_rcpu_substrate_genome/data/live_pc_1000us.json": {
+      "sha256": "a09849d3b97333ecf50501a7cd54e41ec27a53e422a71d007fa9ff31bd801c3d",
+      "size_bytes": 6197
+    },
+    "/tmp/stage7_unified_cluster/stage7_3_rcpu_substrate_genome/data/live_pc_1500us.json": {
+      "sha256": "120dd2b1dedf2daf74cf606cfc207c66972d785f6f3ce28298f23b9028acf811",
+      "size_bytes": 6239
+    },
+    "/tmp/stage7_unified_cluster/stage7_3_rcpu_substrate_genome/data/live_pc_2000us.json": {
+      "sha256": "88e4e99a4f3c74a6511a45073401e4be336ea39deb0ddc30db4142c1c5a7f35c",
+      "size_bytes": 6259
+    },
+    "/tmp/stage7_unified_cluster/stage7_3_rcpu_substrate_genome/data/live_pc_3000us.json": {
+      "sha256": "760a90f76aaf06cb481d6da3ee1f85999bc55d08ffe728a7f42cbd02b6072742",
+      "size_bytes": 6217
+    },
+    "/tmp/stage7_unified_cluster/stage7_3_rcpu_substrate_genome/data/live_pilot_2000us.json": {
+      "sha256": "5cafa5912eab90589876a32a5d9a3e2c760646ab893b895019e0a9efc37b2ff2",
+      "size_bytes": 6366
+    },
+    "/tmp/stage7_unified_cluster/stage7_3_rcpu_substrate_genome/data/live_pilot_2500us.json": {
+      "sha256": "f4c730b94504135183a0c37edd937945b2d580c968785335d2e1086b8a95cd56",
+      "size_bytes": 6376
+    },
+    "/tmp/stage7_unified_cluster/stage7_3_rcpu_substrate_genome/data/live_proof_sheaf_genome_v7.json": {
+      "sha256": "1aeb470b395706f2986cd75d40e47e38ffcc5ee49b67c53ea63bf37adea76aef",
+      "size_bytes": 687
+    },
+    "/tmp/stage7_unified_cluster/stage7_3_rcpu_substrate_genome/data/live_vld_quorum_cert_v7.json": {
+      "sha256": "01933c9107e24a7f809503532c8749061041ac9177dede173c59833a2f59945c",
+      "size_bytes": 3351
+    },
+    "/tmp/stage7_unified_cluster/stage7_3_rcpu_substrate_genome/data/tampered_proof_sheaf_genome_v7.json": {
+      "sha256": "81035aafdf7b368f29f9311e097ea7919c7bfd5ffefbafeadcc18d759c4f9397",
+      "size_bytes": 687
+    },
+    "/tmp/stage7_unified_cluster/stage7_3_rcpu_substrate_genome/data/test_1000us.json": {
+      "sha256": "b5b40274cdf051740dbd6cd8b3fdb38c90a900774d31b2bd3c2ae9c7d385856d",
+      "size_bytes": 6209
+    },
+    "/tmp/stage7_unified_cluster/stage7_3_rcpu_substrate_genome/data/test_2000us.json": {
+      "sha256": "7620a33ea40c919f9cfa0c2e502b37142f0461992dcfda0fbc94627b17dc3066",
+      "size_bytes": 6198
+    },
+    "/tmp/stage7_unified_cluster/stage7_3_rcpu_substrate_genome/data/test_500us.json": {
+      "sha256": "729dc5d305593ba43e3213f22fd634dc558d957e54164a1f4e20f35aa22b6c77",
+      "size_bytes": 6210
+    },
+    "/tmp/stage7_unified_cluster/stage7_3_rcpu_substrate_genome/src/rcpu_covert_golay_v7.c": {
+      "sha256": "0ed1d7a048e16b9adc10277e6bc442860caecb13bd63470662600d5be3bf901a",
+      "size_bytes": 17697
+    },
+    "/tmp/stage7_unified_cluster/stage7_3_rcpu_substrate_genome/stage7_3_rcpu_genome_report.json": {
+      "sha256": "566f61b6e38aadb25603eeedb6f0f44aeec71494c2837a7364f64664fb52dedd",
+      "size_bytes": 8298
+    },
+    "/tmp/stage7_unified_cluster/stage7_3_rcpu_substrate_genome/wal/stage7_3_substrate_wal.jsonl": {
+      "sha256": "66d6aaca1df21c2596a28760056fa6e34e8e9f925fa29a19eb0485288b65eed8",
+      "size_bytes": 22780
+    }
+  },
+  "pinned_artifacts_count": 37,
+  "schema_version": "stage7_final_audit_certification_v1"
+}

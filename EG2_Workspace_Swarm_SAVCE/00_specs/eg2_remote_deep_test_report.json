@@ -1,0 +1,184 @@
+{
+  "schema": "eg2.remote.deep-test-report/1.0",
+  "started_utc": "2026-12-10T21:17:52Z",
+  "tests": {
+    "T1_3way_cross_runtime_parity": {
+      "passed": true,
+      "c11_ms_24layers": 6.793,
+      "python_ms_24layers": 24.827,
+      "max_abs_err_c11_vs_python": 1.6653345369377348e-16,
+      "max_abs_err_c11_vs_gas_v8": 3.885780586188048e-16,
+      "int8_hex_3way_bit_identical": true,
+      "hex_prefix": "fc00fef916fb151c1e1b040a1af60206"
+    },
+    "T2_shard_tamper_refusal": {
+      "passed": true,
+      "error_raised": "SHARD_INTEGRITY_MISMATCH: layer 5 expected 45406bf8c651d062 got 74ce9f1a397a54c3"
+    },
+    "T3_vlkc_crash_resume": {
+      "passed": true,
+      "paused_after_layer": 11,
+      "capsule_bytes": 2805,
+      "max_abs_err_vs_uninterrupted": 0.0,
+      "bit_identical_hex": true
+    },
+    "T4_mrl_128_to_256_zero_disruption": {
+      "passed": true,
+      "max_abs_err_128d_prefix": 0.0,
+      "max_abs_err_256d_c11_vs_v8": 3.885780586188048e-16,
+      "hex_256d_c11_vs_v8_identical": true
+    },
+    "T5_live_http_swarm_and_auth_guard": {
+      "passed": true,
+      "live_workers": 4,
+      "unauthenticated_http_code": 401,
+      "initial_worker_rss_mib": [
+        116.84,
+        116.84,
+        116.84,
+        116.84
+      ]
+    },
+    "T6_500doc_3pass_live_http_stress": {
+      "passed": true,
+      "total_http_inferences": 1500,
+      "passes": [
+        {
+          "pass": 1,
+          "docs": 500,
+          "valid_docs": 495,
+          "lifted_docs": 415,
+          "p_lift": 0.8384,
+          "mrl_256_escalated": 65,
+          "elapsed_ms": 829.22,
+          "throughput_docs_per_sec": 603.0,
+          "tier_counts": {
+            "TIER3_SUBSPACE_TERNARY_REMOTE": 80,
+            "TIER1_FIBER_QUOTIENT": 47,
+            "TIER0_CAS_RESULT_PIN": 238,
+            "TIER2_HANKEL_KOOPMAN": 130,
+            "TIER4_HONEST_REFUSAL_QUEUE": 5
+          }
+        },
+        {
+          "pass": 2,
+          "docs": 500,
+          "valid_docs": 495,
+          "lifted_docs": 495,
+          "p_lift": 1.0,
+          "mrl_256_escalated": 65,
+          "elapsed_ms": 234.11,
+          "throughput_docs_per_sec": 2135.8,
+          "tier_counts": {
+            "TIER0_CAS_RESULT_PIN": 495,
+            "TIER4_HONEST_REFUSAL_QUEUE": 5
+          }
+        },
+        {
+          "pass": 3,
+          "docs": 500,
+          "valid_docs": 495,
+          "lifted_docs": 495,
+          "p_lift": 1.0,
+          "mrl_256_escalated": 65,
+          "elapsed_ms": 200.44,
+          "throughput_docs_per_sec": 2494.6,
+          "tier_counts": {
+            "TIER0_CAS_RESULT_PIN": 495,
+            "TIER4_HONEST_REFUSAL_QUEUE": 5
+          }
+        }
+      ],
+      "latency_ms_p50": 3.432,
+      "latency_ms_p95": 28.468,
+      "latency_ms_p99": 42.967,
+      "post_stress_worker_rss_mib": [
+        116.84,
+        116.84,
+        116.84,
+        116.84
+      ],
+      "post_stress_peak_scratchpad_bytes": [
+        23328,
+        23328,
+        23328,
+        23328
+      ]
+    },
+    "T7_coalescent_dag_3way_convergence": {
+      "passed": true,
+      "node_count": 500,
+      "dag_root_digest": "61629857371fed285388859b6a6c5395e3b0158efbfe1290c894d3f4287481a4"
+    },
+    "T8_live_byzantine_sheaf_h1_quarantine": {
+      "passed": true,
+      "audit": {
+        "schema": "eg2.remote.sheaf-h1-audit/1.0",
+        "threshold": 0.25,
+        "audited_docs": 8,
+        "worker_count": 5,
+        "quarantined_workers": [
+          "eg2-remote-05-byzantine"
+        ],
+        "swarm_halted": false,
+        "workers": [
+          {
+            "worker_id": "eg2-remote-01",
+            "h1_coboundary_norm": 0.0,
+            "status": "COHERENT"
+          },
+          {
+            "worker_id": "eg2-remote-02",
+            "h1_coboundary_norm": 0.0,
+            "status": "COHERENT"
+          },
+          {
+            "worker_id": "eg2-remote-03",
+            "h1_coboundary_norm": 0.0,
+            "status": "COHERENT"
+          },
+          {
+            "worker_id": "eg2-remote-04",
+            "h1_coboundary_norm": 0.0,
+            "status": "COHERENT"
+          },
+          {
+            "worker_id": "eg2-remote-05-byzantine",
+            "h1_coboundary_norm": 11.147804,
+            "status": "QUARANTINED_BYZANTINE_H1"
+          }
+        ]
+      }
+    },
+    "T9_tier4_refusal_and_sqlite_wal": {
+      "passed": true,
+      "total_cas_pins_persisted": 462,
+      "total_dag_nodes_persisted": 752,
+      "total_tier4_refusals_persisted": 5,
+      "per_worker_db_counts": [
+        {
+          "cas_pins": 128,
+          "dag_nodes": 200,
+          "refusals": 1
+        },
+        {
+          "cas_pins": 104,
+          "dag_nodes": 178,
+          "refusals": 1
+        },
+        {
+          "cas_pins": 128,
+          "dag_nodes": 200,
+          "refusals": 1
+        },
+        {
+          "cas_pins": 102,
+          "dag_nodes": 174,
+          "refusals": 2
+        }
+      ]
+    }
+  },
+  "all_9_suites_passed": true,
+  "finished_utc": "2026-12-10T21:17:55Z"
+}

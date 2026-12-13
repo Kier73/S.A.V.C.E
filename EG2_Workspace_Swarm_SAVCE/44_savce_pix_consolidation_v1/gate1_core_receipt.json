@@ -1,0 +1,191 @@
+{
+  "gate": "consolidation_gate_1",
+  "component": "libsavce_core",
+  "contains_float": false,
+  "root_dir": "/tmp/savce_consolidation_v1/libsavce_core",
+  "headers": {
+    "savce_sha256_h": {
+      "path": "/tmp/savce_consolidation_v1/libsavce_core/include/savce_sha256.h",
+      "sha256": "583f11cfb3a7465611adc7f279f4900f8acbbcfcde88d4dced4df8308bbeea01"
+    },
+    "savce_ground_abi_h": {
+      "path": "/tmp/savce_consolidation_v1/libsavce_core/include/savce_ground_abi.h",
+      "sha256": "9cde5509511284373fd07e8da9b9b54cce17b00a9a12fc3a44197f176c6bc52d"
+    },
+    "savce_wal_v2_h": {
+      "path": "/tmp/savce_consolidation_v1/libsavce_core/include/savce_wal_v2.h",
+      "sha256": "07aba3b38643d4c66e90190ef8d35b32e8205d0973cca6fb63f44f098dae868f"
+    }
+  },
+  "artifacts": {
+    "libsavce_core_a": {
+      "path": "/tmp/savce_consolidation_v1/libsavce_core/lib/libsavce_core.a",
+      "sha256": "a96310d8a1a073b207f1361625420d4f078586f69af5c6cfb6f7db5f0af6aa6f"
+    },
+    "libsavce_core_x86_64_shani_a": {
+      "path": "/tmp/savce_consolidation_v1/libsavce_core/lib/libsavce_core_x86_64_shani.a",
+      "sha256": "a96310d8a1a073b207f1361625420d4f078586f69af5c6cfb6f7db5f0af6aa6f"
+    },
+    "libsavce_core_x86_64_portable_a": {
+      "path": "/tmp/savce_consolidation_v1/libsavce_core/lib/libsavce_core_x86_64_portable.a",
+      "sha256": "e90c239183a701f86ddcf76288d792a278ae4de4bf633f69b740ec41c31d422d"
+    },
+    "libsavce_core_aarch64_a": {
+      "path": "/tmp/savce_consolidation_v1/libsavce_core/lib/libsavce_core_aarch64.a",
+      "sha256": "0fc6c35b836c8203a93781128842b09f85223f552247a808afb751989027accc"
+    },
+    "libsavce_core_riscv64_a": {
+      "path": "/tmp/savce_consolidation_v1/libsavce_core/lib/libsavce_core_riscv64.a",
+      "sha256": "8c37196e07272a0b9585b7410c5699d7004ea79e7f02801982f843d940640c4f"
+    },
+    "savce_core_wasm32_o": {
+      "path": "/tmp/savce_consolidation_v1/libsavce_core/build/savce_core_wasm32.o",
+      "sha256": "7c2fe7dde0d785afe30093a6cd68d3b5d07fc4cbf4992d196ddbe949753991f6"
+    },
+    "dual_auditor_v5": {
+      "path": "/tmp/savce_consolidation_v1/libsavce_core/bin/dual_auditor_v5",
+      "sha256": "24235705156e06ca59188fde1ca35ac0d17544ad359003194610407b92101fd8"
+    }
+  },
+  "isa_parity": {
+    "bit_exact_match": true,
+    "canonical_parity_digest": "06625dc29addbcb6c3d41b4352012c578971a1e836b7c810b7cda5827e9c7e60",
+    "wasm32_imports": 0,
+    "targets": {
+      "x86_64_shani": "06625dc29addbcb6c3d41b4352012c578971a1e836b7c810b7cda5827e9c7e60",
+      "x86_64_portable": "06625dc29addbcb6c3d41b4352012c578971a1e836b7c810b7cda5827e9c7e60",
+      "aarch64": "06625dc29addbcb6c3d41b4352012c578971a1e836b7c810b7cda5827e9c7e60",
+      "riscv64": "06625dc29addbcb6c3d41b4352012c578971a1e836b7c810b7cda5827e9c7e60",
+      "wasm32": "06625dc29addbcb6c3d41b4352012c578971a1e836b7c810b7cda5827e9c7e60"
+    }
+  },
+  "dual_auditor_v5_tests": {
+    "sav6_128_verify": {
+      "auditor": "dual_auditor_v5",
+      "contains_float": false,
+      "sha256_backend": "shani",
+      "mode": "verify",
+      "path": "fixtures/sav6_128.wal",
+      "format": "SAV6",
+      "status": "OK",
+      "status_code": 0,
+      "valid": true,
+      "total_records": 128,
+      "sav6_records": 128,
+      "sav7_records": 0,
+      "original_bytes": 8192,
+      "valid_bytes": 8192,
+      "truncated_tail_bytes": 0,
+      "first_bad_seq": -1,
+      "head_hash_hex": "4881b3a38e4ecf17e8803746156945a6597fa5780a1ffd9ebf3fbe43b037fff5"
+    },
+    "sav7_256_verify": {
+      "auditor": "dual_auditor_v5",
+      "contains_float": false,
+      "sha256_backend": "shani",
+      "mode": "verify",
+      "path": "fixtures/sav7_256.wal",
+      "format": "SAV7",
+      "status": "OK",
+      "status_code": 0,
+      "valid": true,
+      "total_records": 256,
+      "sav6_records": 0,
+      "sav7_records": 256,
+      "original_bytes": 29152,
+      "valid_bytes": 29152,
+      "truncated_tail_bytes": 0,
+      "first_bad_seq": -1,
+      "head_hash_hex": "c09e6bb8a077dbaa4d23a58b4a23475d118318d8329f7d22a04a2cd59554a8ec"
+    },
+    "sav7_corrupt_tail_pre_recovery": {
+      "auditor": "dual_auditor_v5",
+      "contains_float": false,
+      "sha256_backend": "shani",
+      "mode": "verify",
+      "path": "fixtures/sav7_256_corrupt_tail.wal",
+      "format": "SAV7",
+      "status": "TRUNCATED_TAIL",
+      "status_code": -7,
+      "valid": false,
+      "total_records": 256,
+      "sav6_records": 0,
+      "sav7_records": 256,
+      "original_bytes": 29189,
+      "valid_bytes": 29152,
+      "truncated_tail_bytes": 37,
+      "first_bad_seq": 256,
+      "head_hash_hex": "c09e6bb8a077dbaa4d23a58b4a23475d118318d8329f7d22a04a2cd59554a8ec"
+    },
+    "sav7_corrupt_tail_recovery": {
+      "auditor": "dual_auditor_v5",
+      "contains_float": false,
+      "sha256_backend": "shani",
+      "mode": "recover",
+      "path": "fixtures/sav7_256_corrupt_tail.wal",
+      "format": "SAV7",
+      "status": "RECOVERED_TAIL",
+      "status_code": 1,
+      "valid": true,
+      "total_records": 256,
+      "sav6_records": 0,
+      "sav7_records": 256,
+      "original_bytes": 29189,
+      "valid_bytes": 29152,
+      "truncated_tail_bytes": 37,
+      "first_bad_seq": 256,
+      "head_hash_hex": "c09e6bb8a077dbaa4d23a58b4a23475d118318d8329f7d22a04a2cd59554a8ec"
+    },
+    "sav7_corrupt_tail_post_recovery": {
+      "auditor": "dual_auditor_v5",
+      "contains_float": false,
+      "sha256_backend": "shani",
+      "mode": "verify",
+      "path": "fixtures/sav7_256_corrupt_tail.wal",
+      "format": "SAV7",
+      "status": "OK",
+      "status_code": 0,
+      "valid": true,
+      "total_records": 256,
+      "sav6_records": 0,
+      "sav7_records": 256,
+      "original_bytes": 29152,
+      "valid_bytes": 29152,
+      "truncated_tail_bytes": 0,
+      "first_bad_seq": -1,
+      "head_hash_hex": "c09e6bb8a077dbaa4d23a58b4a23475d118318d8329f7d22a04a2cd59554a8ec"
+    },
+    "sav7_1bit_tamper_verify": {
+      "auditor": "dual_auditor_v5",
+      "contains_float": false,
+      "sha256_backend": "shani",
+      "mode": "verify",
+      "path": "fixtures/sav7_256_tamper_1bit.wal",
+      "format": "SAV7",
+      "status": "HASH_MISMATCH",
+      "status_code": -9,
+      "valid": false,
+      "total_records": 127,
+      "sav6_records": 0,
+      "sav7_records": 127,
+      "original_bytes": 29152,
+      "valid_bytes": 14280,
+      "truncated_tail_bytes": 14872,
+      "first_bad_seq": 127,
+      "head_hash_hex": "f1cf8f630861452178490b9cab00e386f1161e87cf8802f7d1bba72d2e4a3948"
+    }
+  },
+  "zero_float_zero_trust_audit": {
+    "fp_ops_in_user_objects": 0,
+    "scalar_xmm_in_non_shani_tus": 0,
+    "libm_references": 0,
+    "mmap_shm_references": 0,
+    "shani_instructions": {
+      "sha256rnds2_count": 32,
+      "sha256msg1_count": 12,
+      "sha256msg2_count": 12,
+      "vzeroupper_count": 1
+    },
+    "status": "PASS"
+  }
+}

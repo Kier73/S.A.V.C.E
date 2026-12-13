@@ -1,0 +1,329 @@
+{
+  "artifact_count": 45,
+  "audit_date": "2026-12-11",
+  "certification_sha256": "6e56ff1fde6e1242c183b22037a6ad030458033430091b458e72f3a76d408dae",
+  "contains_float": false,
+  "elf_disassembly_and_linkage": {
+    "stage20_1_deterministic_fluency_airlock/bin/eg2_multimb_tropical_lm_v20": {
+      "fp_arith_conv_x87_ops": 0,
+      "hardware_isa_ops": {
+        "sha256rnds2": 320,
+        "vpandd": 360,
+        "vpdpbusd": 144,
+        "vpmaxsd": 38,
+        "vpminsd": 15,
+        "vzeroupper": 51
+      },
+      "has_libm": false,
+      "movaps_movups_movapd_movupd_ops": 0,
+      "needed_libraries": [
+        "libc.so.6"
+      ],
+      "role": "zero_float_runtime_binary",
+      "sha256": "79da89264f4a558fa2022c90281089a73538b523c571c67ee654c4f38c368b4f",
+      "size_bytes": 100960,
+      "zmm_instruction_lines": 1558
+    },
+    "stage20_1_deterministic_fluency_airlock/scripts/libtropical_attn_helper.so": {
+      "fp_arith_conv_x87_ops": 52,
+      "hardware_isa_ops": {
+        "vzeroupper": 1
+      },
+      "has_libm": false,
+      "movaps_movups_movapd_movupd_ops": 18,
+      "needed_libraries": [
+        "libgomp.so.1",
+        "libc.so.6"
+      ],
+      "role": "offline_fp32_trainer_helper_pre_airlock",
+      "sha256": "4c28c1e9fe95715ff4e2c7fc198ed61c4177a5a05ac98934b9385328ef9505cc",
+      "size_bytes": 20064,
+      "zmm_instruction_lines": 0
+    },
+    "stage20_2_full_5of5_unified_quorum/bin/eg2_unified_5of5_quorum_v20": {
+      "fp_arith_conv_x87_ops": 0,
+      "hardware_isa_ops": {
+        "sha256rnds2": 384,
+        "vgf2p8mulb": 10,
+        "vpandd": 54,
+        "vpdpbusd": 36,
+        "vpmaxsd": 7,
+        "vpminsd": 5,
+        "vpmulld": 15,
+        "vpmuludq": 12,
+        "vzeroupper": 48
+      },
+      "has_libm": false,
+      "movaps_movups_movapd_movupd_ops": 0,
+      "needed_libraries": [
+        "libssl.so.3",
+        "libc.so.6"
+      ],
+      "role": "zero_float_runtime_binary",
+      "sha256": "f026639d0b2737348d037877e728b64a2f17234b45c39fd9a056e39e9825c4ed",
+      "size_bytes": 120560,
+      "zmm_instruction_lines": 632
+    }
+  },
+  "gate_results": {
+    "gate_20_1_runtime_elf_zero_fp_zero_mov_fp_zero_libm": {
+      "offline_pre_airlock_helper_isolated": true,
+      "runtime_elfs_audited": 2,
+      "runtime_total_fp_ops": 0,
+      "runtime_total_libm_deps": 0,
+      "runtime_total_mov_fp_ops": 0,
+      "stage20_2_all_5of5_opcodes_present": true,
+      "stage20_2_mmap_shm_dynsyms": 0,
+      "stage20_2_socket_ssl_dynsyms": 8,
+      "status": "PASS"
+    },
+    "gate_20_2_canonical_dual_auditor_v4_all_13_honest_wals": {
+      "stage20_1_wal": {
+        "files": 1,
+        "frames": 9,
+        "mismatches": 0,
+        "tip_hash128": "970e49f281b8e1f898a15d77580b7236"
+      },
+      "stage20_2_quarantined_wals_verified": [
+        "node_10_hwfault_isolated.wal64",
+        "node_11_byzantine_isolated.wal64"
+      ],
+      "stage20_2_wal_dir": {
+        "files": 12,
+        "frames": 360,
+        "mismatches": 0,
+        "tip_hash128": "995b05ae088192464a4eb10297fd72c3"
+      },
+      "status": "PASS",
+      "total_frames_audited": 369,
+      "total_honest_wal_files_audited": 13,
+      "total_mismatches": 0
+    },
+    "gate_20_3_zero_float_json_and_airlock_heldout_parity": {
+      "airlock_model_matches_manifest": true,
+      "airlock_model_sha256": "3de94a73d1d28906eb0d46bfc30f3c32dee14078e4183548b9403638163e8cac",
+      "heldout_eval_sha256": "c67660251970b234ddc28e838bd8a62d9930d7123881f6f7d89c3500ced2e182",
+      "heldout_eval_v20_matches_stage19_2_verbatim": true,
+      "per_json_file": {
+        "stage20_1_deterministic_fluency_airlock/models/airlock_manifest_v20.json": {
+          "contains_float": false,
+          "float_count": 0
+        },
+        "stage20_1_deterministic_fluency_airlock/models/engine_metrics_v20.json": {
+          "contains_float": false,
+          "float_count": 0
+        },
+        "stage20_1_deterministic_fluency_airlock/stage20_1_report.json": {
+          "contains_float": false,
+          "float_count": 0
+        },
+        "stage20_2_full_5of5_unified_quorum/stage20_2_report.json": {
+          "contains_float": false,
+          "float_count": 0
+        },
+        "stage20_3_vle_ecosystem_delta/stage20_3_vle_delta.json": {
+          "contains_float": false,
+          "float_count": 0
+        }
+      },
+      "status": "PASS",
+      "total_floats_found": 0,
+      "total_json_files_checked": 5
+    },
+    "gate_20_4_wave2_ecosystem_delta_and_invariants": {
+      "stage20_1_all_invariants_passed": true,
+      "stage20_2_overall_status": "PASS",
+      "stage20_3_json_size_bytes": 24276,
+      "stage20_3_md_size_bytes": 29501,
+      "status": "PASS"
+    }
+  },
+  "json_files_checked": 5,
+  "pinned_artifacts": {
+    "stage20_1_deterministic_fluency_airlock/bin/eg2_multimb_tropical_lm_v20": {
+      "sha256": "79da89264f4a558fa2022c90281089a73538b523c571c67ee654c4f38c368b4f",
+      "size_bytes": 100960
+    },
+    "stage20_1_deterministic_fluency_airlock/models/airlock_manifest_v20.json": {
+      "sha256": "324a68a6ab9a8e8d9300a02c545be70e5d4f260ba8a4be491ca506834a006263",
+      "size_bytes": 4085
+    },
+    "stage20_1_deterministic_fluency_airlock/models/airlock_multimb_tropical_v20.eg2m": {
+      "sha256": "3de94a73d1d28906eb0d46bfc30f3c32dee14078e4183548b9403638163e8cac",
+      "size_bytes": 2359624
+    },
+    "stage20_1_deterministic_fluency_airlock/models/engine_metrics_v20.json": {
+      "sha256": "6def8c06e3962cd90ce3b8c248317f854ebdd74db2cbbc67bc59b93ecdcc7208",
+      "size_bytes": 18229
+    },
+    "stage20_1_deterministic_fluency_airlock/models/heldout_eval_v20.bin": {
+      "sha256": "c67660251970b234ddc28e838bd8a62d9930d7123881f6f7d89c3500ced2e182",
+      "size_bytes": 24012
+    },
+    "stage20_1_deterministic_fluency_airlock/scripts/build_stage20_1_report.py": {
+      "sha256": "f1ba14c086d82a05a4a6a251f18770dfe8249fe5eaafb87953ccc0d2c341d1c0",
+      "size_bytes": 13150
+    },
+    "stage20_1_deterministic_fluency_airlock/scripts/libtropical_attn_helper.so": {
+      "sha256": "4c28c1e9fe95715ff4e2c7fc198ed61c4177a5a05ac98934b9385328ef9505cc",
+      "size_bytes": 20064
+    },
+    "stage20_1_deterministic_fluency_airlock/scripts/train_multimb_tropical_airlock_v20.py": {
+      "sha256": "47699714801cef5258b83b289e81c4693e6dc10d2f9551b7a03c2b5470921369",
+      "size_bytes": 46216
+    },
+    "stage20_1_deterministic_fluency_airlock/scripts/tropical_attn_helper.c": {
+      "sha256": "a5e279ed0a446f439939203216fabda7b9683a9a314ebfc3f24ce9c926c8ad32",
+      "size_bytes": 6251
+    },
+    "stage20_1_deterministic_fluency_airlock/src/eg2_multimb_tropical_lm_v20.c": {
+      "sha256": "9535c28018d90d7eaf143cb77782be9e8ae3107d368e59c490d334f7a0dd7bad",
+      "size_bytes": 71482
+    },
+    "stage20_1_deterministic_fluency_airlock/src/int_luts_v20.h": {
+      "sha256": "aa816a941cfffee2408e38137e01ba4c8fd74cee67c6b5ae896c0454b90933e3",
+      "size_bytes": 22911
+    },
+    "stage20_1_deterministic_fluency_airlock/stage20_1_report.json": {
+      "sha256": "786aaebc65ef3735bf2ff4e24641d34dd4ebc7108944b01d42efc0c6446cb991",
+      "size_bytes": 27674
+    },
+    "stage20_1_deterministic_fluency_airlock/wal/multimb_tropical_v20.wal64": {
+      "sha256": "1108b1279b0eee160b9af5dd6d88a0f77d1e2c74c95c8887d5e467ffcf720587",
+      "size_bytes": 576
+    },
+    "stage20_2_full_5of5_unified_quorum/bin/eg2_unified_5of5_quorum_v20": {
+      "sha256": "f026639d0b2737348d037877e728b64a2f17234b45c39fd9a056e39e9825c4ed",
+      "size_bytes": 120560
+    },
+    "stage20_2_full_5of5_unified_quorum/certs/ca.crt": {
+      "sha256": "03871e19c63f67bd71e3bdd0d1c8b601852864bb0bea367ac2447a9e4b4f301f",
+      "size_bytes": 635
+    },
+    "stage20_2_full_5of5_unified_quorum/certs/ca.key": {
+      "sha256": "a4565b58204a5e44e7162dac1b48dfb4174efec07b624cb7bedae5497bdccc2d",
+      "size_bytes": 241
+    },
+    "stage20_2_full_5of5_unified_quorum/certs/ca.srl": {
+      "sha256": "9774ff1d8f1b74771931b36f495dc09f84abc0ce506c8375d45e68ef31af796e",
+      "size_bytes": 41
+    },
+    "stage20_2_full_5of5_unified_quorum/certs/client.crt": {
+      "sha256": "93db0aa5b90a3298a120e3ea9b0bdda6569ba7971416c198fd17bf4ce9ade517",
+      "size_bytes": 509
+    },
+    "stage20_2_full_5of5_unified_quorum/certs/client.csr": {
+      "sha256": "599d289ff2e8c409a0038e96400620bf502a5d136d27794d7cad906fbe9ada36",
+      "size_bytes": 379
+    },
+    "stage20_2_full_5of5_unified_quorum/certs/client.key": {
+      "sha256": "a94f57fcf2e83d59cf256f57026677c642cc321ecc4eee8128bb3eb689e50ca8",
+      "size_bytes": 241
+    },
+    "stage20_2_full_5of5_unified_quorum/certs/node.crt": {
+      "sha256": "f50ae184890cf3cb34e6c7a31a898f8e76c9cb2bb1d098851cfe63b0808c7952",
+      "size_bytes": 623
+    },
+    "stage20_2_full_5of5_unified_quorum/certs/node.csr": {
+      "sha256": "58e8d9b01b398f22ff2d3c54adf514d14a6782e6bfbbb2526f32b5fa2df151bf",
+      "size_bytes": 355
+    },
+    "stage20_2_full_5of5_unified_quorum/certs/node.key": {
+      "sha256": "7e2bab37fef3ee740f14b7e782c112045da5b8f0f74660cb956e47c2c1fdcf79",
+      "size_bytes": 241
+    },
+    "stage20_2_full_5of5_unified_quorum/certs/san.ext": {
+      "sha256": "b976a3692db779a9293f118ddb2ca76751ab2dbdfd1e9015c4c2ccaf28fa75f0",
+      "size_bytes": 42
+    },
+    "stage20_2_full_5of5_unified_quorum/src/bruhat_tits_sheaf_v20.h": {
+      "sha256": "18ce4c116e462e4456112e18ea30bb6daa55465937f64ea3d57c17dcb9861361",
+      "size_bytes": 19884
+    },
+    "stage20_2_full_5of5_unified_quorum/src/build_stage20_2_report.py": {
+      "sha256": "a56c517a1abdc55820120a03540b58faa8730e84430c2d03df3552085b83ac6e",
+      "size_bytes": 24261
+    },
+    "stage20_2_full_5of5_unified_quorum/src/eg2_unified_5of5_quorum_v20.c": {
+      "sha256": "8c25a9a75ac7b361f3c7a201e2a73ba8b7052a541404e1df239a15d3da7679da",
+      "size_bytes": 137742
+    },
+    "stage20_2_full_5of5_unified_quorum/src/simplicial_chimera_v20.h": {
+      "sha256": "534b16bcf8d952055113ab6491cf1f0d3d7c66123c105266c7217eeff204dc07",
+      "size_bytes": 12328
+    },
+    "stage20_2_full_5of5_unified_quorum/stage20_2_report.json": {
+      "sha256": "168c7115a5516a233073b7483cf24df5f1a8edefb3540178e8912e332e397108",
+      "size_bytes": 16827
+    },
+    "stage20_2_full_5of5_unified_quorum/wal/node_0.wal64": {
+      "sha256": "608319a5746bab7f3269f1315249fe7b8c791ec774933ed8b9ec3616109f28ce",
+      "size_bytes": 1920
+    },
+    "stage20_2_full_5of5_unified_quorum/wal/node_1.wal64": {
+      "sha256": "608319a5746bab7f3269f1315249fe7b8c791ec774933ed8b9ec3616109f28ce",
+      "size_bytes": 1920
+    },
+    "stage20_2_full_5of5_unified_quorum/wal/node_12.wal64": {
+      "sha256": "608319a5746bab7f3269f1315249fe7b8c791ec774933ed8b9ec3616109f28ce",
+      "size_bytes": 1920
+    },
+    "stage20_2_full_5of5_unified_quorum/wal/node_13.wal64": {
+      "sha256": "608319a5746bab7f3269f1315249fe7b8c791ec774933ed8b9ec3616109f28ce",
+      "size_bytes": 1920
+    },
+    "stage20_2_full_5of5_unified_quorum/wal/node_2.wal64": {
+      "sha256": "608319a5746bab7f3269f1315249fe7b8c791ec774933ed8b9ec3616109f28ce",
+      "size_bytes": 1920
+    },
+    "stage20_2_full_5of5_unified_quorum/wal/node_3.wal64": {
+      "sha256": "608319a5746bab7f3269f1315249fe7b8c791ec774933ed8b9ec3616109f28ce",
+      "size_bytes": 1920
+    },
+    "stage20_2_full_5of5_unified_quorum/wal/node_4.wal64": {
+      "sha256": "608319a5746bab7f3269f1315249fe7b8c791ec774933ed8b9ec3616109f28ce",
+      "size_bytes": 1920
+    },
+    "stage20_2_full_5of5_unified_quorum/wal/node_5.wal64": {
+      "sha256": "608319a5746bab7f3269f1315249fe7b8c791ec774933ed8b9ec3616109f28ce",
+      "size_bytes": 1920
+    },
+    "stage20_2_full_5of5_unified_quorum/wal/node_6.wal64": {
+      "sha256": "608319a5746bab7f3269f1315249fe7b8c791ec774933ed8b9ec3616109f28ce",
+      "size_bytes": 1920
+    },
+    "stage20_2_full_5of5_unified_quorum/wal/node_7.wal64": {
+      "sha256": "608319a5746bab7f3269f1315249fe7b8c791ec774933ed8b9ec3616109f28ce",
+      "size_bytes": 1920
+    },
+    "stage20_2_full_5of5_unified_quorum/wal/node_8.wal64": {
+      "sha256": "608319a5746bab7f3269f1315249fe7b8c791ec774933ed8b9ec3616109f28ce",
+      "size_bytes": 1920
+    },
+    "stage20_2_full_5of5_unified_quorum/wal/node_9.wal64": {
+      "sha256": "608319a5746bab7f3269f1315249fe7b8c791ec774933ed8b9ec3616109f28ce",
+      "size_bytes": 1920
+    },
+    "stage20_2_full_5of5_unified_quorum/wal/quarantined/node_10_hwfault_isolated.wal64": {
+      "sha256": "2889489590876597b50705325cccffd6519f1b253d6fda0038cb1d89f98515a4",
+      "size_bytes": 1472
+    },
+    "stage20_2_full_5of5_unified_quorum/wal/quarantined/node_11_byzantine_isolated.wal64": {
+      "sha256": "3ca61d1079a767f6e5337aeda9c98682dc18cf07269e66dfa59c3f7a219f3c34",
+      "size_bytes": 576
+    },
+    "stage20_3_vle_ecosystem_delta/06_Stage20_VLE_Ecosystem_Delta_and_Wave2_Ledger.md": {
+      "sha256": "415dc1b475f62317e726eaa10b145124d687fc68630e219d8d42f5837c81981b",
+      "size_bytes": 29501
+    },
+    "stage20_3_vle_ecosystem_delta/stage20_3_vle_delta.json": {
+      "sha256": "8c241602512372c4af64bedaa40fd0295aeb36ce5f53f43a3736e447026253ab",
+      "size_bytes": 24276
+    }
+  },
+  "runtime_elf_count": 2,
+  "stage": "20",
+  "total_elf_count_including_offline_helper": 3,
+  "verdict": "STAGE20_CERTIFIED_PASS",
+  "workspace": "/tmp/stage20_unified_frontier"
+}

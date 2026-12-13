@@ -1,0 +1,50 @@
+{
+  "bundle_filename": "stage6_frontier_certified_bundle.tar.gz",
+  "bundle_sha256": "9534e687b2b4c78fef197892eae3cbe15278d17eefd58f23fb3a3be4fa5393dc",
+  "bundle_size_bytes": 1002360,
+  "certification_sha256": "1b6a3c070d8248721fcf4d4242d9af39506ce391d817ed7ac3aa2351f900c2f8",
+  "contains_float": false,
+  "date": "2026-12-10",
+  "overall_verdict": "STAGE6_CERTIFIED_PASS",
+  "pinned_artifact_count": 44,
+  "schema": "SAVCE_STAGE6_MASTER_EVIDENCE_V1",
+  "stage6_1_native_c11": {
+    "c99_v2_audited_entries": 200000,
+    "c99_v2_mismatches": 0,
+    "e2e_min_ns": 4688,
+    "fdatasync64_ticks_per_sec": 364279,
+    "libvl1_native_crypto_fp_ops": 0,
+    "producer_compute_p50_ns": 1971,
+    "rcpu_ecpu_engine_c11_fp_ops": 0,
+    "strict_fdatasync1_ticks_per_sec": 364994,
+    "vl1_merkle256_amortized_ns": 736,
+    "vl1_merkle256_receipts_per_sec": 830707,
+    "vl1_single_sign_ns": 40379
+  },
+  "stage6_2_live_por_service": {
+    "adversarial_tamper_rejected": 20,
+    "c99_v2_audited_entries": 2020,
+    "c99_v2_mismatches": 0,
+    "corpus_chunks": 16384,
+    "e2e_p50_us": 349,
+    "e2e_p99_us": 473,
+    "recall_at_10_1bit_bps": 3850,
+    "recall_at_10_2bit_rerank_bps": 8750,
+    "repos": 8,
+    "source_files": 89,
+    "sustained_qps": 5089,
+    "vl_core_interop_verified": 20
+  },
+  "stage6_3_byzantine_k5_swarm": {
+    "dual_auditor_c99_v2_external_deps": 0,
+    "dual_auditor_c99_v2_fp_ops": 0,
+    "honest_nodes_bit_identical_wal_entries": 350,
+    "ifs_equivocations_rejected": 400,
+    "istar_right_rollbacks_exact": 500,
+    "live_os_worker_processes": 5,
+    "mailcpu_tcp_messages": 9800,
+    "negative_tamper_categories_rejected": 6,
+    "round_latency_p50_us": 7356,
+    "rounds_total": 500
+  }
+}

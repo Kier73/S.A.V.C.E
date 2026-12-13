@@ -1,0 +1,410 @@
+{
+  "artifact_count": 51,
+  "audit_date": "2026-12-11",
+  "canonical_dual_auditor_v4_sha256": "b79f7ac4e1685fe38d6da2dfc14835f5b4dd6b824c62117f20e93920ea2b2ac2",
+  "certification_sha256": "ff5dd42868c0bca47cacc9d9133729a41f811d1d60f2368d294ef621c0632217",
+  "contains_float": false,
+  "elf_count": 7,
+  "elf_disassembly_and_linkage": {
+    "shared_abi/bin/dual_auditor_v4": {
+      "fp_arith_conv_x87_ops": 0,
+      "hardware_isa_ops": {
+        "sha256rnds2": 32,
+        "vzeroupper": 3
+      },
+      "has_libm": false,
+      "movaps_movups_ops": 0,
+      "needed_libraries": [
+        "libc.so.6"
+      ],
+      "sha256": "b79f7ac4e1685fe38d6da2dfc14835f5b4dd6b824c62117f20e93920ea2b2ac2",
+      "size_bytes": 25552,
+      "zmm_instruction_lines": 2
+    },
+    "stage17_1_bpe_kvcache_umoe/bin/eg2_bpe_kvcache_umoe_v17": {
+      "fp_arith_conv_x87_ops": 0,
+      "hardware_isa_ops": {
+        "sha256rnds2": 160,
+        "vpandd": 132,
+        "vpdpbusd": 88,
+        "vpgatherdd": 2,
+        "vpmaddwd": 1,
+        "vpmovsxbw": 88,
+        "vzeroupper": 39
+      },
+      "has_libm": false,
+      "movaps_movups_ops": 0,
+      "needed_libraries": [
+        "libc.so.6"
+      ],
+      "sha256": "a9c6b7b3b72aafe699d801ee59e55befffde30e40f246b7bf74ce9f27e8b40a1",
+      "size_bytes": 84264,
+      "zmm_instruction_lines": 1078
+    },
+    "stage17_2_batched_tcp_tls_quorum/bin/k7_tcp_tls_quorum_v17": {
+      "fp_arith_conv_x87_ops": 0,
+      "hardware_isa_ops": {
+        "sha256rnds2": 128,
+        "vzeroupper": 14
+      },
+      "has_libm": false,
+      "movaps_movups_ops": 0,
+      "needed_libraries": [
+        "libssl.so.3",
+        "libc.so.6"
+      ],
+      "sha256": "08a5667d2774c19105395c04c152ab84c72722e94f1ff030d4a2f4ee22606676",
+      "size_bytes": 41136,
+      "zmm_instruction_lines": 1
+    },
+    "stage17_2_batched_tcp_tls_quorum/emitted/repro_a.so": {
+      "fp_arith_conv_x87_ops": 0,
+      "hardware_isa_ops": {
+        "vpandd": 12,
+        "vpdpbusd": 8,
+        "vpopcntq": 1,
+        "vzeroupper": 1
+      },
+      "has_libm": false,
+      "movaps_movups_ops": 0,
+      "needed_libraries": [],
+      "sha256": "1d15b4d2a44dbb8a971435b80c8dd677aa375df5d4018be49a79d7f3362bb9d8",
+      "size_bytes": 14968,
+      "zmm_instruction_lines": 89
+    },
+    "stage17_2_batched_tcp_tls_quorum/emitted/repro_b.so": {
+      "fp_arith_conv_x87_ops": 0,
+      "hardware_isa_ops": {
+        "vpandd": 12,
+        "vpdpbusd": 8,
+        "vpopcntq": 1,
+        "vzeroupper": 1
+      },
+      "has_libm": false,
+      "movaps_movups_ops": 0,
+      "needed_libraries": [],
+      "sha256": "1d15b4d2a44dbb8a971435b80c8dd677aa375df5d4018be49a79d7f3362bb9d8",
+      "size_bytes": 14968,
+      "zmm_instruction_lines": 89
+    },
+    "stage17_2_batched_tcp_tls_quorum/emitted/rogue_tampered.so": {
+      "fp_arith_conv_x87_ops": 0,
+      "hardware_isa_ops": {},
+      "has_libm": false,
+      "movaps_movups_ops": 0,
+      "needed_libraries": [],
+      "sha256": "5c19a4abe5b97b3d64d9e6b7fbcbd5344f254f680b9ef69313f67766e5539fe4",
+      "size_bytes": 14968,
+      "zmm_instruction_lines": 0
+    },
+    "stage17_3_fp_airlock_100m_umoe/bin/eg2_airlock_100m_umoe_v17": {
+      "fp_arith_conv_x87_ops": 0,
+      "hardware_isa_ops": {
+        "sha256rnds2": 96,
+        "vpandd": 521,
+        "vpandq": 1,
+        "vpdpbusd": 450,
+        "vpmovsxbw": 86,
+        "vzeroupper": 67
+      },
+      "has_libm": false,
+      "movaps_movups_ops": 0,
+      "needed_libraries": [
+        "libc.so.6"
+      ],
+      "sha256": "5c82f65aeeaf6f2e237d24a2f967e352307458f423ef50590c770a881439a365",
+      "size_bytes": 104224,
+      "zmm_instruction_lines": 4251
+    }
+  },
+  "gate_results": {
+    "gate_17_1_zero_fp_zero_libm_and_airlock_boundary": {
+      "elfs_audited": 7,
+      "stage17_2_tls_mmap_shm_dynsyms": 0,
+      "stage17_2_tls_socket_ssl_dynsyms": 8,
+      "stage17_3_airlock_runtime_fp_ops": 0,
+      "status": "PASS",
+      "total_fp_ops": 0,
+      "total_libm_deps": 0,
+      "total_movaps_movups": 0
+    },
+    "gate_17_2_canonical_dual_auditor_v4_universal_wal64": {
+      "all_6_cli_invocations_rc0": true,
+      "stage17_1_wal_flag_and_positional": {
+        "frames": 514,
+        "mismatches": 0,
+        "tip_hash128": "9b08e86fdfafd6d0658c80ca8fc23220"
+      },
+      "stage17_2_dir_flag_and_positional": {
+        "files": 7,
+        "frames": 3822,
+        "mismatches": 0,
+        "tip_hash128": "399e0075248f494ac6ce0aef89f066df"
+      },
+      "stage17_3_wal_flag_and_positional": {
+        "frames": 6,
+        "mismatches": 0,
+        "tip_hash128": "6c958ab6062ddbc9234168e1ee82eb60"
+      },
+      "status": "PASS"
+    },
+    "gate_17_3_reproducible_build_and_airlock_manifest": {
+      "airlock_manifest_matches_disk": true,
+      "airlock_model_disk_sha256": "cfe7d701b19a8038cc80e12ce188dd6fc31c1960c98d00b97062d737c0e714dd",
+      "repro_a_sha256": "1d15b4d2a44dbb8a971435b80c8dd677aa375df5d4018be49a79d7f3362bb9d8",
+      "repro_b_sha256": "1d15b4d2a44dbb8a971435b80c8dd677aa375df5d4018be49a79d7f3362bb9d8",
+      "repro_byte_identical": true,
+      "rogue_differs": true,
+      "rogue_tampered_sha256": "5c19a4abe5b97b3d64d9e6b7fbcbd5344f254f680b9ef69313f67766e5539fe4",
+      "status": "PASS"
+    },
+    "gate_17_4_zero_float_json_and_math_ledger": {
+      "math_ledger_md_files_total": 4,
+      "math_ledger_md_files_verified": 4,
+      "per_json_file": {
+        "stage17_1_bpe_kvcache_umoe/engine_metrics_v17.json": {
+          "contains_float": false,
+          "float_count": 0
+        },
+        "stage17_1_bpe_kvcache_umoe/stage17_1_report.json": {
+          "contains_float": false,
+          "float_count": 0
+        },
+        "stage17_2_batched_tcp_tls_quorum/stage17_2_report.json": {
+          "contains_float": false,
+          "float_count": 0
+        },
+        "stage17_3_fp_airlock_100m_umoe/models/airlock_manifest_v17.json": {
+          "contains_float": false,
+          "float_count": 0
+        },
+        "stage17_3_fp_airlock_100m_umoe/models/runtime_100m_metrics_v17.json": {
+          "contains_float": false,
+          "float_count": 0
+        },
+        "stage17_3_fp_airlock_100m_umoe/stage17_3_report.json": {
+          "contains_float": false,
+          "float_count": 0
+        },
+        "stage17_4_math_frontier_ledger/stage17_4_math_ledger_manifest.json": {
+          "contains_float": false,
+          "float_count": 0
+        }
+      },
+      "status": "PASS",
+      "total_floats_found": 0,
+      "total_json_files_checked": 7
+    }
+  },
+  "json_files_checked": 7,
+  "pinned_artifacts": {
+    "shared_abi/bin/dual_auditor_v4": {
+      "sha256": "b79f7ac4e1685fe38d6da2dfc14835f5b4dd6b824c62117f20e93920ea2b2ac2",
+      "size_bytes": 25552
+    },
+    "shared_abi/dual_auditor_v4.c": {
+      "sha256": "8e718f9391eba0f21f1b4430dc9412ddbb7cee72032cc1d3b547f6b1dab0d1d9",
+      "size_bytes": 15954
+    },
+    "shared_abi/savce_wal64_abi_v16.h": {
+      "sha256": "0e0524ff94b3785a81bdedf8d6c5e16d8678f47040a416c5ba486e0c31e3addb",
+      "size_bytes": 13803
+    },
+    "stage17_1_bpe_kvcache_umoe/bin/eg2_bpe_kvcache_umoe_v17": {
+      "sha256": "a9c6b7b3b72aafe699d801ee59e55befffde30e40f246b7bf74ce9f27e8b40a1",
+      "size_bytes": 84264
+    },
+    "stage17_1_bpe_kvcache_umoe/engine_metrics_v17.json": {
+      "sha256": "3b170b3b592a2242195c9d7a0cbbcf03911d7e3fc980ec12fca5ef4be43ce529",
+      "size_bytes": 6093
+    },
+    "stage17_1_bpe_kvcache_umoe/src/eg2_bpe_kvcache_umoe_v17.c": {
+      "sha256": "e1609972d7c230974964383eb160784a7bb784a21b0b4acf620ea4b6e46eb25f",
+      "size_bytes": 74731
+    },
+    "stage17_1_bpe_kvcache_umoe/src/int_luts_v17.h": {
+      "sha256": "e8aa464d584d23467a3f9b47f88460e82f259e6ec7405ce18d578621b7e62b9b",
+      "size_bytes": 5926
+    },
+    "stage17_1_bpe_kvcache_umoe/stage17_1_report.json": {
+      "sha256": "0593b9e28224f1c79254b385850935430a83ced72add2866efe83b8ba98ee011",
+      "size_bytes": 12600
+    },
+    "stage17_1_bpe_kvcache_umoe/wal/bpe_kvcache_v17.wal64": {
+      "sha256": "d708b1197d6a0e11bc2af915c8b0230bd2a6d8bc6509f3bcaffb7e10957589d0",
+      "size_bytes": 32896
+    },
+    "stage17_2_batched_tcp_tls_quorum/bin/k7_tcp_tls_quorum_v17": {
+      "sha256": "08a5667d2774c19105395c04c152ab84c72722e94f1ff030d4a2f4ee22606676",
+      "size_bytes": 41136
+    },
+    "stage17_2_batched_tcp_tls_quorum/certs/ca.crt": {
+      "sha256": "ce2d834ef40549223374f0d1b77b92029fe0c99d921b3bd1a6e35986e4c551fc",
+      "size_bytes": 611
+    },
+    "stage17_2_batched_tcp_tls_quorum/certs/ca.key": {
+      "sha256": "3479c500625086f7e76d4d880e3bcd7e6feee943073cf5a33aee2207379d7e1f",
+      "size_bytes": 241
+    },
+    "stage17_2_batched_tcp_tls_quorum/certs/ca.srl": {
+      "sha256": "5e51cfe7ec2c2985b89bfb4c788468ba7dcf3fedc0b88f550272bd845f9d7d76",
+      "size_bytes": 41
+    },
+    "stage17_2_batched_tcp_tls_quorum/certs/client.crt": {
+      "sha256": "c214733c2127ea5d95f77891718a7efa063658094841b6ca57c6c3124ad5f894",
+      "size_bytes": 485
+    },
+    "stage17_2_batched_tcp_tls_quorum/certs/client.csr": {
+      "sha256": "def315a929505c21d29b21e90b78fae93fb29e9bd8d939da4748dcd0a7252d82",
+      "size_bytes": 371
+    },
+    "stage17_2_batched_tcp_tls_quorum/certs/client.key": {
+      "sha256": "ee719b63b97b7c2fda327bded6a59fd203b9d1b718b5a58a8c203e1c69073085",
+      "size_bytes": 241
+    },
+    "stage17_2_batched_tcp_tls_quorum/certs/node.crt": {
+      "sha256": "cfd73de52ecb4c6bdfb701bd1c4edfed2eea5ac0bf179beed2f779c5d012fddf",
+      "size_bytes": 607
+    },
+    "stage17_2_batched_tcp_tls_quorum/certs/node.csr": {
+      "sha256": "86fc55fd9673e4a58263982da1078c913f6d79e325c8db586d6543a3a4623c66",
+      "size_bytes": 355
+    },
+    "stage17_2_batched_tcp_tls_quorum/certs/node.key": {
+      "sha256": "d8d0e5961b71ddccc7a6e294f8a6ff7f0444d9ff7be59bfb15df3ea9c3775de6",
+      "size_bytes": 241
+    },
+    "stage17_2_batched_tcp_tls_quorum/certs/san.ext": {
+      "sha256": "b976a3692db779a9293f118ddb2ca76751ab2dbdfd1e9015c4c2ccaf28fa75f0",
+      "size_bytes": 42
+    },
+    "stage17_2_batched_tcp_tls_quorum/emitted/repro_a.so": {
+      "sha256": "1d15b4d2a44dbb8a971435b80c8dd677aa375df5d4018be49a79d7f3362bb9d8",
+      "size_bytes": 14968
+    },
+    "stage17_2_batched_tcp_tls_quorum/emitted/repro_b.so": {
+      "sha256": "1d15b4d2a44dbb8a971435b80c8dd677aa375df5d4018be49a79d7f3362bb9d8",
+      "size_bytes": 14968
+    },
+    "stage17_2_batched_tcp_tls_quorum/emitted/repro_expert_v17.c": {
+      "sha256": "6e68421ed28d1a5b49b601a322f9902c8bc78d3cf609827ed2aae3cdafa0212b",
+      "size_bytes": 1962
+    },
+    "stage17_2_batched_tcp_tls_quorum/emitted/rogue_tampered.so": {
+      "sha256": "5c19a4abe5b97b3d64d9e6b7fbcbd5344f254f680b9ef69313f67766e5539fe4",
+      "size_bytes": 14968
+    },
+    "stage17_2_batched_tcp_tls_quorum/emitted/rogue_tampered_v17.c": {
+      "sha256": "ebcaeac65a9e7905cbe7c9b013bae84c90f48a4090c0cc88a88cb83e9b90e23d",
+      "size_bytes": 372
+    },
+    "stage17_2_batched_tcp_tls_quorum/src/build_stage17_2_report.py": {
+      "sha256": "c968f80d920513cb566ec839bd83d87c0837d43c32f4665c242ceb9b00b38cbb",
+      "size_bytes": 11869
+    },
+    "stage17_2_batched_tcp_tls_quorum/src/k7_tcp_tls_quorum_v17.c": {
+      "sha256": "3b94f118868acb5ccf6af95efed4dbb92627dd603a4c05271c8c8e41ff503820",
+      "size_bytes": 37346
+    },
+    "stage17_2_batched_tcp_tls_quorum/stage17_2_report.json": {
+      "sha256": "bef3b78735ef48bb0c20b05b6f5649a1dd582b1b436b806f132902b06e589b1b",
+      "size_bytes": 9790
+    },
+    "stage17_2_batched_tcp_tls_quorum/wal/node_0.wal64": {
+      "sha256": "5527319d60722b1e92541031a2120d2224b7146f1a7b1352cb645edeee2de533",
+      "size_bytes": 34944
+    },
+    "stage17_2_batched_tcp_tls_quorum/wal/node_1.wal64": {
+      "sha256": "5527319d60722b1e92541031a2120d2224b7146f1a7b1352cb645edeee2de533",
+      "size_bytes": 34944
+    },
+    "stage17_2_batched_tcp_tls_quorum/wal/node_2.wal64": {
+      "sha256": "5527319d60722b1e92541031a2120d2224b7146f1a7b1352cb645edeee2de533",
+      "size_bytes": 34944
+    },
+    "stage17_2_batched_tcp_tls_quorum/wal/node_3.wal64": {
+      "sha256": "5527319d60722b1e92541031a2120d2224b7146f1a7b1352cb645edeee2de533",
+      "size_bytes": 34944
+    },
+    "stage17_2_batched_tcp_tls_quorum/wal/node_4.wal64": {
+      "sha256": "5527319d60722b1e92541031a2120d2224b7146f1a7b1352cb645edeee2de533",
+      "size_bytes": 34944
+    },
+    "stage17_2_batched_tcp_tls_quorum/wal/node_5.wal64": {
+      "sha256": "5527319d60722b1e92541031a2120d2224b7146f1a7b1352cb645edeee2de533",
+      "size_bytes": 34944
+    },
+    "stage17_2_batched_tcp_tls_quorum/wal/node_6.wal64": {
+      "sha256": "5527319d60722b1e92541031a2120d2224b7146f1a7b1352cb645edeee2de533",
+      "size_bytes": 34944
+    },
+    "stage17_3_fp_airlock_100m_umoe/bin/eg2_airlock_100m_umoe_v17": {
+      "sha256": "5c82f65aeeaf6f2e237d24a2f967e352307458f423ef50590c770a881439a365",
+      "size_bytes": 104224
+    },
+    "stage17_3_fp_airlock_100m_umoe/models/airlock_manifest_v17.json": {
+      "sha256": "ff71125ec4280ddd707e1b16166cc477ae4da3b70da68cd1de29cab03d83cd65",
+      "size_bytes": 6968
+    },
+    "stage17_3_fp_airlock_100m_umoe/models/airlock_trained_umoe_v17.eg2m": {
+      "sha256": "cfe7d701b19a8038cc80e12ce188dd6fc31c1960c98d00b97062d737c0e714dd",
+      "size_bytes": 556148
+    },
+    "stage17_3_fp_airlock_100m_umoe/models/heldout_eval_v17.bin": {
+      "sha256": "9ca47b11deb6a8d9df5fe23f7b500703836547bddf5fc428e2d31284493324fb",
+      "size_bytes": 178564
+    },
+    "stage17_3_fp_airlock_100m_umoe/models/runtime_100m_metrics_v17.json": {
+      "sha256": "65cc09015b89fa8094a44c6c7588d3f66270934c80398c1b54cd4e283bd249af",
+      "size_bytes": 6321
+    },
+    "stage17_3_fp_airlock_100m_umoe/scripts/build_stage17_3_report.py": {
+      "sha256": "525cd35b791bd7b86c2c9a241d9e9d3578576edbd4544fda2781b10db6612f3e",
+      "size_bytes": 8876
+    },
+    "stage17_3_fp_airlock_100m_umoe/scripts/offline_fp_airlock_v17.py": {
+      "sha256": "4a37fae67d83c098e14a5cbfd25d8ad9eb32c493ea0e57dcb44f3a48a7e4ead3",
+      "size_bytes": 46628
+    },
+    "stage17_3_fp_airlock_100m_umoe/src/eg2_airlock_100m_umoe_v17.c": {
+      "sha256": "47eac8ee195813f60ba1c26b5f2505430e73607a2b77aa3e504c6b37ca73b2dc",
+      "size_bytes": 58109
+    },
+    "stage17_3_fp_airlock_100m_umoe/src/eg2m_v17.h": {
+      "sha256": "a0a719e1cccaf810b332503680dfcc26e3284b6ee88bbbb1c42f78c6d293e7e7",
+      "size_bytes": 12895
+    },
+    "stage17_3_fp_airlock_100m_umoe/stage17_3_report.json": {
+      "sha256": "4873e478a0eb8a1329e73722ac1c721c1a3836d7f67c9c495408a53641555495",
+      "size_bytes": 10206
+    },
+    "stage17_3_fp_airlock_100m_umoe/wal/airlock_100m_v17.wal64": {
+      "sha256": "a33427beaf2400addabc4ec3e75b27fb45ca885871b21e7d5f0b913bbac175b4",
+      "size_bytes": 384
+    },
+    "stage17_4_math_frontier_ledger/00_SAVCE_Mathematics_Index.md": {
+      "sha256": "92720ad9b4098256da48722eaab200df74b7c03832251a6dee7a1605f78b5d9a",
+      "size_bytes": 11693
+    },
+    "stage17_4_math_frontier_ledger/01_Drive_Mathematical_Inventory.md": {
+      "sha256": "2e360c8c80f4dd6aa0daa95217a2ffb9a21e5aaf642ac259e611370ff69d3ea1",
+      "size_bytes": 24735
+    },
+    "stage17_4_math_frontier_ledger/02_Recent_Advancements_and_Novel_Combinations.md": {
+      "sha256": "c57d02eb78b248f785f32882176ed61acffff7c57e27679f8c2e864f32790e17",
+      "size_bytes": 20059
+    },
+    "stage17_4_math_frontier_ledger/03_Mathematical_Formulations_Log_Stage1_to_Stage17.md": {
+      "sha256": "8b53665917d4cfb85e5bbee7557317872b242c6f869e62c6ff9d018c0fd37c77",
+      "size_bytes": 15515
+    },
+    "stage17_4_math_frontier_ledger/stage17_4_math_ledger_manifest.json": {
+      "sha256": "a70e0d9c891a8a5562f7a0b510647620008cc6a0f09f76f434ad816a78192f3c",
+      "size_bytes": 9646
+    }
+  },
+  "shared_abi_sha256": "0e0524ff94b3785a81bdedf8d6c5e16d8678f47040a416c5ba486e0c31e3addb",
+  "stage": "17",
+  "verdict": "STAGE17_CERTIFIED_PASS",
+  "workspace": "/tmp/stage17_unified_frontier"
+}

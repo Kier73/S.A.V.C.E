@@ -1,0 +1,180 @@
+{
+  "gate": "gate_4b_rtl_yosys",
+  "component": "savce_rtl_core",
+  "contains_float": false,
+  "root_dir": "/tmp/savce_gate4_hw_kit/gate4b_rtl_yosys",
+  "toolchain": {
+    "iverilog": "11.0",
+    "yosys": "0.23 (git sha1 7ce5011c24b)",
+    "gcc": "12.2.0",
+    "libsavce_core": "/tmp/savce_consolidation_v1/libsavce_core/lib/libsavce_core.a",
+    "sha256_backend": "shani"
+  },
+  "oracle_checks": {
+    "c_standard": "C11",
+    "linked_libm": false,
+    "uses_mmap": false,
+    "fp_instructions": 0,
+    "vectors_generated": 256
+  },
+  "simulation_parity": {
+    "rtl_sim": {
+      "vectors": 256,
+      "mac_matches": 256,
+      "fsm_matches": 256,
+      "mismatches": 0,
+      "canonical_expected_sha256": "1fec63a3bc929a6a85fd153ccd6830ad07816e7d1bc421c89af27b46f43bdaaf",
+      "canonical_simulated_sha256": "1fec63a3bc929a6a85fd153ccd6830ad07816e7d1bc421c89af27b46f43bdaaf",
+      "bit_exact_match": true
+    },
+    "post_synthesis_gate_sim": {
+      "vectors": 256,
+      "mac_matches": 256,
+      "fsm_matches": 256,
+      "mismatches": 0,
+      "canonical_simulated_sha256": "1fec63a3bc929a6a85fd153ccd6830ad07816e7d1bc421c89af27b46f43bdaaf",
+      "bit_exact_match": true
+    }
+  },
+  "synthesis": {
+    "savce_ternary_mac": {
+      "check_problems": 0,
+      "latches": 0,
+      "combinational_loops": 0,
+      "mul_cells": 0,
+      "num_wires": 1439,
+      "num_wire_bits": 1612,
+      "num_cells": 1464,
+      "num_cells_by_type": {
+        "$_ANDNOT_": 188,
+        "$_AND_": 149,
+        "$_MUX_": 1,
+        "$_NAND_": 509,
+        "$_NOR_": 64,
+        "$_NOT_": 1,
+        "$_ORNOT_": 31,
+        "$_OR_": 111,
+        "$_SDFFE_PN0P_": 32,
+        "$_SDFF_PN0_": 1,
+        "$_XNOR_": 152,
+        "$_XOR_": 225
+      }
+    },
+    "savce_effect_gate_fsm": {
+      "check_problems": 0,
+      "latches": 0,
+      "combinational_loops": 0,
+      "mul_cells": 0,
+      "num_wires": 292,
+      "num_wire_bits": 422,
+      "num_cells": 351,
+      "num_cells_by_type": {
+        "$_ANDNOT_": 15,
+        "$_AND_": 100,
+        "$_MUX_": 2,
+        "$_NAND_": 81,
+        "$_NOR_": 7,
+        "$_ORNOT_": 67,
+        "$_OR_": 9,
+        "$_SDFFE_PN0P_": 36,
+        "$_SDFF_PN0_": 1,
+        "$_XNOR_": 33
+      }
+    }
+  },
+  "formal_equivalence": {
+    "savce_ternary_mac": {
+      "equiv_cells_total": 33,
+      "equiv_cells_proven": 33,
+      "equiv_cells_unproven": 0,
+      "status": "PROVEN"
+    },
+    "savce_effect_gate_fsm": {
+      "equiv_cells_total": 70,
+      "equiv_cells_proven": 70,
+      "equiv_cells_unproven": 0,
+      "status": "PROVEN"
+    }
+  },
+  "wal_verification": {
+    "auditor": "dual_auditor_v5",
+    "contains_float": false,
+    "sha256_backend": "shani",
+    "mode": "verify",
+    "path": "gate4b_rtl.wal",
+    "format": "SAV7",
+    "status": "OK",
+    "status_code": 0,
+    "valid": true,
+    "total_records": 4,
+    "sav6_records": 0,
+    "sav7_records": 4,
+    "original_bytes": 920,
+    "valid_bytes": 920,
+    "truncated_tail_bytes": 0,
+    "first_bad_seq": -1,
+    "head_hash_hex": "e6681c8805ea42967b8b47fd1c50e4c8023e86da4e7e5465f9edbb132b83624b"
+  },
+  "artifacts": {
+    "rtl_savce_ternary_mac": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4b_rtl_yosys/rtl/savce_ternary_mac.v",
+      "sha256": "ea50c0252db35589ee821f33ffa9def8fc1319ec1d3e23c4bd68e871fc39dd35",
+      "bytes": 3582
+    },
+    "rtl_savce_effect_gate_fsm": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4b_rtl_yosys/rtl/savce_effect_gate_fsm.v",
+      "sha256": "ae9de590f276074f4475e5b0f6b7b26caf562793793e3409a2b2fe8364ba9eda",
+      "bytes": 4581
+    },
+    "src_rtl_c_oracle": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4b_rtl_yosys/src/rtl_c_oracle.c",
+      "sha256": "3597be500b55781f70962989d52bd166d4c0d2fa777e0bbb3c82f82fd6b3709d",
+      "bytes": 30761
+    },
+    "bin_rtl_c_oracle": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4b_rtl_yosys/bin/rtl_c_oracle",
+      "sha256": "bc6c9733cf068f012f22304ce4ab7e616d50ea24f9cf68a5ec67dc0cc136c49a",
+      "bytes": 34680
+    },
+    "tb_savce_core": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4b_rtl_yosys/tb/tb_savce_core.v",
+      "sha256": "6a87ce3ce10ca63ad81c36b60ecda55c53e139cf01ebc5a078c29ad0db911546",
+      "bytes": 6359
+    },
+    "script_synth_and_equiv": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4b_rtl_yosys/scripts/synth_and_equiv.ys",
+      "sha256": "fc72f57663ba010c1eeedf80b6f2ad8000aedcf27463de88170f9b3f1e4a18d1",
+      "bytes": 2267
+    },
+    "netlist_savce_ternary_mac": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4b_rtl_yosys/build/savce_ternary_mac_netlist.v",
+      "sha256": "374c9add4c2a85d9c7a02bc071a1f38ca6e4886fd275eadfd855c4f58366181c",
+      "bytes": 82259
+    },
+    "netlist_savce_effect_gate_fsm": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4b_rtl_yosys/build/savce_effect_gate_fsm_netlist.v",
+      "sha256": "40eb5ce6e1b22c62ec649ac0a87a5d1b954d9a02a621d2ede1b4914db4aed839",
+      "bytes": 22482
+    },
+    "vectors_ternary": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4b_rtl_yosys/build/ternary_vectors.hex",
+      "sha256": "130fd3a3cda0d3053103ce330ed02a5a09be7e6cd2327f81d75f91e2a3f40fc7",
+      "bytes": 12544
+    },
+    "vectors_fsm": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4b_rtl_yosys/build/fsm_vectors.hex",
+      "sha256": "c2071f9b9c3b6afa697eeb4ed4fc0757d05137f954a79f1164820df4fb9865a8",
+      "bytes": 8448
+    },
+    "sim_outputs": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4b_rtl_yosys/build/sim_outputs.hex",
+      "sha256": "4360ee6adf8afd050bfadfc9f1b501ba8b86fcb1bf617f0e42a5afddb4c98e42",
+      "bytes": 5888
+    },
+    "wal_gate4b_rtl": {
+      "path": "/tmp/savce_gate4_hw_kit/gate4b_rtl_yosys/gate4b_rtl.wal",
+      "sha256": "50868683f706038b8c758fb70616c08cf87c49571e56b1847ad850ed37b31b15",
+      "bytes": 920
+    }
+  }
+}

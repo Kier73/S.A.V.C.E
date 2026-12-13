@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.o
+*.obj
+*.so
+*.dll
+*.dylib
+*.exe
+*.a
+libsavce_core/bin/
+libsavce_core/build/
+libsavce_core/lib/
+.DS_Store
+Thumbs.db

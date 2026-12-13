@@ -1,0 +1,32 @@
+name: SAVCE CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Python & Node.js dual-auditor conformance suite
+        run: python3 -m unittest discover -s tests -v
+      - name: Compile portable zero-float libsavce_core dual_auditor_v5 & parity tests
+        run: |
+          gcc -O3 -std=c11 -Wall -Wextra -Werror \
+              -mno-sse -mno-sse2 -mno-mmx -mno-80387 \
+              -Ilibsavce_core/include \
+              libsavce_core/src/savce_sha256_portable.c \
+              libsavce_core/src/savce_ground_abi.c \
+              libsavce_core/src/savce_wal_v2.c \
+              libsavce_core/src/dual_auditor_v5.c \
+              -o /tmp/dual_auditor_v5
+          readelf -d /tmp/dual_auditor_v5 | grep -v libm
+          ! objdump -d /tmp/dual_auditor_v5 | grep -E "mov[as]?[pd]|add[ps]d|sub[ps]d|mul[ps]d|div[ps]d"

@@ -1,0 +1,26 @@
+,,,,,,,,,,,,
+,EmbeddingGemma-2 Workspace Swarm Registry,,,,,,,,,,,
+,"Verified V8 Swarm Kernel, Cold Shards, Coalescent Proof DAG & Cellular Sheaf H^1 Registry",,,,,,,,,,,
+,,,,,,,,,,,,
+,Verified V8 Key Performance Indicators,Value / Status,,Drive Folders & Artifact Links,Google Drive Link,,,,,,,
+,Static GAS V8 Audit,"PASSED (4/4 .gs files, zero HtmlService/getUi/BigInt/optional-chaining/nullish)",,Root Folder,Open Root Folder,,,,,,,
+,Ternary Kernel Self-Tests,9/9 PASSED,,00_specs Folder,Open 00_specs,,,,,,,
+,Phase 2 Full 24-Layer V8 Forward Pass,45 ms,,01_cold_shards Folder,Open 01_cold_shards,,,,,,,
+,V8 Scratchpad Allocation Count,"1 (Single static 32 MiB ArrayBuffer, peak used 23,328 B)",,02_warm_lift_tables Folder,Open 02_warm_lift_tables,,,,,,,
+,Phase 4 MRL 128d->256d Zero-Disruption Prefix Error,0,,03_agent_mailboxes Folder,Open 03_agent_mailboxes,,,,,,,
+,Coalescent DAG Forward vs Reverse Root Match,TRUE (67157bfeaa90a7a57421daf9730bb5c05fa58ad59785d30d9e27022c30c08b7a),,04_apps_script_runtime Folder,Open 04_apps_script_runtime,,,,,,,
+,GMAIL_NIC Packet Roundtrip,PASSED,,V8 Verification Report,eg2_v8_verification_report.json,,,,,,,
+,Vocab Shards Generated,"64 buckets (262,144 tokens, 6,817,024 B total; Buckets 0, 1, 63 anchored to 3 real M1 BF16 pages)",,Cold Shards Manifest,eg2_cold_shards_manifest.json,,,,,,,
+,,,,All 24 Layer Shards Bundle,eg2_all_24_layer_shards.tar.gz,,,,,,,
+,,,,All 64 Vocab Shards Bundle,eg2_all_64_vocab_shards.tar.gz,,,,,,,
+,,,,Tier 1 Fiber Quotient,eg2_tier1_fiber_quotient.json,,,,,,,
+,,,,Tier 2 Koopman/Hankel Table,eg2_tier2_koopman_hankel_table.json,,,,,,,
+,,,,LoRA + MRL Bundle,eg2_lora_mrl_bundle.json,,,,,,,
+,,,,,,,,,,,,
+,Pass,Total_Docs,Valid_Docs,Lifted_Docs,p_lift,Tier0_CAS,Tier1_Fiber,Tier2_Koopman,Tier3_TernaryV8,Tier4_Refusal,MRL_256_Escalated,Elapsed_ms
+,1,100,98,80,0.8163,18,37,25,18,2,13,462
+,2,100,98,98,1.0000,98,0,0,0,2,13,9
+,3,100,98,98,1.0000,98,0,0,0,2,13,11
+,Total (SUM),300,294,276,-,214,37,25,18,6,39,482
+,Average (AVG),100,98,92,0.9388,71,12,8,6,2,13,161
+,Max (MAX),100,98,98,1.0000,98,37,25,18,2,13,462

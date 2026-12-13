@@ -1,0 +1,218 @@
+{
+  "stage": "40.3",
+  "track": "Online Transition-Congruence Minimization & Replay Equivalence Audit (4-ISA Bit-Exact Quorum)",
+  "contains_float": false,
+  "all_scenarios_passed": true,
+  "quorum_scenarios_matched": 5,
+  "quorum_scenarios_total": 5,
+  "quorum_isas": [
+    "x86_64_shani",
+    "x86_64_portable",
+    "aarch64",
+    "riscv64",
+    "wasm32"
+  ],
+  "suite_sha256": "38a1b7c8c347d1fe37eaa105b6b33c909f2accff1cfa31b790b39b436ea8b6e6",
+  "scenarios": [
+    {
+      "scenario_id": 0,
+      "name": "PIX003_BROWSER_6STATE",
+      "num_states": 6,
+      "num_actions": 2,
+      "initial_classes": 3,
+      "final_classes": 6,
+      "rounds_to_converge": 2,
+      "compression_ppm": 0,
+      "edges_verified": 12,
+      "sequences_verified": 372,
+      "replay_divergences": 0,
+      "invariant_ok": true,
+      "quotient_sha256": "4c3762ee66135d29b2ecaba79cfeab768f32b8b60967522e6d6313626b468d7c"
+    },
+    {
+      "scenario_id": 1,
+      "name": "PIX010_CURRENT_VIEW",
+      "num_states": 64,
+      "num_actions": 0,
+      "initial_classes": 1,
+      "final_classes": 1,
+      "rounds_to_converge": 0,
+      "compression_ppm": 984375,
+      "edges_verified": 0,
+      "sequences_verified": 0,
+      "replay_divergences": 0,
+      "invariant_ok": true,
+      "quotient_sha256": "e495186a5ae80c2bf73120eca28e30b184be9491d1b4416a7ee7cef82ea7ce84"
+    },
+    {
+      "scenario_id": 2,
+      "name": "PIX010_PRESENCE_REVEAL",
+      "num_states": 64,
+      "num_actions": 1,
+      "initial_classes": 1,
+      "final_classes": 2,
+      "rounds_to_converge": 1,
+      "compression_ppm": 968750,
+      "edges_verified": 64,
+      "sequences_verified": 256,
+      "replay_divergences": 0,
+      "invariant_ok": true,
+      "quotient_sha256": "681f17c0f834b713c30e8a12e77c677023b194f86b0f8c919d526b7bbcd22c4f"
+    },
+    {
+      "scenario_id": 3,
+      "name": "PIX010_TRAJECTORY_TICK_REVEAL",
+      "num_states": 64,
+      "num_actions": 2,
+      "initial_classes": 1,
+      "final_classes": 3,
+      "rounds_to_converge": 2,
+      "compression_ppm": 953125,
+      "edges_verified": 128,
+      "sequences_verified": 1920,
+      "replay_divergences": 0,
+      "invariant_ok": true,
+      "quotient_sha256": "dac906104b06dab7fa62f7a3a2a1901af8441cf939a2bd1ea55f28f429b98d51"
+    },
+    {
+      "scenario_id": 4,
+      "name": "STRUCTURAL_MEMORY_256STATE_GRAPH",
+      "num_states": 256,
+      "num_actions": 4,
+      "initial_classes": 4,
+      "final_classes": 16,
+      "rounds_to_converge": 2,
+      "compression_ppm": 937500,
+      "edges_verified": 1024,
+      "sequences_verified": 21504,
+      "replay_divergences": 0,
+      "invariant_ok": true,
+      "quotient_sha256": "4309918afbe08c0f618f55a8945de00c6c5f0546f2e9fc72b5c25abfb7c997e9"
+    }
+  ],
+  "falsification_audit": {
+    "falsification_all_caught": true,
+    "pix003_overmerge_divergences": 4,
+    "pix010_traj_overmerge_divergences": 1,
+    "struct256_edge_corrupt_divergences": 16
+  },
+  "zero_float_and_zero_trust_audit": {
+    "x86_64_non_shani_tus": {
+      "obj_x86_64_core.o": {
+        "fp_op_count": 0,
+        "xmm_ref_count": 0,
+        "shani_insn_count": 0,
+        "vzeroupper_count": 0,
+        "forbidden_syscalls": []
+      },
+      "obj_x86_64_sha256_portable.o": {
+        "fp_op_count": 0,
+        "xmm_ref_count": 0,
+        "shani_insn_count": 0,
+        "vzeroupper_count": 0,
+        "forbidden_syscalls": []
+      },
+      "obj_x86_64_sha256_stream.o": {
+        "fp_op_count": 0,
+        "xmm_ref_count": 0,
+        "shani_insn_count": 0,
+        "vzeroupper_count": 0,
+        "forbidden_syscalls": []
+      },
+      "obj_x86_64_main.o": {
+        "fp_op_count": 0,
+        "xmm_ref_count": 0,
+        "shani_insn_count": 0,
+        "vzeroupper_count": 0,
+        "forbidden_syscalls": []
+      }
+    },
+    "x86_64_shani_tu": {
+      "fp_op_count": 0,
+      "xmm_ref_count": 0,
+      "shani_insn_count": 56,
+      "vzeroupper_count": 1,
+      "forbidden_syscalls": []
+    },
+    "aarch64_tus": {
+      "obj_aarch64_core.o": {
+        "fp_op_count": 0,
+        "xmm_ref_count": 0,
+        "shani_insn_count": 0,
+        "vzeroupper_count": 0,
+        "forbidden_syscalls": []
+      },
+      "obj_aarch64_sha256.o": {
+        "fp_op_count": 0,
+        "xmm_ref_count": 0,
+        "shani_insn_count": 0,
+        "vzeroupper_count": 0,
+        "forbidden_syscalls": []
+      },
+      "obj_aarch64_main.o": {
+        "fp_op_count": 0,
+        "xmm_ref_count": 0,
+        "shani_insn_count": 0,
+        "vzeroupper_count": 0,
+        "forbidden_syscalls": []
+      }
+    },
+    "riscv64_tus": {
+      "obj_riscv64_core.o": {
+        "fp_op_count": 0,
+        "xmm_ref_count": 0,
+        "shani_insn_count": 0,
+        "vzeroupper_count": 0,
+        "forbidden_syscalls": []
+      },
+      "obj_riscv64_sha256.o": {
+        "fp_op_count": 0,
+        "xmm_ref_count": 0,
+        "shani_insn_count": 0,
+        "vzeroupper_count": 0,
+        "forbidden_syscalls": []
+      },
+      "obj_riscv64_main.o": {
+        "fp_op_count": 0,
+        "xmm_ref_count": 0,
+        "shani_insn_count": 0,
+        "vzeroupper_count": 0,
+        "forbidden_syscalls": []
+      }
+    },
+    "libm_linked": false,
+    "mmap_or_shm_user_refs": 0,
+    "wasm32_audit": {
+      "wasm_size_bytes": 9062,
+      "wasm_imports_count": 0,
+      "wasm_fp_type_count": 0,
+      "wasm_fp_opcode_count": 0,
+      "wasm_sections_present": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        10,
+        11,
+        0,
+        0
+      ]
+    }
+  },
+  "artifacts": {
+    "build_dir": "/tmp/stage40_structural_memory_residual_cow/stage40_3_transition_congruence_4isa",
+    "core_c": "/tmp/stage40_structural_memory_residual_cow/stage40_3_transition_congruence_4isa/transition_congruence_core.c",
+    "core_h": "/tmp/stage40_structural_memory_residual_cow/stage40_3_transition_congruence_4isa/transition_congruence_core.h",
+    "sha256_h": "/tmp/stage40_structural_memory_residual_cow/stage40_3_transition_congruence_4isa/sha256.h",
+    "sha256_portable_c": "/tmp/stage40_structural_memory_residual_cow/stage40_3_transition_congruence_4isa/sha256_portable.c",
+    "sha256_shani_c": "/tmp/stage40_structural_memory_residual_cow/stage40_3_transition_congruence_4isa/sha256_shani.c",
+    "x86_64_shani_bin": "/tmp/stage40_structural_memory_residual_cow/stage40_3_transition_congruence_4isa/stage40_3_x86_64_shani",
+    "x86_64_portable_bin": "/tmp/stage40_structural_memory_residual_cow/stage40_3_transition_congruence_4isa/stage40_3_x86_64_portable",
+    "aarch64_bin": "/tmp/stage40_structural_memory_residual_cow/stage40_3_transition_congruence_4isa/stage40_3_aarch64",
+    "riscv64_bin": "/tmp/stage40_structural_memory_residual_cow/stage40_3_transition_congruence_4isa/stage40_3_riscv64",
+    "wasm32_bin": "/tmp/stage40_structural_memory_residual_cow/stage40_3_transition_congruence_4isa/stage40_3_wasm32.wasm",
+    "falsification_bin": "/tmp/stage40_structural_memory_residual_cow/stage40_3_transition_congruence_4isa/stage40_3_falsification",
+    "receipt_json": "/tmp/stage40_structural_memory_residual_cow/stage40_3_transition_congruence_4isa/stage40_3_receipt.json"
+  }
+}

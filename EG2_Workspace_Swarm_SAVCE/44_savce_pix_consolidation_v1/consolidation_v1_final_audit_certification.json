@@ -1,0 +1,661 @@
+{
+  "audit_date": "2026-12-12",
+  "audit_name": "SAVCE x PIX Consolidation v1 Independent Zero-Trust Architectural Audit",
+  "auditor": "Independent Zero-Trust Forensic Architecture Auditor",
+  "certification_sha256": "6979d4c4798d31eba080814e4f667672e43db8a6ff2efc55812e7f7710390490",
+  "contains_float": false,
+  "cross_cutting_checks": {
+    "compiler_unused_warnings_files": 0,
+    "duplicate_sha256_or_wal_implementations_in_gates_2a_2b_3": 0,
+    "fp_arithmetic_ops_in_all_23_user_objects": 0,
+    "libm_dependencies": 0,
+    "lingering_processes": 0,
+    "mmap_or_shm_symbols": 0,
+    "non_shani_scalar_xmm_moves": 0,
+    "receipt_disk_sha256_mismatches": 0,
+    "receipts_zero_float_verified": 4,
+    "shani_tu_sha256rnds2": 32,
+    "shani_tu_vzeroupper": 1,
+    "static_cross_isa_user_function_audit": {
+      "libsavce_core/build/test_parity_aarch64": {
+        "matched_user_funcs": 12,
+        "user_fp_instructions": 0
+      },
+      "libsavce_core/build/test_parity_riscv64": {
+        "matched_user_funcs": 12,
+        "user_fp_instructions": 0
+      }
+    },
+    "todo_fixme_stub_mock_hits": 0,
+    "wasm32_fp_types": 0,
+    "wasm32_imports": 0
+  },
+  "gate_1_libsavce_core": {
+    "dual_auditor_v5_checks": {
+      "independent_37b_torn_tail_caught_and_recovered": true,
+      "sav6_128_valid": true,
+      "sav7_256_valid": true,
+      "sav7_tamper_1bit_caught_hash_mismatch": true
+    },
+    "five_way_parity_digest": "06625dc29addbcb6c3d41b4352012c578971a1e836b7c810b7cda5827e9c7e60",
+    "status": "PASS",
+    "substrates_verified": [
+      "x86_64_shani",
+      "x86_64_portable",
+      "aarch64_qemu",
+      "riscv64_qemu",
+      "wasm32_v8"
+    ]
+  },
+  "gate_2a_non_disjoint_cow_ablation": {
+    "active_weight_coverage_ppm": 1000000,
+    "base_moe_bytes": 524288,
+    "direct_libsavce_core_linkage": true,
+    "non_committed_weight_updates": 0,
+    "overlap_ppm": 500000,
+    "padding_bytes_per_expert": 0,
+    "shared_overlap_range": "32..63",
+    "status": "PASS",
+    "taskA_shared_acc_epoch1_ppm": 795898,
+    "taskA_shared_acc_epoch2a_unreg_ppm": 656250,
+    "taskA_shared_acc_epoch2b_fisher_ppm": 777343,
+    "taskB_shared_acc_epoch2a_unreg_ppm": 848632,
+    "taskB_shared_acc_epoch2b_fisher_ppm": 441406,
+    "wal_dual_auditor_v5_records": 56,
+    "wal_dual_auditor_v5_status": "OK"
+  },
+  "gate_2b_adversarial_oracles": {
+    "direct_libsavce_core_linkage": true,
+    "independent_rerun_overall_pass": true,
+    "oracle1_dominance_violations": 0,
+    "oracle1_frontier_mismatches": 0,
+    "oracle1_instances_passed": 16,
+    "oracle2_false_promotions_above_400k": 0,
+    "oracle2_smuggling_vectors_rejected": 5,
+    "oracle2_unwitnessed_promotions": 0,
+    "oracle3_clean_divergences": 0,
+    "oracle3_corruptions_caught_by_core_verifier": 3,
+    "oracle3_wal_deserialized_edges": 96,
+    "status": "PASS",
+    "wal_dual_auditor_v5_records": 96,
+    "wal_dual_auditor_v5_status": "OK"
+  },
+  "gate_3_unified_e2e_runtime": {
+    "base_immutable": true,
+    "both_wals_dual_auditor_v5_status": "OK",
+    "byte_savings_ppm": 875159,
+    "cow_sparse_deltas": 4,
+    "direct_libsavce_core_linkage_all_6_binaries": true,
+    "effect_owner_wal_records": 6,
+    "full_png_bytes": 49383,
+    "h1_after": 0,
+    "h1_before": 1,
+    "idempotent_replay_verified": true,
+    "majority_vote_refused": true,
+    "pix005_final_state": 4,
+    "png_valid_128x128_rgb": true,
+    "replay_divergences": 0,
+    "roi_bytes_fetched": 6198,
+    "status": "PASS",
+    "torn_revision_http_status": 412,
+    "unified_wal_records": 60,
+    "vmrss_delta_kib": 0,
+    "wal_deserialized_edges": 6
+  },
+  "pinned_files": {
+    "gate2_adversarial_oracles/Makefile": {
+      "sha256": "fd46de639e9f32a54be65d188673aedd2782dbdbc4bc7098fdc22b6213872d04",
+      "size_bytes": 1310
+    },
+    "gate2_adversarial_oracles/bin/gate2b_runner": {
+      "sha256": "ac22c2b6cd9d1b09e7147ba3206bf776b30ce41cc65108a137fb9dbffe3ab38b",
+      "size_bytes": 43616
+    },
+    "gate2_adversarial_oracles/build/gate2b_runner.o": {
+      "sha256": "03e2b812877099782fcdd8c235b272861b10a27e5285a58a85247b5960445db9",
+      "size_bytes": 10640
+    },
+    "gate2_adversarial_oracles/build/oracle1_pareto_inquiry.o": {
+      "sha256": "c3e1929e39986b72436beb96a978363868b73ac471aae914909d603b0c0a6b86",
+      "size_bytes": 7104
+    },
+    "gate2_adversarial_oracles/build/oracle2_structural_memory.o": {
+      "sha256": "c65e4cebb3ef0cab3bd2738fff3c2487348da5a8cae15c210ab89be1bf7dab22",
+      "size_bytes": 7632
+    },
+    "gate2_adversarial_oracles/build/oracle3_wal_congruence.o": {
+      "sha256": "7efdd1f46fe3567a96824c180861376d5d94a37a378d398aebf36cf26c4cc965",
+      "size_bytes": 7072
+    },
+    "gate2_adversarial_oracles/gate2b_receipt.json": {
+      "sha256": "0bd5b55f7c30d4e3278e84cf33d849cd4502a12c9e4eedae3dd9630009ae4256",
+      "size_bytes": 4217
+    },
+    "gate2_adversarial_oracles/gate2b_structural.wal": {
+      "sha256": "9dc6f80601ca38d088589c3e4bf5a6e6fe7f3782c7f430d9a40d2547b1ce6b45",
+      "size_bytes": 26112
+    },
+    "gate2_adversarial_oracles/include/gate2b_oracles.h": {
+      "sha256": "16df6643b51ce85ddad84eca2ce62eda4c3faa7a466b64d26da19dd6680109e5",
+      "size_bytes": 5924
+    },
+    "gate2_adversarial_oracles/src/gate2b_runner.c": {
+      "sha256": "e45c1e060d0e4459cfa328fdb1043898b8be5dad011a649a87868354f14757ad",
+      "size_bytes": 5406
+    },
+    "gate2_adversarial_oracles/src/oracle1_pareto_inquiry.c": {
+      "sha256": "e021c1ff02d84e1c733aedcd5ad692199d22059a0d78ac80d361bb52ffb88322",
+      "size_bytes": 19802
+    },
+    "gate2_adversarial_oracles/src/oracle2_structural_memory.c": {
+      "sha256": "06c1e63c1435c371e9328826a933ed1b498e5d6e31ab648e7e7d974ce46bfae9",
+      "size_bytes": 21848
+    },
+    "gate2_adversarial_oracles/src/oracle3_wal_congruence.c": {
+      "sha256": "bef65462825e6b921a22122ab091c4ac41982fa1be0f29f91c3f4bba0734f146",
+      "size_bytes": 15578
+    },
+    "gate2_non_disjoint_cow_ablation/Makefile": {
+      "sha256": "d59fafefb40611cab5b440770447e4531a6ff539c550eb2dc9d1e2ea2a25ce8f",
+      "size_bytes": 1019
+    },
+    "gate2_non_disjoint_cow_ablation/ablation_metrics_raw.json": {
+      "sha256": "e895d8734f3f62c37a68fee41e084cc11471fdd9166de9b0bd60faf7c134ca46",
+      "size_bytes": 3588
+    },
+    "gate2_non_disjoint_cow_ablation/base_moe_128experts.eg2ext": {
+      "sha256": "1df916a92df5d2b574271a4a84ecf6a313d92c61a72a8b63419bcd0b2af37159",
+      "size_bytes": 524288
+    },
+    "gate2_non_disjoint_cow_ablation/bin/gate2a_cow_ablation": {
+      "sha256": "77e711539d7162890d435f666bc17a592b25b48fa059629727b3c7a4d4292a58",
+      "size_bytes": 44080
+    },
+    "gate2_non_disjoint_cow_ablation/build/gate2a_cow_ablation.o": {
+      "sha256": "f95e58f7404090ee215a3cc8b6d3011572768d1b14a156925147f2ed3a21561b",
+      "size_bytes": 32920
+    },
+    "gate2_non_disjoint_cow_ablation/epoch1_taskA.eg2cow": {
+      "sha256": "403410188aa73779639ea6f090666da8fde445f76803aae76d3494537868f07c",
+      "size_bytes": 262720
+    },
+    "gate2_non_disjoint_cow_ablation/epoch2a_unreg.eg2cow": {
+      "sha256": "2b317534878dc36f77918142fa900dba215fd612b1af362df058fa37f2f5e661",
+      "size_bytes": 394048
+    },
+    "gate2_non_disjoint_cow_ablation/epoch2b_fisher.eg2cow": {
+      "sha256": "d923125f88b40e6cb3cc9ad23c2c9c309dc57d1f1a5047e5ac4eee165efc85bf",
+      "size_bytes": 394048
+    },
+    "gate2_non_disjoint_cow_ablation/gate2a_cow_ablation.wal": {
+      "sha256": "43688bad0f5955da700d72b7f98e35151cd445f34c3f06fb31db755d04f1d81e",
+      "size_bytes": 14976
+    },
+    "gate2_non_disjoint_cow_ablation/gate2a_receipt.json": {
+      "sha256": "0fe48212621507bc6b5bb1618586ab0a3725f053d2b093580a6f23bcb1781f43",
+      "size_bytes": 7011
+    },
+    "gate2_non_disjoint_cow_ablation/src/gate2a_cow_ablation.c": {
+      "sha256": "f6ee4e4717b069eb1d66fe054da3607646a0bbb0ea97882228171fc0034c7c38",
+      "size_bytes": 55937
+    },
+    "gate2_non_disjoint_cow_ablation/src/int_math_luts.h": {
+      "sha256": "0d789a85d639e981fd3b0057fe43418761e7e26b55f0dfee9cb1a5ea49a6e7b4",
+      "size_bytes": 5086
+    },
+    "gate3_unified_e2e_runtime/Makefile": {
+      "sha256": "7ea32d46adbab9eaa62d2bd83cadcec62d05d9e2a1998d124f28c67746c66529",
+      "size_bytes": 2074
+    },
+    "gate3_unified_e2e_runtime/base_model.eg2base": {
+      "sha256": "fa3fc0e2001a5a55bf0a724f1f43b7750fe4df1b24f787c03d71209bfafcaba4",
+      "size_bytes": 1088
+    },
+    "gate3_unified_e2e_runtime/bin/effect_ownerd": {
+      "sha256": "1a5d1fd749e5a6cd2950b9ae8800929e325bee1c81153f39624b395723f0a500",
+      "size_bytes": 47232
+    },
+    "gate3_unified_e2e_runtime/bin/filevisor_pngd": {
+      "sha256": "09bf612890c568d1e1b6b25b023509a4c127d37f58c8a6e4fb6fb5d9ccfbe8e0",
+      "size_bytes": 37968
+    },
+    "gate3_unified_e2e_runtime/bin/obs_a11yd": {
+      "sha256": "a83b53ef1d98f0e5a00772d94108077b634d6be88eb3ed8497cfbf4d4fc79525",
+      "size_bytes": 33624
+    },
+    "gate3_unified_e2e_runtime/bin/obs_bytesd": {
+      "sha256": "c376ea649cd7e984e6c50c664cb6752c0ae28241fd8466e1ab27eca45ae2dd5e",
+      "size_bytes": 33672
+    },
+    "gate3_unified_e2e_runtime/bin/obs_rasterd": {
+      "sha256": "acde41c24f56b0f79f7cc5618d81b19bef0cbb2092550b267fa94f20a7f48172",
+      "size_bytes": 33672
+    },
+    "gate3_unified_e2e_runtime/bin/savce_pix_e2e_coordinator": {
+      "sha256": "8303222d87347928075745e2aed7819d8120bd5e83bfbe99d68bcd686d606551",
+      "size_bytes": 55464
+    },
+    "gate3_unified_e2e_runtime/build/effect_ownerd.o": {
+      "sha256": "4bbf3a3547f280421ed2eb4e0316898662bc6ee83033076be81709660a01fbab",
+      "size_bytes": 8032
+    },
+    "gate3_unified_e2e_runtime/build/filevisor_pngd.o": {
+      "sha256": "2f1b4d90ad2ac76b84ed9b8402e5a64ab77f4ae80290e0c36a2041e1d4e3b5a8",
+      "size_bytes": 10728
+    },
+    "gate3_unified_e2e_runtime/build/gate3_common.o": {
+      "sha256": "bb19b2751d4a92505840ac16b77448f4cc4cdcd4f9e5c345fb24ae9790cfa1c4",
+      "size_bytes": 15960
+    },
+    "gate3_unified_e2e_runtime/build/obs_a11yd.o": {
+      "sha256": "8ed6ade64bcaa5b6e586be1b11c89d033617ada1249aac66da671db6d1b9fd52",
+      "size_bytes": 7040
+    },
+    "gate3_unified_e2e_runtime/build/obs_bytesd.o": {
+      "sha256": "d2b1ad5ca046e00da2ada82eb0593d531733d7497baae59507a398f43cf0f543",
+      "size_bytes": 6848
+    },
+    "gate3_unified_e2e_runtime/build/obs_rasterd.o": {
+      "sha256": "d184581b9ea174be90126112f3e69197786fbed6a246fc39d7371890092acd8b",
+      "size_bytes": 8416
+    },
+    "gate3_unified_e2e_runtime/build/savce_pix_e2e_coordinator.o": {
+      "sha256": "bcc9a269f567c250caa1633bf4f68f1a1e6225451e86fe087a7fe6e39911f017",
+      "size_bytes": 25256
+    },
+    "gate3_unified_e2e_runtime/coordinator_metrics.json": {
+      "sha256": "eee6bdce247780953c38e44cce4f72c1125f2cfc09140de294ed8d7f5b917fd7",
+      "size_bytes": 1935
+    },
+    "gate3_unified_e2e_runtime/dual_auditor_effect_journal.json": {
+      "sha256": "0e1f3c78e84a6e7c2d08e46b0beb7595b7925b14ef8844813d85323b541b5189",
+      "size_bytes": 530
+    },
+    "gate3_unified_e2e_runtime/dual_auditor_unified.json": {
+      "sha256": "02d497f8271de5d36296887c7426ca3c3b43d12e0517920cf0d3aa6d86912ded",
+      "size_bytes": 531
+    },
+    "gate3_unified_e2e_runtime/effect_owner_journal.wal": {
+      "sha256": "1df1ebe44d4be35b8f595d9c1922b60e07cbbe15da8a0356f4a5c91a1e1245fc",
+      "size_bytes": 1632
+    },
+    "gate3_unified_e2e_runtime/epoch_e2e_v1.eg2cow": {
+      "sha256": "0404a3b0878d90a1d7dce565724c569f52be1419a9e3b345f635519f410870a7",
+      "size_bytes": 152
+    },
+    "gate3_unified_e2e_runtime/fixtures/scene_a11y.json": {
+      "sha256": "cee6276bb12a6efbd1b70316828d6ee0a400d902412667549dc1a7ee1c6bccfb",
+      "size_bytes": 188
+    },
+    "gate3_unified_e2e_runtime/fixtures/scene_current.png": {
+      "sha256": "a02e4d784b321706f4d887ff47dd5d16aef556b9aaf62d6dababba6102dab8d1",
+      "size_bytes": 49383
+    },
+    "gate3_unified_e2e_runtime/gate3_e2e_unified.wal": {
+      "sha256": "d48a639b4e44eababfe5227cc624b17ca5856eaaacd6dd6969283d4091941113",
+      "size_bytes": 12216
+    },
+    "gate3_unified_e2e_runtime/gate3_receipt.json": {
+      "sha256": "18e2e283da5094e8cde09b2dadd970bf93898bb97c9daad246c46e735d343243",
+      "size_bytes": 5560
+    },
+    "gate3_unified_e2e_runtime/gen_pki.sh": {
+      "sha256": "b6f9963c2db4e477407b03aa2b49afd8ef4c6b851b79c6b3b8f97ac63e2ae955",
+      "size_bytes": 1409
+    },
+    "gate3_unified_e2e_runtime/include/gate3_common.h": {
+      "sha256": "601adeacd188a288e5970c432306b0d686b116f6a4163495637be454e927383d",
+      "size_bytes": 7317
+    },
+    "gate3_unified_e2e_runtime/logs/effect_ownerd.log": {
+      "sha256": "a0d1296fe08509359f6fb61242bb8d444262a44086a7982ab61120456b4db5fd",
+      "size_bytes": 40
+    },
+    "gate3_unified_e2e_runtime/logs/filevisor_pngd.log": {
+      "sha256": "7dd7bde9499cb8855377984db24f3f2158a36492e69c9b3701cf93813d23dcc7",
+      "size_bytes": 102
+    },
+    "gate3_unified_e2e_runtime/logs/obs_a11yd.log": {
+      "sha256": "f1797be5e57158ae926063135a12c0e5193a8bd99b3d1fa772b66af2a37d0803",
+      "size_bytes": 36
+    },
+    "gate3_unified_e2e_runtime/logs/obs_bytesd.log": {
+      "sha256": "f7b3491e8d8fd9c05bc4c2ccd7868a1e72b442e89e3dcd6e8fcda22c8537f0e2",
+      "size_bytes": 37
+    },
+    "gate3_unified_e2e_runtime/logs/obs_rasterd.log": {
+      "sha256": "a175e27e4fb7fd2c6701592113dc7d928b2736022426c63a3e61a8d7cac2c78f",
+      "size_bytes": 38
+    },
+    "gate3_unified_e2e_runtime/pki/ca.crt": {
+      "sha256": "072eb159dc88ca04a7a6828785fa81594ef473b4219592aa849f3d25e763c3f3",
+      "size_bytes": 672
+    },
+    "gate3_unified_e2e_runtime/pki/ca.key": {
+      "sha256": "91fc0430c82d85fd933b40fe436658ee638b9670eea7c0bde49f6780f8ed870b",
+      "size_bytes": 227
+    },
+    "gate3_unified_e2e_runtime/pki/coordinator.crt": {
+      "sha256": "a4cef3441c0df90c7abc48fb7f0744355eae6a7bd0cb6710f94499ea55d1319d",
+      "size_bytes": 765
+    },
+    "gate3_unified_e2e_runtime/pki/coordinator.key": {
+      "sha256": "abbcf57068f5ace1a4af8a8be4b2f1344451d937a94ff90599cf5f71e7b97462",
+      "size_bytes": 227
+    },
+    "gate3_unified_e2e_runtime/pki/coordinator_ed25519.pem": {
+      "sha256": "27c0f3022c4a5535b5eb26a093eebe5481c6c66320ea90f034e874f317af35ab",
+      "size_bytes": 119
+    },
+    "gate3_unified_e2e_runtime/pki/coordinator_ed25519_pub.pem": {
+      "sha256": "2561ef24271cb5fafc1e8c63142179225063c61e28af05e84c41880a6431bc28",
+      "size_bytes": 113
+    },
+    "gate3_unified_e2e_runtime/pki/effect_ownerd.crt": {
+      "sha256": "78395faf7fd99dde16750b68791d6baa3d3f31c674277d5f7eaed2e6397993d2",
+      "size_bytes": 769
+    },
+    "gate3_unified_e2e_runtime/pki/effect_ownerd.key": {
+      "sha256": "bc6609f00d55fbd6e4887f43ed03ca85050806c1ce8f8a27414980716362d97f",
+      "size_bytes": 227
+    },
+    "gate3_unified_e2e_runtime/pki/effect_ownerd_ed25519.pem": {
+      "sha256": "05ccca647ff4680860b66e9252245b1f03917f3519050c2bc7529af05522d141",
+      "size_bytes": 119
+    },
+    "gate3_unified_e2e_runtime/pki/effect_ownerd_ed25519_pub.pem": {
+      "sha256": "c34e0ad4853ee9b16ffa5896f63cd3247ff061801454ea96c315e8b25e9d7790",
+      "size_bytes": 113
+    },
+    "gate3_unified_e2e_runtime/pki/filevisor_pngd.crt": {
+      "sha256": "4c1ab5ba381b34d5b524ede1ca9a77c434ff3618159b88de6fbef4c7df9e7ff3",
+      "size_bytes": 769
+    },
+    "gate3_unified_e2e_runtime/pki/filevisor_pngd.key": {
+      "sha256": "46860d7cf030fc2b21ceb63d91e5137996f5a09860f41ff899186a72f274315b",
+      "size_bytes": 227
+    },
+    "gate3_unified_e2e_runtime/pki/filevisor_pngd_ed25519.pem": {
+      "sha256": "266db59269d54c5a442f129f207f6b91ddd53df4295cffc68a3d9022bdb1ffd1",
+      "size_bytes": 119
+    },
+    "gate3_unified_e2e_runtime/pki/filevisor_pngd_ed25519_pub.pem": {
+      "sha256": "231434287e18cf595f874fe5f6fa6973a5a7a590f0f8e3c94e6c7bfa8de4dbf4",
+      "size_bytes": 113
+    },
+    "gate3_unified_e2e_runtime/pki/obs_a11yd.crt": {
+      "sha256": "2078b0a94e2a58d063dfd2092d60d19c818b3dba96d46e830d52101dcee9a398",
+      "size_bytes": 765
+    },
+    "gate3_unified_e2e_runtime/pki/obs_a11yd.key": {
+      "sha256": "b906ba42983b3e8320334596820e41b09d4295b6e0c1ebdd169d47f17aaf9a48",
+      "size_bytes": 227
+    },
+    "gate3_unified_e2e_runtime/pki/obs_a11yd_ed25519.pem": {
+      "sha256": "69b6c58805f67f566723f9d7a56dda951899b22146f0801e51aa079c2c12c3f1",
+      "size_bytes": 119
+    },
+    "gate3_unified_e2e_runtime/pki/obs_a11yd_ed25519_pub.pem": {
+      "sha256": "4a9f9a7154a1bb520a00fa510c02107ea0fd285d92885bbf3dae9714c5a4c619",
+      "size_bytes": 113
+    },
+    "gate3_unified_e2e_runtime/pki/obs_bytesd.crt": {
+      "sha256": "8fb33bca6532090f14645f92910faa1ebd8119ca9aabf8644488d2dcfbee015d",
+      "size_bytes": 765
+    },
+    "gate3_unified_e2e_runtime/pki/obs_bytesd.key": {
+      "sha256": "ae52bf8685e7160cefd08d4f65da4d716f0c56beded5121bbee3ed50cbc80638",
+      "size_bytes": 227
+    },
+    "gate3_unified_e2e_runtime/pki/obs_bytesd_ed25519.pem": {
+      "sha256": "c231c62d85eea9abb6aa811dd3bbf0cabe87137792e22209417121522f31f3fa",
+      "size_bytes": 119
+    },
+    "gate3_unified_e2e_runtime/pki/obs_bytesd_ed25519_pub.pem": {
+      "sha256": "5766063dad4d0d3f33fdbbd921103cc80a94a2867f97038269cfdcbe9f108b0c",
+      "size_bytes": 113
+    },
+    "gate3_unified_e2e_runtime/pki/obs_rasterd.crt": {
+      "sha256": "02881eec7ad0e6f97568ef6b7cbaef84c624f9f60eb7e916bff5b456a0f24730",
+      "size_bytes": 765
+    },
+    "gate3_unified_e2e_runtime/pki/obs_rasterd.key": {
+      "sha256": "bf7a73de7aca5e132d7b4e6827f5c24829081c11fd94bdfa6ff9b715943e2f80",
+      "size_bytes": 227
+    },
+    "gate3_unified_e2e_runtime/pki/obs_rasterd_ed25519.pem": {
+      "sha256": "670a9467da4e9766e8a53770578a507e0e3de1b786f6660ea30338d46caf8a37",
+      "size_bytes": 119
+    },
+    "gate3_unified_e2e_runtime/pki/obs_rasterd_ed25519_pub.pem": {
+      "sha256": "67d91a098b64280e33534b6f54101042b24a37a12f7c29974fbb68595a074071",
+      "size_bytes": 113
+    },
+    "gate3_unified_e2e_runtime/run_gate3_e2e.sh": {
+      "sha256": "95c0ebfbb0a5a10c480d5c2a1ca4cc811c58134b10f2a5005c713dde6f1f3891",
+      "size_bytes": 2054
+    },
+    "gate3_unified_e2e_runtime/src/effect_ownerd.c": {
+      "sha256": "acb6dd1b3bb57bf3300a28c2d3fffc9a96fc4c4b4e39775d2ae0cf448a6ea2ac",
+      "size_bytes": 11298
+    },
+    "gate3_unified_e2e_runtime/src/filevisor_pngd.c": {
+      "sha256": "60d915b0063d88c376bf30afdb47dde1e1d731c4c76a872158c7dd2cada0b197",
+      "size_bytes": 10360
+    },
+    "gate3_unified_e2e_runtime/src/gate3_common.c": {
+      "sha256": "a40dcdf00d3c43c15f3f2be101c4d2ce46a53f22c04e636310ccd75284199aea",
+      "size_bytes": 23064
+    },
+    "gate3_unified_e2e_runtime/src/obs_a11yd.c": {
+      "sha256": "b36617278c9cb0127624cc24a478ec43e763b062e8e97303e3915cdd624badd6",
+      "size_bytes": 6708
+    },
+    "gate3_unified_e2e_runtime/src/obs_bytesd.c": {
+      "sha256": "90374570111d55601a809bf5b4e505d48ee080ab80c015c39500d4db501b0cbd",
+      "size_bytes": 6401
+    },
+    "gate3_unified_e2e_runtime/src/obs_rasterd.c": {
+      "sha256": "e011340d5ae672fb4d27845000daa59e3cab51b54f25a8773904be85264c6ab3",
+      "size_bytes": 11155
+    },
+    "gate3_unified_e2e_runtime/src/savce_pix_e2e_coordinator.c": {
+      "sha256": "f0d8c8bbb6b3bcfeeb181b06d71c2e2f9222fc27ed6615d33f43ebddf53bfd44",
+      "size_bytes": 47788
+    },
+    "libsavce_core/Makefile": {
+      "sha256": "badaefcb36b9025f7095a8ad5b13b650100a91c38b2187f637b3bfefddca2755",
+      "size_bytes": 5674
+    },
+    "libsavce_core/bin/dual_auditor_v5": {
+      "sha256": "24235705156e06ca59188fde1ca35ac0d17544ad359003194610407b92101fd8",
+      "size_bytes": 22032
+    },
+    "libsavce_core/build/dual_auditor_v5.o": {
+      "sha256": "b504d85c4d034cfff9bfe3c53e2a4f500e8308e9d4b37f6c4a5f4198c8189bdc",
+      "size_bytes": 6256
+    },
+    "libsavce_core/build/gen_wal_fixtures": {
+      "sha256": "0b8d1885e22507e581fb1ad4fa7b0e28d587721d204ead4e2be42b797f736f8a",
+      "size_bytes": 21864
+    },
+    "libsavce_core/build/savce_core_wasm32.o": {
+      "sha256": "7c2fe7dde0d785afe30093a6cd68d3b5d07fc4cbf4992d196ddbe949753991f6",
+      "size_bytes": 7297
+    },
+    "libsavce_core/build/savce_ground_abi_aarch64.o": {
+      "sha256": "3fe7c1170e26d7aa99ae0f7c45e42aeadd638a22609c520bd32f09160a53cf05",
+      "size_bytes": 3216
+    },
+    "libsavce_core/build/savce_ground_abi_riscv64.o": {
+      "sha256": "93edf32ab67adb0160f89c7ade28441438c9291dd4d9eb3cf267c0d6bb253c49",
+      "size_bytes": 4160
+    },
+    "libsavce_core/build/savce_ground_abi_wasm32.o": {
+      "sha256": "ba4969cdc0d42e6e15101eb0ae70834518143b863adae00a6b3e02a3032d0cb9",
+      "size_bytes": 1631
+    },
+    "libsavce_core/build/savce_ground_abi_x86.o": {
+      "sha256": "2c2a869c7aae746858933b61ff0f160d8f0d1d9fe7259e3d45672486941f9dac",
+      "size_bytes": 3184
+    },
+    "libsavce_core/build/savce_sha256_portable_aarch64.o": {
+      "sha256": "4265055751790555985ea7bc18c309f6ba93576780a768bb8ee1a60a4b010bae",
+      "size_bytes": 4224
+    },
+    "libsavce_core/build/savce_sha256_portable_riscv64.o": {
+      "sha256": "d78357f1498ca1b27d1fd6e61d0710041b1cf072e07152bdb5e874e62aadd7ef",
+      "size_bytes": 6832
+    },
+    "libsavce_core/build/savce_sha256_portable_wasm32.o": {
+      "sha256": "676e6757595a0020cf7962ac09169889ce47e09fed3d89473985d86ec76bd8ec",
+      "size_bytes": 2794
+    },
+    "libsavce_core/build/savce_sha256_portable_x86.o": {
+      "sha256": "25e9cb892f45166c96e2dc30eba2c95640bb2f119e90a1b3c13639d2e76eb874",
+      "size_bytes": 4008
+    },
+    "libsavce_core/build/savce_sha256_shani.o": {
+      "sha256": "2b9a939aaee9b574f6308e266eb5eec854adff123fd977d47a840f9e000d01f4",
+      "size_bytes": 5096
+    },
+    "libsavce_core/build/savce_wal_v2_aarch64.o": {
+      "sha256": "fc328a70ecb0263d643a5d27122253d23e85c4b848de118085a6daebb9d16f89",
+      "size_bytes": 10496
+    },
+    "libsavce_core/build/savce_wal_v2_riscv64.o": {
+      "sha256": "5b8e88578d1a3bf8125e6c92aa0fa9bea26f839ffc33cbb110faadb9f64c1df1",
+      "size_bytes": 20240
+    },
+    "libsavce_core/build/savce_wal_v2_wasm32.o": {
+      "sha256": "629da359a5233e172192a3444ce0e41dd8e379f3fe978bfdbd1c5885c605ba46",
+      "size_bytes": 2842
+    },
+    "libsavce_core/build/savce_wal_v2_x86.o": {
+      "sha256": "76506d4892dc312e623b0ac261489225fe43e927d96416a2d9515d68b97564f2",
+      "size_bytes": 10648
+    },
+    "libsavce_core/build/test_parity_aarch64": {
+      "sha256": "491b868612c2dde63f5a2a2bb3a94aaa2af31cfa9bc92ab04e1f983051796537",
+      "size_bytes": 703600
+    },
+    "libsavce_core/build/test_parity_riscv64": {
+      "sha256": "8d5fcda5850b566caaed8b68fee5586fad81f2ababc93f3c31b9184104321724",
+      "size_bytes": 507752
+    },
+    "libsavce_core/build/test_parity_x86_64_portable": {
+      "sha256": "f0b9f86f9d025b5a686a6b4767d8d884d24b848aea536e11b76ccd378719881b",
+      "size_bytes": 16968
+    },
+    "libsavce_core/build/test_parity_x86_64_shani": {
+      "sha256": "2617f8a017d397fbc098d19684727f93c3533628fd25947c75c80e4bee6f772b",
+      "size_bytes": 21064
+    },
+    "libsavce_core/build/wasm_parity_entry.o": {
+      "sha256": "17f685f712861e99fcbd9cc54498a811bb4cb8f4397b384133cf4aa1d521057a",
+      "size_bytes": 1664
+    },
+    "libsavce_core/build/wasm_parity_test.wasm": {
+      "sha256": "27b278da97a27209900d8ae26d1a0dcfb334533d2c3d10e27dd05d86bb4b174c",
+      "size_bytes": 4424
+    },
+    "libsavce_core/fixtures/sav6_128.wal": {
+      "sha256": "63cf8814fcc6a9513ff459b99b9d2f25259fac3e72ec7bc3899f031eff2dd2bb",
+      "size_bytes": 8192
+    },
+    "libsavce_core/fixtures/sav7_256.wal": {
+      "sha256": "d5ce46fb82fdacc419bcadfbef1551d702f7f04be287c5a38c9e5634bb759428",
+      "size_bytes": 29152
+    },
+    "libsavce_core/fixtures/sav7_256_corrupt_tail.wal": {
+      "sha256": "d5ce46fb82fdacc419bcadfbef1551d702f7f04be287c5a38c9e5634bb759428",
+      "size_bytes": 29152
+    },
+    "libsavce_core/fixtures/sav7_256_tamper_1bit.wal": {
+      "sha256": "19ba3a002d35ab1698cd4a2470efd7748eb790f720e6f746a2cbac23dbb38b17",
+      "size_bytes": 29152
+    },
+    "libsavce_core/gate1_core_receipt.json": {
+      "sha256": "9604a11bb29edea9700839af2639e5c43fc6991b8c294b78dafa302d9af42cee",
+      "size_bytes": 6857
+    },
+    "libsavce_core/include/savce_ground_abi.h": {
+      "sha256": "9cde5509511284373fd07e8da9b9b54cce17b00a9a12fc3a44197f176c6bc52d",
+      "size_bytes": 9559
+    },
+    "libsavce_core/include/savce_sha256.h": {
+      "sha256": "583f11cfb3a7465611adc7f279f4900f8acbbcfcde88d4dced4df8308bbeea01",
+      "size_bytes": 1460
+    },
+    "libsavce_core/include/savce_wal_v2.h": {
+      "sha256": "07aba3b38643d4c66e90190ef8d35b32e8205d0973cca6fb63f44f098dae868f",
+      "size_bytes": 5735
+    },
+    "libsavce_core/lib/libsavce_core.a": {
+      "sha256": "a96310d8a1a073b207f1361625420d4f078586f69af5c6cfb6f7db5f0af6aa6f",
+      "size_bytes": 20010
+    },
+    "libsavce_core/lib/libsavce_core_aarch64.a": {
+      "sha256": "0fc6c35b836c8203a93781128842b09f85223f552247a808afb751989027accc",
+      "size_bytes": 19038
+    },
+    "libsavce_core/lib/libsavce_core_riscv64.a": {
+      "sha256": "8c37196e07272a0b9585b7410c5699d7004ea79e7f02801982f843d940640c4f",
+      "size_bytes": 32334
+    },
+    "libsavce_core/lib/libsavce_core_x86_64_portable.a": {
+      "sha256": "e90c239183a701f86ddcf76288d792a278ae4de4bf633f69b740ec41c31d422d",
+      "size_bytes": 18930
+    },
+    "libsavce_core/lib/libsavce_core_x86_64_shani.a": {
+      "sha256": "a96310d8a1a073b207f1361625420d4f078586f69af5c6cfb6f7db5f0af6aa6f",
+      "size_bytes": 20010
+    },
+    "libsavce_core/src/dual_auditor_v5.c": {
+      "sha256": "839a4c355c7a77135774462580a2057a2ed29dcc272f4d9c3e3cf06f08146d8f",
+      "size_bytes": 3804
+    },
+    "libsavce_core/src/savce_ground_abi.c": {
+      "sha256": "45ed62902103378aef6f756c7c6c2360c0dcaa7c39494966721e255eeb73dff1",
+      "size_bytes": 3579
+    },
+    "libsavce_core/src/savce_sha256_portable.c": {
+      "sha256": "6626832b49341c3c0a8e56406f9f5cb70c5094d78b3ce99adc05c87670b76a34",
+      "size_bytes": 5690
+    },
+    "libsavce_core/src/savce_sha256_shani.c": {
+      "sha256": "4df80880cde12e68a7e000bb2379ca6dd0c292580659e325be37b7b08a761d78",
+      "size_bytes": 11364
+    },
+    "libsavce_core/src/savce_wal_v2.c": {
+      "sha256": "88c810977e6ab69bb02fa74140d17adfffe58a92786d21e622f67292905e4f20",
+      "size_bytes": 21547
+    },
+    "libsavce_core/tests/gen_wal_fixtures.c": {
+      "sha256": "25758eda4ef2ad537c3c2072a369d4867542edcb462ff0605b626fb38c0e582c",
+      "size_bytes": 4899
+    },
+    "libsavce_core/tests/run_wasm_parity.js": {
+      "sha256": "5a6ff4d3fa1ed108b4610f2d75bab1605cb7911788b22b2e9eeaa08e8b4436fd",
+      "size_bytes": 843
+    },
+    "libsavce_core/tests/test_core_parity.c": {
+      "sha256": "77040796752e93719837da4ed1b31dff089834333e265b671c137517fbabbbee",
+      "size_bytes": 4981
+    },
+    "libsavce_core/tests/wasm_parity_entry.c": {
+      "sha256": "462af1a0071d0c5d9310ba709214087d1ca1965958810ead5fde937578a0172d",
+      "size_bytes": 2842
+    }
+  },
+  "root_dir": "/tmp/savce_consolidation_v1",
+  "totals": {
+    "elf_binaries": 14,
+    "native_object_files_o": 23,
+    "pinned_files": 136,
+    "static_archives_a": 5,
+    "wal_files_audited_via_dual_auditor_v5": 8,
+    "wasm_files": 6
+  },
+  "verdict": "CONSOLIDATION_V1_CERTIFIED_PASS"
+}

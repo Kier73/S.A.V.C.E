@@ -1,0 +1,198 @@
+{
+  "audit_date": "2026-12-10",
+  "auditor": "Independent Zero-Trust Architecture Auditor (Stage 10 Final Certification)",
+  "blockers": [],
+  "certification_sha256": "a4888136967e394762ff36c74a050ce73e302c8b99aaf9ce6fee141930779b7b",
+  "contains_float": false,
+  "gates": {
+    "master_zero_float_receipts": {
+      "live_cognitive_beacon_floats": 0,
+      "stage10_1_report_floats": 0,
+      "stage10_2_report_floats": 0,
+      "stage10_3_report_floats": 0,
+      "total_float_hits": 0,
+      "verdict": "PASS"
+    },
+    "stage10_1_zero_float_transformer": {
+      "bit_exact_3mode_max_logit_diff": 0,
+      "bit_exact_3mode_sha256_all_match": true,
+      "decode_1t_speedup_vs_fp32_x100": 719,
+      "decode_1t_tps_x100": 19747,
+      "decode_2t_speedup_vs_fp32_x100": 492,
+      "decode_2t_tps_x100": 29522,
+      "fidelity_cosine_bps": 9912,
+      "fidelity_top5_bps": 9688,
+      "libeg2_v10_transformer_fp_arith_instructions": 0,
+      "libeg2_v10_transformer_vpandq": 30,
+      "libeg2_v10_transformer_vpdpbusd": 16,
+      "libeg2_v10_transformer_vpopcntq": 86,
+      "report_contains_float": false,
+      "verdict": "PASS"
+    },
+    "stage10_2_attested_cognitive_cluster": {
+      "attested_cognitive_qps": 2369,
+      "eg2_cognitive_node_v10_fp_arith_instructions": 0,
+      "eg2_cognitive_node_v10_movdir64b": 2,
+      "eg2_cognitive_node_v10_sha256rnds2": 384,
+      "eg2_cognitive_node_v10_vpdpbusd": 32,
+      "eg2_cognitive_node_v10_vpopcntq": 50,
+      "honest_nodes": [
+        "node_0",
+        "node_1",
+        "node_3",
+        "node_4"
+      ],
+      "honest_nodes_bit_identical_head_sha256": "4dce2a283d0b492eab8b333e4a19b2156383a25f365a7f4f891e8b81ca368ea2",
+      "honest_nodes_entries_verified": 3800,
+      "honest_nodes_final_holonomy": 39,
+      "honest_nodes_max_entries_per_sec": 13159124,
+      "honest_nodes_min_entries_per_sec": 13139059,
+      "honest_nodes_mismatches": 0,
+      "honest_nodes_rollback_to_identity": true,
+      "inline_shani_audit_overhead_bps": 10,
+      "poisoned_generations_leaked": 0,
+      "report_and_beacon_contains_float": false,
+      "verdict": "PASS",
+      "vl1_merkle_capsules_verified": 15
+    },
+    "stage10_3_physical_attestation_beacon": {
+      "adversarial_spoofs_rejected": 4,
+      "adversarial_spoofs_total": 4,
+      "rcpu_attested_telemetry_v10_fp_arith_instructions": 0,
+      "rcpu_attested_telemetry_v10_sha256rnds2": 96,
+      "rcpu_attested_telemetry_v10_vgf2p8affineqb": 5,
+      "rcpu_attested_telemetry_v10_vgf2p8mulb": 12,
+      "report_contains_float": false,
+      "single_beacon_e2e_latency_ms_x100": 25475,
+      "single_beacon_e2e_latency_us": 254751,
+      "single_beacon_residual_ber_bps": 0,
+      "stream_closed_loop_goodput_bps": 983,
+      "stream_fixed_goodput_bps": 1428,
+      "verdict": "PASS"
+    }
+  },
+  "host_platform": "Intel Xeon Platinum 8481C (AVX-512/VNNI/VPOPCNTQ/GFNI/SHA-NI/MOVDIR64B, Linux 6.12.105+)",
+  "overall_verdict": "STAGE10_CERTIFIED_PASS",
+  "pinned_artifacts": {
+    "/tmp/stage10_cognitive_node/stage10_1_zero_float_transformer/bin/bench_transformer_v10": {
+      "sha256": "b8f6a3ff472ec7eee284dd576c6d90f5b888a0526dbfba25d2bd5a5b0d32565c",
+      "size_bytes": 25640
+    },
+    "/tmp/stage10_cognitive_node/stage10_1_zero_float_transformer/include/eg2_v10_luts.h": {
+      "sha256": "00c1d257673cc62c7788ea5aa8f26063bd4ea9ce50741994b035edc87ab9e99c",
+      "size_bytes": 120487
+    },
+    "/tmp/stage10_cognitive_node/stage10_1_zero_float_transformer/include/eg2_v10_transformer.h": {
+      "sha256": "c75156a5e9bccdf66ac34e7b1cd4da5dffafe454de6ab393a1c874a1e2f0d9dd",
+      "size_bytes": 4859
+    },
+    "/tmp/stage10_cognitive_node/stage10_1_zero_float_transformer/include/transformer_fp32_baseline_v10.h": {
+      "sha256": "b1fe243601092c8ae4e02869434b281013ebe21868f6d4d9b572bac60f4fd8c6",
+      "size_bytes": 1437
+    },
+    "/tmp/stage10_cognitive_node/stage10_1_zero_float_transformer/lib/libeg2_v10_transformer.so": {
+      "sha256": "9e858326975fac7a3e3030683b37e0ecbbb5093a1fbf475a86779d99a747c631",
+      "size_bytes": 123560
+    },
+    "/tmp/stage10_cognitive_node/stage10_1_zero_float_transformer/lib/libtransformer_fp32_baseline_v10.so": {
+      "sha256": "7646c9e394500c7cf55b04237745fd1db62e3d4ac4d943891a85e20ec84ce742",
+      "size_bytes": 37104
+    },
+    "/tmp/stage10_cognitive_node/stage10_1_zero_float_transformer/src/bench_transformer_v10.c": {
+      "sha256": "4365fb5bfb7ad6c49b9bb1ca1fed1e5a942c80f2190300483a5f1f0c749b87c6",
+      "size_bytes": 21923
+    },
+    "/tmp/stage10_cognitive_node/stage10_1_zero_float_transformer/src/eg2_v10_transformer.c": {
+      "sha256": "2608a7ca8144b91cfe621fc3e34676e98d078093a23f1dbba4dc8df895e3eda7",
+      "size_bytes": 69948
+    },
+    "/tmp/stage10_cognitive_node/stage10_1_zero_float_transformer/src/transformer_fp32_baseline_v10.c": {
+      "sha256": "e5c171f02e9398cbcdca4ec3c65246dd7ac7838cd1d555d3244ee80c1b573d5b",
+      "size_bytes": 22144
+    },
+    "/tmp/stage10_cognitive_node/stage10_1_zero_float_transformer/stage10_1_report.json": {
+      "sha256": "ccd028975e5368b0268a6841680551dea7221377980945d3ea2322a27b0cfa4a",
+      "size_bytes": 7991
+    },
+    "/tmp/stage10_cognitive_node/stage10_2_attested_cognitive_cluster/bin/eg2_cognitive_node_v10": {
+      "sha256": "c6921fd44678ba267ade758be38ca558f4f2a703088674b31f9558302f048b71",
+      "size_bytes": 84128
+    },
+    "/tmp/stage10_cognitive_node/stage10_2_attested_cognitive_cluster/live_cognitive_beacon.json": {
+      "sha256": "9b838c5c7f139b63bfc90f139d3f6993582cf3a980736bd5e8a756e4ee91db93",
+      "size_bytes": 718
+    },
+    "/tmp/stage10_cognitive_node/stage10_2_attested_cognitive_cluster/logs/eg2_cognitive_node_v10_result.json": {
+      "sha256": "de0b9380edb7992bf34692842fbec424e3aa09139fb582d45fc4dd4f39b7cc9c",
+      "size_bytes": 2737
+    },
+    "/tmp/stage10_cognitive_node/stage10_2_attested_cognitive_cluster/logs/node0_merkle_vl1_capsules.jsonl": {
+      "sha256": "a80602c75693f6432bed52158aa3e9e8ad69b8e7496e539cfc75504b38428c52",
+      "size_bytes": 12176
+    },
+    "/tmp/stage10_cognitive_node/stage10_2_attested_cognitive_cluster/src/audit_and_report_stage10_2.py": {
+      "sha256": "174648f825ec13c8a284948763137d58d527c0ba174f9bc9e1d8ce8808966d6b",
+      "size_bytes": 14571
+    },
+    "/tmp/stage10_cognitive_node/stage10_2_attested_cognitive_cluster/src/eg2_cognitive_node_v10.c": {
+      "sha256": "7c227d1add01d30affb60235ae6ff26ad3731d916ccc3487e4c6134ce095282e",
+      "size_bytes": 81105
+    },
+    "/tmp/stage10_cognitive_node/stage10_2_attested_cognitive_cluster/stage10_2_report.json": {
+      "sha256": "7ff023d93688822ccf9e399fc4c6d8559de6d373340c479e00741b65ffdeb1f5",
+      "size_bytes": 7081
+    },
+    "/tmp/stage10_cognitive_node/stage10_2_attested_cognitive_cluster/wal/node_0.wal64": {
+      "sha256": "e47647a25c1d8500d53e23df46f2cd9078a1d05d684e61770e757c398c47f4b0",
+      "size_bytes": 243200
+    },
+    "/tmp/stage10_cognitive_node/stage10_2_attested_cognitive_cluster/wal/node_1.wal64": {
+      "sha256": "e47647a25c1d8500d53e23df46f2cd9078a1d05d684e61770e757c398c47f4b0",
+      "size_bytes": 243200
+    },
+    "/tmp/stage10_cognitive_node/stage10_2_attested_cognitive_cluster/wal/node_2.wal64": {
+      "sha256": "fc77404a0883c5e679a67300fcb0f25416f754e1caeb6f0d623bb694411e81da",
+      "size_bytes": 179200
+    },
+    "/tmp/stage10_cognitive_node/stage10_2_attested_cognitive_cluster/wal/node_3.wal64": {
+      "sha256": "e47647a25c1d8500d53e23df46f2cd9078a1d05d684e61770e757c398c47f4b0",
+      "size_bytes": 243200
+    },
+    "/tmp/stage10_cognitive_node/stage10_2_attested_cognitive_cluster/wal/node_4.wal64": {
+      "sha256": "e47647a25c1d8500d53e23df46f2cd9078a1d05d684e61770e757c398c47f4b0",
+      "size_bytes": 243200
+    },
+    "/tmp/stage10_cognitive_node/stage10_3_physical_attestation_beacon/bin/rcpu_attested_telemetry_v10": {
+      "sha256": "fa174272c605ff58b18c291602c166717ae30301dd64e131e744217f32c3edec",
+      "size_bytes": 96160
+    },
+    "/tmp/stage10_cognitive_node/stage10_3_physical_attestation_beacon/run_single_burst_200us.json": {
+      "sha256": "b50ce9e4f8e3980c948dd8fcdd0390c959f984b6d39210ace8d32d633c4be94c",
+      "size_bytes": 2098
+    },
+    "/tmp/stage10_cognitive_node/stage10_3_physical_attestation_beacon/run_stream_5b_closed_loop.json": {
+      "sha256": "22c2505f3d17491c39497a6a2f47553410c5b05d145b6eb5e384ff2ee02aa121",
+      "size_bytes": 4166
+    },
+    "/tmp/stage10_cognitive_node/stage10_3_physical_attestation_beacon/run_stream_5b_fixed_200us.json": {
+      "sha256": "af700a4e549905bc74373923e21c29e60de5b1dd9b665054f3fd909eb7f43292",
+      "size_bytes": 3921
+    },
+    "/tmp/stage10_cognitive_node/stage10_3_physical_attestation_beacon/src/rcpu_attested_telemetry_v10.c": {
+      "sha256": "d8c19d9769e5945ca50c1bf2b3fbe1848b1f02e9ee4344f0a6683cf60e1aa142",
+      "size_bytes": 95466
+    },
+    "/tmp/stage10_cognitive_node/stage10_3_physical_attestation_beacon/stage10_3_report.json": {
+      "sha256": "ca14600d42fab131d82f8c09f59024c5710a22c985cb056317a2b509e46321ed",
+      "size_bytes": 18575
+    }
+  },
+  "pinned_artifacts_count": 28,
+  "remediation_verified": {
+    "file": "/tmp/stage10_cognitive_node/stage10_3_physical_attestation_beacon/stage10_3_report.json",
+    "post_remediation_float_hits": 0,
+    "ram_gib_x10": 78,
+    "single_beacon_48b_e2e_latency_ms_x100": 25475
+  },
+  "schema_version": "stage10_final_audit_certification_v1"
+}

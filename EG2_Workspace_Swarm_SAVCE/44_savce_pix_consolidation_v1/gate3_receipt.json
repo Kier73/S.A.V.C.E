@@ -1,0 +1,174 @@
+{
+  "gate": "consolidation_gate_3",
+  "component": "gate3_unified_e2e_runtime",
+  "contains_float": false,
+  "root_dir": "/tmp/savce_consolidation_v1/gate3_unified_e2e_runtime",
+  "shared_abi_core": {
+    "include_dir": "/tmp/savce_consolidation_v1/libsavce_core/include",
+    "static_lib": "/tmp/savce_consolidation_v1/libsavce_core/lib/libsavce_core.a",
+    "static_lib_sha256": "a96310d8a1a073b207f1361625420d4f078586f69af5c6cfb6f7db5f0af6aa6f",
+    "auditor_bin": "/tmp/savce_consolidation_v1/libsavce_core/bin/dual_auditor_v5",
+    "duplicate_sha256_structs": 0,
+    "custom_wal_formats": 0
+  },
+  "png_fixture_validation": {
+    "path": "/tmp/savce_consolidation_v1/gate3_unified_e2e_runtime/fixtures/scene_current.png",
+    "sha256": "a02e4d784b321706f4d887ff47dd5d16aef556b9aaf62d6dababba6102dab8d1",
+    "bytes": 49383,
+    "width": 128,
+    "height": 128,
+    "bit_depth": 8,
+    "color_type": 2,
+    "chunks": [
+      {
+        "type": "IHDR",
+        "length": 13
+      },
+      {
+        "type": "IDAT",
+        "length": 49326
+      },
+      {
+        "type": "IEND",
+        "length": 0
+      }
+    ],
+    "zlib_decompressed_bytes": 49280,
+    "marker_pixel_hits": 256,
+    "valid_png": true
+  },
+  "live_runtime_metrics": {
+    "contains_float": false,
+    "sha256_backend": "shani",
+    "tls_version": "TLSv1.3",
+    "daemon_pids": {
+      "obs_bytesd": 4368,
+      "obs_rasterd": 4369,
+      "obs_a11yd": 4370,
+      "effect_ownerd": 4371,
+      "coordinator": 4381
+    },
+    "phase1_sensing": {
+      "png_width": 128,
+      "png_height": 128,
+      "marker_pixel_hits": 256,
+      "roi_bytes_fetched": 6198,
+      "full_png_bytes": 49383,
+      "etag": "rev1-36603d353f070939a1de643c86802344",
+      "distinct_observer_pids": true,
+      "distinct_observer_certs": true
+    },
+    "phase2_conflict_pareto": {
+      "h1_before": 1,
+      "h1_after": 0,
+      "majority_vote_refused": true,
+      "profile_iterations": 20,
+      "step_roi_bytes": 6165,
+      "step_full_bytes": 49383,
+      "byte_savings_ppm": 875159,
+      "step_roi_p50_ns": 4101462,
+      "step_roi_p90_ns": 4496671,
+      "step_full_p50_ns": 4053784,
+      "step_full_p90_ns": 4448378,
+      "selected_probe": "step_roi",
+      "torn_revision_http_status": 412,
+      "resolved_etag": "rev2-a02e4d784b321706f4d887ff47dd5d16"
+    },
+    "phase3_structural_cow": {
+      "promoted_edges": 6,
+      "wal_deserialized_edges": 6,
+      "replay_divergences": 0,
+      "congruence_quotient_classes": 2,
+      "drift_effect_committed": true,
+      "cow_sparse_deltas": 4,
+      "base_immutable": true,
+      "base_sha256": "fa3fc0e2001a5a55bf0a724f1f43b7750fe4df1b24f787c03d71209bfafcaba4",
+      "cow_overlay_sha256": "0404a3b0878d90a1d7dce565724c569f52be1419a9e3b345f635519f410870a7"
+    },
+    "phase4_pix005_settlement": {
+      "action_id": 4001,
+      "final_lifecycle_state": 4,
+      "effect_committed": true,
+      "exec_count": 1,
+      "duplicate_dispatches": 0,
+      "idempotent_replay_verified": true,
+      "effect_owner_crash_tail_recovered_bytes": 31,
+      "unified_wal_crash_tail_recovered_bytes": 29
+    },
+    "phase5_sustained_rss": {
+      "warmup_iterations": 15,
+      "measured_iterations": 35,
+      "vmrss_before_kib": 1176,
+      "vmrss_after_kib": 1176,
+      "vmrss_delta_kib": 0
+    }
+  },
+  "dual_auditor_v5_unified_wal": {
+    "auditor": "dual_auditor_v5",
+    "contains_float": false,
+    "sha256_backend": "shani",
+    "mode": "verify",
+    "path": "/tmp/savce_consolidation_v1/gate3_unified_e2e_runtime/gate3_e2e_unified.wal",
+    "format": "SAV7",
+    "status": "OK",
+    "status_code": 0,
+    "valid": true,
+    "total_records": 60,
+    "sav6_records": 0,
+    "sav7_records": 60,
+    "original_bytes": 12216,
+    "valid_bytes": 12216,
+    "truncated_tail_bytes": 0,
+    "first_bad_seq": -1,
+    "head_hash_hex": "a9e9b1cad53b45263a2c30f5d919b17b660b5fdc51502fec0424e50cbd794a33"
+  },
+  "dual_auditor_v5_effect_journal": {
+    "auditor": "dual_auditor_v5",
+    "contains_float": false,
+    "sha256_backend": "shani",
+    "mode": "verify",
+    "path": "/tmp/savce_consolidation_v1/gate3_unified_e2e_runtime/effect_owner_journal.wal",
+    "format": "SAV7",
+    "status": "OK",
+    "status_code": 0,
+    "valid": true,
+    "total_records": 6,
+    "sav6_records": 0,
+    "sav7_records": 6,
+    "original_bytes": 1632,
+    "valid_bytes": 1632,
+    "truncated_tail_bytes": 0,
+    "first_bad_seq": -1,
+    "head_hash_hex": "6f846ddcf6d74eed6c9fd012938526f11f03116caa178e12bffd06a4e253aeab"
+  },
+  "artifacts": {
+    "unified_wal": {
+      "path": "/tmp/savce_consolidation_v1/gate3_unified_e2e_runtime/gate3_e2e_unified.wal",
+      "sha256": "d48a639b4e44eababfe5227cc624b17ca5856eaaacd6dd6969283d4091941113"
+    },
+    "base_model": {
+      "path": "/tmp/savce_consolidation_v1/gate3_unified_e2e_runtime/base_model.eg2base",
+      "sha256": "fa3fc0e2001a5a55bf0a724f1f43b7750fe4df1b24f787c03d71209bfafcaba4"
+    },
+    "cow_overlay": {
+      "path": "/tmp/savce_consolidation_v1/gate3_unified_e2e_runtime/epoch_e2e_v1.eg2cow",
+      "sha256": "0404a3b0878d90a1d7dce565724c569f52be1419a9e3b345f635519f410870a7"
+    }
+  },
+  "zero_float_zero_trust_audit": {
+    "user_object_files_audited": 7,
+    "binaries_audited": 6,
+    "fp_ops_in_user_objects": 0,
+    "scalar_xmm_in_non_shani_tus": 0,
+    "libm_references": 0,
+    "mmap_shm_references": 0,
+    "coordinator_shani_instructions": {
+      "sha256rnds2": 32,
+      "sha256msg1": 12,
+      "sha256msg2": 12
+    },
+    "lingering_daemons": 0,
+    "vmrss_delta_kib": 0,
+    "status": "PASS"
+  }
+}

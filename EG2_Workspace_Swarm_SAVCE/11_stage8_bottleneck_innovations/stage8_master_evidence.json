@@ -1,0 +1,1440 @@
+{
+  "stage": "STAGE8_BOTTLENECKS_AND_INNOVATIONS",
+  "date": "2026-12-10",
+  "verdict": "STAGE8_CERTIFIED_PASS",
+  "certification_sha256": "84d92d0d764d428424ca3225f3e057ee9e383593d83353021bd830c9b1b0f734",
+  "host_silicon": "Intel(R) Xeon(R) Platinum 8481C (Sapphire Rapids, 2 vCPUs, 7.8 GiB RAM, AVX-512F/VNNI/VPOPCNTQ/BITALG, GFNI, SHA-NI, MOVDIR64B)",
+  "stage8_1_memory_mac_wall": {
+    "stage": "STAGE_8_1_MEMORY_MAC_WALL_AND_INNOVATION_1",
+    "date": "2026-12-10",
+    "zero_float_policy": {
+      "contains_float": false,
+      "scaling_conventions": {
+        "latency_us_x100": "microseconds * 100",
+        "throughput_milli_gops_s": "Gops/s * 1000 (1 MAC = 2 ops)",
+        "milli_ipc": "IPC * 1000",
+        "ratios_x100": "ratio * 100",
+        "fidelity_bps": "basis points (10000 = 1.0000)"
+      }
+    },
+    "hardware_profile": {
+      "cpu_model": "Intel(R) Xeon(R) Platinum 8481C",
+      "microarchitecture": "Sapphire Rapids (Golden Cove)",
+      "l1d_kib": 48,
+      "l2_kib": 2048,
+      "l3_kib": 107520,
+      "isa_extensions": [
+        "AVX-512F",
+        "AVX-512BW",
+        "AVX-512VL",
+        "AVX-512VNNI",
+        "AVX-512VPOPCNTQ",
+        "AVX-512BITALG"
+      ],
+      "vpmu_status": {
+        "cycles_enabled": true,
+        "instructions_enabled": true,
+        "cache_misses_enabled": true,
+        "dtlb_misses_enabled": true
+      },
+      "pinned_cpu": 0
+    },
+    "disassembly_audit": {
+      "libeg2_v8_bitparallel_so": {
+        "binary": "/tmp/stage8_bottlenecks/stage8_1_memory_mac_wall/lib/libeg2_v8_bitparallel.so",
+        "fp_instruction_count": 0,
+        "gcc_vxorps_zero_idiom_count": 8,
+        "vpopcntq_count": 40,
+        "vpandq_count": 187,
+        "vfmadd231ps_count": 0,
+        "vpdpbusd_count": 0,
+        "zero_float_verified": true
+      },
+      "libbench_baselines_v8_so": {
+        "binary": "/tmp/stage8_bottlenecks/stage8_1_memory_mac_wall/lib/libbench_baselines_v8.so",
+        "fp_instruction_count": 7,
+        "gcc_vxorps_zero_idiom_count": 1,
+        "vpopcntq_count": 0,
+        "vpandq_count": 0,
+        "vfmadd231ps_count": 4,
+        "vpdpbusd_count": 4,
+        "zero_float_verified": false
+      }
+    },
+    "benchmarks": {
+      "L2_512x512": {
+        "fp32_avx512_vfmadd231ps": {
+          "rows": 512,
+          "cols": 512,
+          "iters": 4000,
+          "weight_bytes": 1048576,
+          "act_bytes": 2048,
+          "latency_ns": 10174,
+          "latency_us_x100": 1017,
+          "throughput_milli_gops_s": 51528,
+          "effective_bw_mb_s": 103257,
+          "fp32_equiv_bw_mb_s": 103257,
+          "cycles_per_iter": 27731,
+          "instructions_per_iter": 56357,
+          "milli_ipc": 2032,
+          "cache_misses_per_iter": 3,
+          "dtlb_misses_per_iter": 0,
+          "total_elapsed_ns": 40699231,
+          "checksum": 4329033
+        },
+        "int8_avx512_vnni_vpdpbusd": {
+          "rows": 512,
+          "cols": 512,
+          "iters": 4000,
+          "weight_bytes": 262144,
+          "act_bytes": 512,
+          "latency_ns": 2560,
+          "latency_us_x100": 256,
+          "throughput_milli_gops_s": 204788,
+          "effective_bw_mb_s": 102594,
+          "fp32_equiv_bw_mb_s": 410376,
+          "cycles_per_iter": 7577,
+          "instructions_per_iter": 32811,
+          "milli_ipc": 4330,
+          "cache_misses_per_iter": 0,
+          "dtlb_misses_per_iter": 0,
+          "total_elapsed_ns": 10240595,
+          "checksum": 247
+        },
+        "stage3_fairy_q16_masked": {
+          "rows": 512,
+          "cols": 512,
+          "iters": 4000,
+          "weight_bytes": 65536,
+          "act_bytes": 2048,
+          "latency_ns": 33505,
+          "latency_us_x100": 3350,
+          "throughput_milli_gops_s": 15647,
+          "effective_bw_mb_s": 2017,
+          "fp32_equiv_bw_mb_s": 31356,
+          "cycles_per_iter": 100327,
+          "instructions_per_iter": 342606,
+          "milli_ipc": 3414,
+          "cache_misses_per_iter": 0,
+          "dtlb_misses_per_iter": 0,
+          "total_elapsed_ns": 134021817,
+          "checksum": 4329033
+        },
+        "innovation1_vpopcntq_e2e_k16": {
+          "rows": 512,
+          "cols": 512,
+          "iters": 4000,
+          "weight_bytes": 65536,
+          "act_bytes": 448,
+          "latency_ns": 20133,
+          "latency_us_x100": 2013,
+          "throughput_milli_gops_s": 26040,
+          "effective_bw_mb_s": 3277,
+          "fp32_equiv_bw_mb_s": 52182,
+          "cycles_per_iter": 61103,
+          "instructions_per_iter": 155950,
+          "milli_ipc": 2552,
+          "cache_misses_per_iter": 0,
+          "dtlb_misses_per_iter": 0,
+          "total_elapsed_ns": 80534936,
+          "checksum": 4329739
+        },
+        "innovation1_vpopcntq_prepacked_k16": {
+          "rows": 512,
+          "cols": 512,
+          "iters": 4000,
+          "weight_bytes": 65536,
+          "act_bytes": 448,
+          "latency_ns": 17662,
+          "latency_us_x100": 1766,
+          "throughput_milli_gops_s": 29683,
+          "effective_bw_mb_s": 3735,
+          "fp32_equiv_bw_mb_s": 59483,
+          "cycles_per_iter": 52573,
+          "instructions_per_iter": 133736,
+          "milli_ipc": 2543,
+          "cache_misses_per_iter": 0,
+          "dtlb_misses_per_iter": 0,
+          "total_elapsed_ns": 70649437,
+          "checksum": 4329739
+        }
+      },
+      "L3_4096x3584": {
+        "fp32_avx512_vfmadd231ps": {
+          "rows": 4096,
+          "cols": 3584,
+          "iters": 60,
+          "weight_bytes": 58720256,
+          "act_bytes": 14336,
+          "latency_ns": 2091346,
+          "latency_us_x100": 209134,
+          "throughput_milli_gops_s": 14038,
+          "effective_bw_mb_s": 28084,
+          "fp32_equiv_bw_mb_s": 28084,
+          "cycles_per_iter": 6310992,
+          "instructions_per_iter": 2613293,
+          "milli_ipc": 414,
+          "cache_misses_per_iter": 467657,
+          "dtlb_misses_per_iter": 1011,
+          "total_elapsed_ns": 125480767,
+          "checksum": 10425210
+        },
+        "int8_avx512_vnni_vpdpbusd": {
+          "rows": 4096,
+          "cols": 3584,
+          "iters": 60,
+          "weight_bytes": 14680064,
+          "act_bytes": 3584,
+          "latency_ns": 475146,
+          "latency_us_x100": 47514,
+          "throughput_milli_gops_s": 61791,
+          "effective_bw_mb_s": 30903,
+          "fp32_equiv_bw_mb_s": 123613,
+          "cycles_per_iter": 1476820,
+          "instructions_per_iter": 1196081,
+          "milli_ipc": 809,
+          "cache_misses_per_iter": 115676,
+          "dtlb_misses_per_iter": 57,
+          "total_elapsed_ns": 28508809,
+          "checksum": 607
+        },
+        "stage3_fairy_q16_masked": {
+          "rows": 4096,
+          "cols": 3584,
+          "iters": 60,
+          "weight_bytes": 3670016,
+          "act_bytes": 14336,
+          "latency_ns": 1874368,
+          "latency_us_x100": 187436,
+          "throughput_milli_gops_s": 15664,
+          "effective_bw_mb_s": 1965,
+          "fp32_equiv_bw_mb_s": 31335,
+          "cycles_per_iter": 5567555,
+          "instructions_per_iter": 18468950,
+          "milli_ipc": 3317,
+          "cache_misses_per_iter": 28970,
+          "dtlb_misses_per_iter": 6,
+          "total_elapsed_ns": 112462098,
+          "checksum": 10425210
+        },
+        "innovation1_vpopcntq_e2e_k16": {
+          "rows": 4096,
+          "cols": 3584,
+          "iters": 60,
+          "weight_bytes": 3670016,
+          "act_bytes": 2368,
+          "latency_ns": 275086,
+          "latency_us_x100": 27508,
+          "throughput_milli_gops_s": 106730,
+          "effective_bw_mb_s": 13349,
+          "fp32_equiv_bw_mb_s": 213513,
+          "cycles_per_iter": 855034,
+          "instructions_per_iter": 2083717,
+          "milli_ipc": 2436,
+          "cache_misses_per_iter": 29039,
+          "dtlb_misses_per_iter": 1,
+          "total_elapsed_ns": 16505198,
+          "checksum": 10508067
+        },
+        "innovation1_vpopcntq_prepacked_k16": {
+          "rows": 4096,
+          "cols": 3584,
+          "iters": 60,
+          "weight_bytes": 3670016,
+          "act_bytes": 2368,
+          "latency_ns": 260792,
+          "latency_us_x100": 26079,
+          "throughput_milli_gops_s": 112580,
+          "effective_bw_mb_s": 14081,
+          "fp32_equiv_bw_mb_s": 225215,
+          "cycles_per_iter": 801912,
+          "instructions_per_iter": 1960061,
+          "milli_ipc": 2444,
+          "cache_misses_per_iter": 28879,
+          "dtlb_misses_per_iter": 1,
+          "total_elapsed_ns": 15647548,
+          "checksum": 10508067
+        }
+      },
+      "DRAM_16384x3584": {
+        "fp32_avx512_vfmadd231ps": {
+          "rows": 16384,
+          "cols": 3584,
+          "iters": 16,
+          "weight_bytes": 234881024,
+          "act_bytes": 14336,
+          "latency_ns": 30120334,
+          "latency_us_x100": 3012033,
+          "throughput_milli_gops_s": 3899,
+          "effective_bw_mb_s": 7798,
+          "fp32_equiv_bw_mb_s": 7798,
+          "cycles_per_iter": 90514415,
+          "instructions_per_iter": 10453084,
+          "milli_ipc": 115,
+          "cache_misses_per_iter": 3573554,
+          "dtlb_misses_per_iter": 1090,
+          "total_elapsed_ns": 481925353,
+          "checksum": 1184609
+        },
+        "int8_avx512_vnni_vpdpbusd": {
+          "rows": 16384,
+          "cols": 3584,
+          "iters": 16,
+          "weight_bytes": 58720256,
+          "act_bytes": 3584,
+          "latency_ns": 2808779,
+          "latency_us_x100": 280877,
+          "throughput_milli_gops_s": 41811,
+          "effective_bw_mb_s": 20907,
+          "fp32_equiv_bw_mb_s": 83628,
+          "cycles_per_iter": 8357133,
+          "instructions_per_iter": 4784198,
+          "milli_ipc": 572,
+          "cache_misses_per_iter": 503071,
+          "dtlb_misses_per_iter": 261,
+          "total_elapsed_ns": 44940466,
+          "checksum": 69
+        },
+        "stage3_fairy_q16_masked": {
+          "rows": 16384,
+          "cols": 3584,
+          "iters": 16,
+          "weight_bytes": 14680064,
+          "act_bytes": 14336,
+          "latency_ns": 7346793,
+          "latency_us_x100": 734679,
+          "throughput_milli_gops_s": 15985,
+          "effective_bw_mb_s": 2000,
+          "fp32_equiv_bw_mb_s": 31972,
+          "cycles_per_iter": 22258960,
+          "instructions_per_iter": 73875566,
+          "milli_ipc": 3318,
+          "cache_misses_per_iter": 118551,
+          "dtlb_misses_per_iter": 55,
+          "total_elapsed_ns": 117548692,
+          "checksum": 1184609
+        },
+        "innovation1_vpopcntq_e2e_k16": {
+          "rows": 16384,
+          "cols": 3584,
+          "iters": 16,
+          "weight_bytes": 14680064,
+          "act_bytes": 2368,
+          "latency_ns": 1084302,
+          "latency_us_x100": 108430,
+          "throughput_milli_gops_s": 108309,
+          "effective_bw_mb_s": 13540,
+          "fp32_equiv_bw_mb_s": 216632,
+          "cycles_per_iter": 3227307,
+          "instructions_per_iter": 7963411,
+          "milli_ipc": 2467,
+          "cache_misses_per_iter": 116163,
+          "dtlb_misses_per_iter": 12,
+          "total_elapsed_ns": 17348840,
+          "checksum": 1161705
+        },
+        "innovation1_vpopcntq_prepacked_k16": {
+          "rows": 16384,
+          "cols": 3584,
+          "iters": 16,
+          "weight_bytes": 14680064,
+          "act_bytes": 2368,
+          "latency_ns": 1058751,
+          "latency_us_x100": 105875,
+          "throughput_milli_gops_s": 110923,
+          "effective_bw_mb_s": 13867,
+          "fp32_equiv_bw_mb_s": 221860,
+          "cycles_per_iter": 3169186,
+          "instructions_per_iter": 7839888,
+          "milli_ipc": 2473,
+          "cache_misses_per_iter": 115916,
+          "dtlb_misses_per_iter": 8,
+          "total_elapsed_ns": 16940020,
+          "checksum": 1161705
+        }
+      }
+    },
+    "comparisons": {
+      "L2_512x512": {
+        "fp32_weight_kib": 1024,
+        "int8_weight_kib": 256,
+        "ternary_weight_kib": 64,
+        "weight_compression_vs_fp32_x": 16,
+        "innovation1_e2e_speedup_vs_fp32_x100": 50,
+        "innovation1_e2e_speedup_vs_int8_x100": 12,
+        "innovation1_e2e_speedup_vs_stage3_x100": 166,
+        "innovation1_prepacked_speedup_vs_fp32_x100": 57,
+        "innovation1_bw_amplification_vs_fp32_x100": 50,
+        "innovation1_inst_reduction_vs_stage3_x100": 219,
+        "innovation1_cache_miss_reduction_vs_fp32_x100": 0,
+        "innovation1_cache_miss_reduction_vs_int8_x100": 0,
+        "stage3_speedup_vs_fp32_x100": 30
+      },
+      "L3_4096x3584": {
+        "fp32_weight_kib": 57344,
+        "int8_weight_kib": 14336,
+        "ternary_weight_kib": 3584,
+        "weight_compression_vs_fp32_x": 16,
+        "innovation1_e2e_speedup_vs_fp32_x100": 760,
+        "innovation1_e2e_speedup_vs_int8_x100": 172,
+        "innovation1_e2e_speedup_vs_stage3_x100": 681,
+        "innovation1_prepacked_speedup_vs_fp32_x100": 801,
+        "innovation1_bw_amplification_vs_fp32_x100": 760,
+        "innovation1_inst_reduction_vs_stage3_x100": 886,
+        "innovation1_cache_miss_reduction_vs_fp32_x100": 1610,
+        "innovation1_cache_miss_reduction_vs_int8_x100": 398,
+        "stage3_speedup_vs_fp32_x100": 111
+      },
+      "DRAM_16384x3584": {
+        "fp32_weight_kib": 229376,
+        "int8_weight_kib": 57344,
+        "ternary_weight_kib": 14336,
+        "weight_compression_vs_fp32_x": 16,
+        "innovation1_e2e_speedup_vs_fp32_x100": 2777,
+        "innovation1_e2e_speedup_vs_int8_x100": 259,
+        "innovation1_e2e_speedup_vs_stage3_x100": 677,
+        "innovation1_prepacked_speedup_vs_fp32_x100": 2844,
+        "innovation1_bw_amplification_vs_fp32_x100": 2778,
+        "innovation1_inst_reduction_vs_stage3_x100": 927,
+        "innovation1_cache_miss_reduction_vs_fp32_x100": 3076,
+        "innovation1_cache_miss_reduction_vs_int8_x100": 433,
+        "stage3_speedup_vs_fp32_x100": 409
+      }
+    },
+    "numerical_fidelity_audit": {
+      "matrix_rows": 4096,
+      "matrix_cols": 3584,
+      "anisotropic_heavy_tailed_outliers_injected": 12,
+      "results": {
+        "innovation1_k16_vs_q16": {
+          "trials": 16,
+          "cosine_sim_bps": 9999,
+          "top10_agreement_bps": 9750
+        },
+        "innovation1_k16_vs_fp32": {
+          "trials": 16,
+          "cosine_sim_bps": 9999,
+          "top10_agreement_bps": 9750
+        },
+        "innovation1_k8_vs_q16": {
+          "trials": 16,
+          "cosine_sim_bps": 9857,
+          "top10_agreement_bps": 7312
+        },
+        "innovation1_k0_ablation_vs_q16": {
+          "trials": 16,
+          "cosine_sim_bps": 9853,
+          "top10_agreement_bps": 7625
+        },
+        "int8_vnni_naive_vs_fp32": {
+          "trials": 16,
+          "cosine_sim_bps": 9988,
+          "top10_agreement_bps": 8875
+        }
+      }
+    },
+    "bottleneck_verdict": {
+      "memory_wall_circumvented": true,
+      "mac_wall_circumvented_on_memory_bound_layers": true,
+      "l2_resident_512x512_finding": "When weights fit inside L2 (<= 2 MiB), dedicated hardware MAC arrays (INT8 VNNI vpdpbusd at 204.79 Gops/s, FP32 vfmadd231ps at 51.53 Gops/s) outperform bit-parallel VPOPCNTQ (26.04 Gops/s e2e, 29.68 Gops/s prepacked) because Memory Wall has not engaged, VPOPCNTQ executes on 1 port (Port 5), and K=16 scalar outlier peeling adds fixed per-row overhead over short cols=512.",
+      "l3_4096x3584_finding": "At 56 MiB FP32 vs 3.5 MiB ternary, Innovation #1 hits 106.73 Gops/s (275.09 us), beating FP32 by 7.60x, INT8 VNNI by 1.73x, and Stage 3 FairyFuse by 6.81x while cutting cache misses 16.10x vs FP32 and cutting dTLB misses from 1011 to 1.",
+      "dram_16384x3584_finding": "At 224 MiB FP32 (2.13x larger than 105 MiB L3, collapsing FP32 to 7.80 GB/s DRAM, 0.115 IPC, and 3.90 Gops/s), 2-bit ternary compresses the layer 16x into 14 MiB L3-resident. Innovation #1 hits 108.31 Gops/s (1.084 ms) \u2014 27.78x faster than FP32, 2.59x faster than INT8 VNNI (41.81 Gops/s), and 6.78x faster than instruction-bound Stage 3 FairyFuse (15.99 Gops/s, 9.28x instruction reduction), with 27.78x FP32-equivalent bandwidth amplification (216.63 GB/s) and 30.76x fewer cache misses than FP32.",
+      "fidelity_finding": "On anisotropic heavy-tailed vectors (12 outlier channels at 18x-36x bulk scale), Innovation #1 (K=16) achieves 9999 bps cosine similarity and 9750 bps Top-10 ranking agreement vs both exact Q16.16 and FP32 \u2014 surpassing naive symmetric INT8 VNNI (9988 bps cosine, 8875 bps Top-10). Ablation without outlier peeling (K=0) drops Top-10 agreement to 7625 bps.",
+      "remaining_hardware_walls": [
+        "Port-5 single-issue VPOPCNTQ throughput ceiling (~10 cycles / 512 elements for 5 bit-planes) binds L2-resident small layers and caps single-core throughput around ~108-113 Gops/s.",
+        "Per-row scalar K=16 outlier peel + horizontal 64-bit reduction limits short-column (cols=512) throughput.",
+        "When aggregate ternary model working set exceeds 105 MiB L3 (~420M ternary weights per socket), L3-to-DRAM streaming wall (~7.8-11.4 GB/s) re-engages, though still amplified 16x over FP32."
+      ]
+    }
+  },
+  "stage8_2_consensus_crypto_wall": {
+    "baseline_a_full": {
+      "benchmark": "baseline_a_conventional_bft",
+      "contains_float": false,
+      "distinct_os_processes": 5,
+      "elapsed_us": 842447,
+      "head_sha256": "e5308def29550ea51b5fb74812598d7edcfd18151d2a699269ff000afd970a78",
+      "latency_us": {
+        "max_us": 9363,
+        "mean_us": 4206,
+        "min_us": 2347,
+        "p50_us": 3899,
+        "p95_us": 6388,
+        "p99_us": 8858
+      },
+      "leader_time_breakdown_us": {
+        "ed25519_crypto_us": 217079,
+        "ed25519_pct_bps": 2576,
+        "tcp_json_barrier_us": 624259,
+        "tcp_json_pct_bps": 7410,
+        "wal_fsync_pct_bps": 13,
+        "wal_fsync_us": 1109
+      },
+      "pids": {
+        "node-0": 18094,
+        "node-1": 18095,
+        "node-2": 18096,
+        "node-3": 18097,
+        "node-4": 18098
+      },
+      "rounds_committed": 200,
+      "total_ed25519_signs": 2200,
+      "total_ed25519_verifies": 8800,
+      "tps": 237,
+      "wal_heads_bit_identical": true
+    },
+    "contains_float": false,
+    "date": "2026-12-10",
+    "independent_audit": {
+      "dual_auditor_c99_v2": {
+        "all_full_reverse_rollback_to_identity_0": true,
+        "auditor_binary": "/tmp/stage6_frontier/stage6_3_k5_swarm/bin/dual_auditor_c99_v2",
+        "honest_head_sha256": "9e51ef2d9da47b655699b4757897ab0ee870660444bbee124c9ced0309cc9138",
+        "honest_nodes_audited": [
+          "node-0",
+          "node-1",
+          "node-3",
+          "node-4"
+        ],
+        "honest_nodes_bit_identical": true,
+        "per_node": {
+          "node-0": {
+            "elapsed_us": 164174,
+            "entries_verified": 44000,
+            "final_istar_holonomy": 8,
+            "full_reverse_rollback_state": 0,
+            "full_reverse_rollback_to_identity": true,
+            "head_sha256": "9e51ef2d9da47b655699b4757897ab0ee870660444bbee124c9ced0309cc9138",
+            "mismatches": 0,
+            "wal_bytes": 14956979,
+            "window_16step_rollbacks_verified": 2750
+          },
+          "node-1": {
+            "elapsed_us": 166630,
+            "entries_verified": 44000,
+            "final_istar_holonomy": 8,
+            "full_reverse_rollback_state": 0,
+            "full_reverse_rollback_to_identity": true,
+            "head_sha256": "9e51ef2d9da47b655699b4757897ab0ee870660444bbee124c9ced0309cc9138",
+            "mismatches": 0,
+            "wal_bytes": 14956979,
+            "window_16step_rollbacks_verified": 2750
+          },
+          "node-3": {
+            "elapsed_us": 165446,
+            "entries_verified": 44000,
+            "final_istar_holonomy": 8,
+            "full_reverse_rollback_state": 0,
+            "full_reverse_rollback_to_identity": true,
+            "head_sha256": "9e51ef2d9da47b655699b4757897ab0ee870660444bbee124c9ced0309cc9138",
+            "mismatches": 0,
+            "wal_bytes": 14956979,
+            "window_16step_rollbacks_verified": 2750
+          },
+          "node-4": {
+            "elapsed_us": 165396,
+            "entries_verified": 44000,
+            "final_istar_holonomy": 8,
+            "full_reverse_rollback_state": 0,
+            "full_reverse_rollback_to_identity": true,
+            "head_sha256": "9e51ef2d9da47b655699b4757897ab0ee870660444bbee124c9ced0309cc9138",
+            "mismatches": 0,
+            "wal_bytes": 14956979,
+            "window_16step_rollbacks_verified": 2750
+          }
+        },
+        "total_mismatches": 0
+      },
+      "objdump_binary": "/tmp/stage8_bottlenecks/stage8_2_consensus_crypto_wall/bin/k5_speculative_fabric_v8",
+      "objdump_fp_instructions": 0,
+      "objdump_movdir64b_instructions": 2,
+      "vl_core_py_merkle_vl1_verification": {
+        "all_ed25519_signatures_valid": true,
+        "capsules_file": "/tmp/stage8_bottlenecks/stage8_2_consensus_crypto_wall/logs/node0_merkle_vl1_capsules.jsonl",
+        "capsules_verified": 172,
+        "first_capsule_digest": "3b7f2633927f1650d25d189ad8b5b3ca33079467c5b2b03cdcc111e160e15305",
+        "last_capsule_digest": "2b4b3770a4ed4e89c37f902a1cf7a58f718fbce2d41f91c88c301aa6fc747e57",
+        "total_wal_leaves_covered": 44000
+      }
+    },
+    "innovation_2_full": {
+      "all_50000_tx": {
+        "elapsed_us": 477764,
+        "latency_us": {
+          "max_us": 20207,
+          "mean_us": 577,
+          "min_us": 134,
+          "p50_us": 518,
+          "p95_us": 1003,
+          "p99_us": 1168
+        },
+        "sustained_tps": 104654
+      },
+      "benchmark": "innovation2_k5_speculative_fabric_v8",
+      "contains_float": false,
+      "distinct_os_processes": 5,
+      "honest_committed_tx": 44000,
+      "honest_final_holonomy": 8,
+      "honest_head_sha256": "9e51ef2d9da47b655699b4757897ab0ee870660444bbee124c9ced0309cc9138",
+      "honest_nodes_0_1_3_4_bit_identical": true,
+      "honest_refused_tx": 6000,
+      "merkle_epoch_size": 256,
+      "micro_timings_ns": {
+        "avg_istar_rollback_ns": 34,
+        "avg_k5_classify_ns": 244,
+        "avg_merkle256_vl1_amortized_ns_per_tx": 591,
+        "merkle_epochs_sealed_node0": 172,
+        "merkle_proofs_verified_node0": 172,
+        "total_movdir64b_stores_all_5": 300000
+      },
+      "phase1_clean_5of5": {
+        "elapsed_us": 204536,
+        "flat_commits": 20000,
+        "latency_ns": {
+          "max_ns": 2343890,
+          "mean_ns": 643169,
+          "min_ns": 134899,
+          "p50_ns": 525441,
+          "p95_ns": 1004814,
+          "p99_ns": 1367417
+        },
+        "latency_us": {
+          "max_us": 2343,
+          "mean_us": 643,
+          "min_us": 134,
+          "p50_us": 525,
+          "p95_us": 1004,
+          "p99_us": 1367
+        },
+        "min_order_r_q16": 65535,
+        "peak_replicated_tps": 97782,
+        "tx_count": 20000
+      },
+      "phase2_single_link_heal": {
+        "healed_commits_1tick": 10000,
+        "lost_commits": 0,
+        "tx_count": 10000
+      },
+      "phase3_byzantine_rogue_node2": {
+        "k4_intact_commits": 10000,
+        "poisoned_commits_leaked": 0,
+        "rogue_vertex2_isolated": 10000,
+        "tx_count": 10000
+      },
+      "phase4_2edge_face_canceling_collusion": {
+        "avg_rollback_ns": 34,
+        "bad_face_count_eq_4": 5000,
+        "collusion_caught_fail_closed": 5000,
+        "exact_istar_rollbacks_verified": 5000,
+        "poisoned_commits_leaked": 0,
+        "tx_count": 5000
+      },
+      "phase5_split_brain_and_relock": {
+        "kuramoto_relock_ticks": 2,
+        "kuramoto_relock_us": 2,
+        "post_heal_flat_commits": 4000,
+        "relocked_order_r_q16": 65528,
+        "split_brain_halts": 1000,
+        "tx_count": 5000
+      },
+      "pids": {
+        "node-0": 18234,
+        "node-1": 18235,
+        "node-2": 18236,
+        "node-3": 18237,
+        "node-4": 18238
+      },
+      "pipeline_window": 64,
+      "status": "PASS",
+      "total_tx_processed": 50000
+    },
+    "stage": "STAGE_8_2_CONSENSUS_CRYPTO_WALL_INNOVATION_2",
+    "three_way_comparison": {
+      "baseline_a_conventional_bft": {
+        "ed25519_crypto_pct_bps": 2576,
+        "p50_latency_us": 3899,
+        "p99_latency_us": 8858,
+        "replicated_tps": 237,
+        "rounds_committed": 200,
+        "tcp_json_pct_bps": 7410,
+        "transport_and_crypto": "5-OS-process all-to-all JSON/TCP + per-message Ed25519 + per-round WAL fsync",
+        "wal_fsync_pct_bps": 13
+      },
+      "baseline_b_stage7_1_reference": {
+        "p50_latency_us": 9275,
+        "p99_latency_us": 12833,
+        "queries_executed": 160,
+        "replicated_qps": 100,
+        "tcp_python_barrier_pct_bps": 9660,
+        "transport_and_crypto": "5-OS-process TCP MailCPU + K_5 + native VL1: + PoR/EG2"
+      },
+      "innovation_2_k5_speculative_fabric_v8": {
+        "amortized_per_tx_interval_us_phase1": 10,
+        "p50_latency_reduction_vs_baseline_a_x100": 742,
+        "p50_latency_reduction_vs_stage7_1_x100": 1766,
+        "p50_latency_us_phase1": 525,
+        "p99_latency_us_phase1": 1367,
+        "peak_replicated_tps_phase1": 97782,
+        "speedup_tps_vs_baseline_a_x": 412,
+        "speedup_tps_vs_stage7_1_x": 977,
+        "sustained_replicated_tps_all_50000": 104654,
+        "transport_and_crypto": "5-OS-process zero-copy MOVDIR64B /dev/shm ring + K_5 600-cell + I* speculative rollback + batched 256-leaf SHA-NI Merkle VL1:"
+      }
+    },
+    "verdict": "PASS",
+    "workspace_dir": "/tmp/stage8_bottlenecks/stage8_2_consensus_crypto_wall"
+  },
+  "stage8_3_determinism_substrate_wall": {
+    "stage": "stage8_3_determinism_substrate_wall",
+    "date": "2026-12-10",
+    "contains_float": false,
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8481C",
+    "vcpus": 2,
+    "challenge_1_determinism_vs_simd_speed_wall": {
+      "binary": "/tmp/stage8_bottlenecks/stage8_3_determinism_substrate_wall/bin/bench_determinism_wall_v8",
+      "results": {
+        "contains_float": false,
+        "workload": {
+          "rows": 512,
+          "cols": 3584,
+          "macs_per_call": 1835008,
+          "scale_q16": 46341,
+          "istar_table_sha256": "90e3d2062e8bed34f9b32c707e441c18a86d996e246a71238041dc9095a8183f",
+          "istar_table_sha256_match": true,
+          "fp32_weight_bytes": 7340032,
+          "fairyfuse_bitplane_bytes": 458752
+        },
+        "ieee754_fp32": {
+          "pairwise_sha256_matches": 0,
+          "pairwise_total": 6,
+          "pairwise_sha256_agreement_bps": 0,
+          "pairwise_holonomy_matches": 0,
+          "max_ulp_divergence": 6771,
+          "mean_ulp_divergence_x1000": 36698,
+          "divergent_row_pairs": 2879,
+          "total_row_pairs": 3072,
+          "topologies": [
+            {
+              "name": "scalar_ltr",
+              "ns_per_call": 2308405,
+              "mmacs_per_sec": 794,
+              "istar_holonomy": 18,
+              "sha256": "7c7a9c9daca8f9b95efa2e8d74aacce0c9aa631728565f0f15841947688547f3"
+            },
+            {
+              "name": "scalar_rtl",
+              "ns_per_call": 2365943,
+              "mmacs_per_sec": 775,
+              "istar_holonomy": 35,
+              "sha256": "63e4f38c6d05720ea279d8a11fa1e8a8300077c76e272d69c38f87b8b4f44d5b"
+            },
+            {
+              "name": "avx512_simd",
+              "ns_per_call": 231499,
+              "mmacs_per_sec": 7926,
+              "istar_holonomy": 44,
+              "sha256": "93c4035c36f041c1c93c89244db680124b573114e78d1af87b5bd70ebc51ff18"
+            },
+            {
+              "name": "2thread_block_permuted",
+              "ns_per_call": 726183,
+              "mmacs_per_sec": 2526,
+              "istar_holonomy": 2,
+              "sha256": "427992931cf8cfb3093bfe49919286829cc3c7e76d77fe10b2504143c24a6150"
+            }
+          ],
+          "pairwise_ulp_matrix": [
+            {
+              "a": "scalar_ltr",
+              "b": "scalar_rtl",
+              "max_ulp": 345,
+              "divergent_rows": 494,
+              "sha256_match": false
+            },
+            {
+              "a": "scalar_ltr",
+              "b": "avx512_simd",
+              "max_ulp": 4978,
+              "divergent_rows": 481,
+              "sha256_match": false
+            },
+            {
+              "a": "scalar_ltr",
+              "b": "2thread_block_permuted",
+              "max_ulp": 6426,
+              "divergent_rows": 482,
+              "sha256_match": false
+            },
+            {
+              "a": "scalar_rtl",
+              "b": "avx512_simd",
+              "max_ulp": 5323,
+              "divergent_rows": 493,
+              "sha256_match": false
+            },
+            {
+              "a": "scalar_rtl",
+              "b": "2thread_block_permuted",
+              "max_ulp": 6771,
+              "divergent_rows": 490,
+              "sha256_match": false
+            },
+            {
+              "a": "avx512_simd",
+              "b": "2thread_block_permuted",
+              "max_ulp": 1448,
+              "divergent_rows": 439,
+              "sha256_match": false
+            }
+          ]
+        },
+        "zero_float_q16_fairyfuse": {
+          "pairwise_sha256_matches": 6,
+          "pairwise_total": 6,
+          "pairwise_sha256_agreement_bps": 10000,
+          "pairwise_holonomy_agreement_bps": 10000,
+          "max_lsb_divergence": 0,
+          "divergent_row_pairs": 0,
+          "canonical_istar_holonomy": 76,
+          "canonical_sha256": "075cbab6e0183374bbed809cc17fe25f85c8ab83eec03dbe2e720bb8900ce562",
+          "topologies": [
+            {
+              "name": "scalar_ltr",
+              "ns_per_call": 9019083,
+              "mmacs_per_sec": 203,
+              "istar_holonomy": 76,
+              "sha256": "075cbab6e0183374bbed809cc17fe25f85c8ab83eec03dbe2e720bb8900ce562"
+            },
+            {
+              "name": "scalar_rtl",
+              "ns_per_call": 8973798,
+              "mmacs_per_sec": 204,
+              "istar_holonomy": 76,
+              "sha256": "075cbab6e0183374bbed809cc17fe25f85c8ab83eec03dbe2e720bb8900ce562"
+            },
+            {
+              "name": "avx512_simd",
+              "ns_per_call": 227568,
+              "mmacs_per_sec": 8063,
+              "istar_holonomy": 76,
+              "sha256": "075cbab6e0183374bbed809cc17fe25f85c8ab83eec03dbe2e720bb8900ce562"
+            },
+            {
+              "name": "2thread_block_permuted",
+              "ns_per_call": 139792,
+              "mmacs_per_sec": 13126,
+              "istar_holonomy": 76,
+              "sha256": "075cbab6e0183374bbed809cc17fe25f85c8ab83eec03dbe2e720bb8900ce562"
+            }
+          ]
+        },
+        "speed_comparison": {
+          "q16_avx512_vs_fp32_avx512_speedup_x1000": 1017,
+          "q16_avx512_vs_fp32_scalar_speedup_x1000": 10143,
+          "q16_avx512_vs_q16_scalar_speedup_x1000": 39632,
+          "memory_footprint_reduction_x": 16
+        }
+      }
+    },
+    "challenge_2_innovation3_soft_llr_chase2_golay": {
+      "binary": "/tmp/stage8_bottlenecks/stage8_3_determinism_substrate_wall/bin/rcpu_soft_llr_golay_v8",
+      "objdump_fp_ops": 0,
+      "objdump_gfni_vgf2p8affineqb_ops": 3,
+      "stage7_3_hard_decision_ceiling_bps": 500,
+      "peak_hard_effective_error_free_bps": 1218,
+      "peak_soft_effective_error_free_bps": 1406,
+      "peak_soft_vs_stage7_3_gain_x1000": 2812,
+      "total_gt3_error_codewords_rescued_sweep1": 20,
+      "total_gt3_error_codewords_rescued_sweep2": 16,
+      "key_architectural_innovations": [
+        "Preamble-calibrated Q16.16 LLR saturation (Huber-clipped integer reliability |rx_diff_q16 - thresh_q16| <= half_span_q16) preventing hypervisor jitter spikes from dominating Chase-II soft distance",
+        "Hardware GFNI 32-trial (p=5) Chase-II Golay(24,12,8) decoding executed in 2 vgf2p8affineqb instructions per codeword with 0 FP ops",
+        "TX-side DRAM write-queue drain guard interval (half_ns / 8) eliminating inter-symbol interference at sym_us <= 500 us"
+      ],
+      "live_silicon_sweep_seed1": [
+        {
+          "contains_float": false,
+          "channel_config": {
+            "tx_cpu": 1,
+            "rx_cpu": 0,
+            "shared_ram_bytes": 0,
+            "ipc_pipes": 0,
+            "ipc_sockets": 0,
+            "ipc_files": 0,
+            "symbol_us": 1000,
+            "n_blocks": 64,
+            "raw_bits": 1536,
+            "payload_bits": 768,
+            "chase2_p": 5,
+            "chase2_trials_per_cw": 32,
+            "raw_channel_bit_rate_bps": 1000,
+            "nominal_payload_bit_rate_bps": 500
+          },
+          "calibration_q16": {
+            "med0_q16": -896643,
+            "med1_q16": 426883,
+            "delta_med_q16": 1323526,
+            "noise_iqr_q16": 400623,
+            "thresh_q16": -234880,
+            "snr_q16": 216508
+          },
+          "raw_waveform": {
+            "raw_bit_errors": 158,
+            "raw_ber_bps": 1028,
+            "codewords_with_errors": 58,
+            "codewords_1to3_errors": 43,
+            "codewords_4_errors": 6,
+            "codewords_5plus_errors": 9,
+            "total_elapsed_ns": 1567937980
+          },
+          "hard_decision_golay": {
+            "post_fec_bit_errors": 55,
+            "post_fec_ber_bps": 716,
+            "codewords_recovered": 49,
+            "codewords_uncorrectable_4err_flagged": 9,
+            "codeword_recovery_bps": 7656,
+            "effective_error_free_bit_rate_bps": 382,
+            "decode_ns": 2981
+          },
+          "soft_llr_chase2_golay": {
+            "post_fec_bit_errors": 14,
+            "post_fec_ber_bps": 182,
+            "codewords_recovered": 61,
+            "codeword_recovery_bps": 9531,
+            "effective_error_free_bit_rate_bps": 476,
+            "rescued_gt3_error_codewords": 12,
+            "rescued_4_error_codewords": 5,
+            "rescued_5plus_error_codewords": 7,
+            "decode_ns": 44414
+          },
+          "soft_vs_hard_delta": {
+            "additional_codewords_recovered": 12,
+            "ber_reduction_bps": 534,
+            "effective_bps_gain": 94
+          }
+        },
+        {
+          "contains_float": false,
+          "channel_config": {
+            "tx_cpu": 1,
+            "rx_cpu": 0,
+            "shared_ram_bytes": 0,
+            "ipc_pipes": 0,
+            "ipc_sockets": 0,
+            "ipc_files": 0,
+            "symbol_us": 500,
+            "n_blocks": 64,
+            "raw_bits": 1536,
+            "payload_bits": 768,
+            "chase2_p": 5,
+            "chase2_trials_per_cw": 32,
+            "raw_channel_bit_rate_bps": 2000,
+            "nominal_payload_bit_rate_bps": 1000
+          },
+          "calibration_q16": {
+            "med0_q16": -2233467,
+            "med1_q16": -692744,
+            "delta_med_q16": 1540723,
+            "noise_iqr_q16": 1138514,
+            "thresh_q16": -1463105,
+            "snr_q16": 88688
+          },
+          "raw_waveform": {
+            "raw_bit_errors": 115,
+            "raw_ber_bps": 748,
+            "codewords_with_errors": 51,
+            "codewords_1to3_errors": 42,
+            "codewords_4_errors": 6,
+            "codewords_5plus_errors": 3,
+            "total_elapsed_ns": 783969087
+          },
+          "hard_decision_golay": {
+            "post_fec_bit_errors": 22,
+            "post_fec_ber_bps": 286,
+            "codewords_recovered": 55,
+            "codewords_uncorrectable_4err_flagged": 6,
+            "codeword_recovery_bps": 8593,
+            "effective_error_free_bit_rate_bps": 859,
+            "decode_ns": 3122
+          },
+          "soft_llr_chase2_golay": {
+            "post_fec_bit_errors": 9,
+            "post_fec_ber_bps": 117,
+            "codewords_recovered": 62,
+            "codeword_recovery_bps": 9687,
+            "effective_error_free_bit_rate_bps": 968,
+            "rescued_gt3_error_codewords": 7,
+            "rescued_4_error_codewords": 5,
+            "rescued_5plus_error_codewords": 2,
+            "decode_ns": 43921
+          },
+          "soft_vs_hard_delta": {
+            "additional_codewords_recovered": 7,
+            "ber_reduction_bps": 169,
+            "effective_bps_gain": 109
+          }
+        },
+        {
+          "contains_float": false,
+          "channel_config": {
+            "tx_cpu": 1,
+            "rx_cpu": 0,
+            "shared_ram_bytes": 0,
+            "ipc_pipes": 0,
+            "ipc_sockets": 0,
+            "ipc_files": 0,
+            "symbol_us": 350,
+            "n_blocks": 64,
+            "raw_bits": 1536,
+            "payload_bits": 768,
+            "chase2_p": 5,
+            "chase2_trials_per_cw": 32,
+            "raw_channel_bit_rate_bps": 2857,
+            "nominal_payload_bit_rate_bps": 1428
+          },
+          "calibration_q16": {
+            "med0_q16": -1382953,
+            "med1_q16": 287536,
+            "delta_med_q16": 1670489,
+            "noise_iqr_q16": 2908082,
+            "thresh_q16": -547708,
+            "snr_q16": 37645
+          },
+          "raw_waveform": {
+            "raw_bit_errors": 495,
+            "raw_ber_bps": 3222,
+            "codewords_with_errors": 64,
+            "codewords_1to3_errors": 1,
+            "codewords_4_errors": 0,
+            "codewords_5plus_errors": 63,
+            "total_elapsed_ns": 548785405
+          },
+          "hard_decision_golay": {
+            "post_fec_bit_errors": 252,
+            "post_fec_ber_bps": 3281,
+            "codewords_recovered": 1,
+            "codewords_uncorrectable_4err_flagged": 27,
+            "codeword_recovery_bps": 156,
+            "effective_error_free_bit_rate_bps": 22,
+            "decode_ns": 2965
+          },
+          "soft_llr_chase2_golay": {
+            "post_fec_bit_errors": 270,
+            "post_fec_ber_bps": 3515,
+            "codewords_recovered": 2,
+            "codeword_recovery_bps": 312,
+            "effective_error_free_bit_rate_bps": 44,
+            "rescued_gt3_error_codewords": 1,
+            "rescued_4_error_codewords": 0,
+            "rescued_5plus_error_codewords": 1,
+            "decode_ns": 47671
+          },
+          "soft_vs_hard_delta": {
+            "additional_codewords_recovered": 1,
+            "ber_reduction_bps": -234,
+            "effective_bps_gain": 22
+          }
+        },
+        {
+          "contains_float": false,
+          "channel_config": {
+            "tx_cpu": 1,
+            "rx_cpu": 0,
+            "shared_ram_bytes": 0,
+            "ipc_pipes": 0,
+            "ipc_sockets": 0,
+            "ipc_files": 0,
+            "symbol_us": 250,
+            "n_blocks": 64,
+            "raw_bits": 1536,
+            "payload_bits": 768,
+            "chase2_p": 5,
+            "chase2_trials_per_cw": 32,
+            "raw_channel_bit_rate_bps": 4000,
+            "nominal_payload_bit_rate_bps": 2000
+          },
+          "calibration_q16": {
+            "med0_q16": -934181,
+            "med1_q16": -2160318,
+            "delta_med_q16": -1226137,
+            "noise_iqr_q16": 2941928,
+            "thresh_q16": -1547249,
+            "snr_q16": 0
+          },
+          "raw_waveform": {
+            "raw_bit_errors": 499,
+            "raw_ber_bps": 3248,
+            "codewords_with_errors": 64,
+            "codewords_1to3_errors": 12,
+            "codewords_4_errors": 2,
+            "codewords_5plus_errors": 50,
+            "total_elapsed_ns": 391985240
+          },
+          "hard_decision_golay": {
+            "post_fec_bit_errors": 265,
+            "post_fec_ber_bps": 3450,
+            "codewords_recovered": 12,
+            "codewords_uncorrectable_4err_flagged": 7,
+            "codeword_recovery_bps": 1875,
+            "effective_error_free_bit_rate_bps": 375,
+            "decode_ns": 3039
+          },
+          "soft_llr_chase2_golay": {
+            "post_fec_bit_errors": 271,
+            "post_fec_ber_bps": 3528,
+            "codewords_recovered": 12,
+            "codeword_recovery_bps": 1875,
+            "effective_error_free_bit_rate_bps": 375,
+            "rescued_gt3_error_codewords": 0,
+            "rescued_4_error_codewords": 0,
+            "rescued_5plus_error_codewords": 0,
+            "decode_ns": 32522
+          },
+          "soft_vs_hard_delta": {
+            "additional_codewords_recovered": 0,
+            "ber_reduction_bps": -78,
+            "effective_bps_gain": 0
+          }
+        }
+      ],
+      "live_silicon_sweep_seed2": [
+        {
+          "contains_float": false,
+          "channel_config": {
+            "tx_cpu": 1,
+            "rx_cpu": 0,
+            "shared_ram_bytes": 0,
+            "ipc_pipes": 0,
+            "ipc_sockets": 0,
+            "ipc_files": 0,
+            "symbol_us": 1000,
+            "n_blocks": 64,
+            "raw_bits": 1536,
+            "payload_bits": 768,
+            "chase2_p": 5,
+            "chase2_trials_per_cw": 32,
+            "raw_channel_bit_rate_bps": 1000,
+            "nominal_payload_bit_rate_bps": 500
+          },
+          "calibration_q16": {
+            "med0_q16": -714991,
+            "med1_q16": 636283,
+            "delta_med_q16": 1351274,
+            "noise_iqr_q16": 709155,
+            "thresh_q16": -39354,
+            "snr_q16": 124876
+          },
+          "raw_waveform": {
+            "raw_bit_errors": 57,
+            "raw_ber_bps": 371,
+            "codewords_with_errors": 36,
+            "codewords_1to3_errors": 34,
+            "codewords_4_errors": 2,
+            "codewords_5plus_errors": 0,
+            "total_elapsed_ns": 1567938871
+          },
+          "hard_decision_golay": {
+            "post_fec_bit_errors": 2,
+            "post_fec_ber_bps": 26,
+            "codewords_recovered": 62,
+            "codewords_uncorrectable_4err_flagged": 2,
+            "codeword_recovery_bps": 9687,
+            "effective_error_free_bit_rate_bps": 484,
+            "decode_ns": 2854
+          },
+          "soft_llr_chase2_golay": {
+            "post_fec_bit_errors": 3,
+            "post_fec_ber_bps": 39,
+            "codewords_recovered": 63,
+            "codeword_recovery_bps": 9843,
+            "effective_error_free_bit_rate_bps": 492,
+            "rescued_gt3_error_codewords": 1,
+            "rescued_4_error_codewords": 1,
+            "rescued_5plus_error_codewords": 0,
+            "decode_ns": 37469
+          },
+          "soft_vs_hard_delta": {
+            "additional_codewords_recovered": 1,
+            "ber_reduction_bps": -13,
+            "effective_bps_gain": 8
+          }
+        },
+        {
+          "contains_float": false,
+          "channel_config": {
+            "tx_cpu": 1,
+            "rx_cpu": 0,
+            "shared_ram_bytes": 0,
+            "ipc_pipes": 0,
+            "ipc_sockets": 0,
+            "ipc_files": 0,
+            "symbol_us": 500,
+            "n_blocks": 64,
+            "raw_bits": 1536,
+            "payload_bits": 768,
+            "chase2_p": 5,
+            "chase2_trials_per_cw": 32,
+            "raw_channel_bit_rate_bps": 2000,
+            "nominal_payload_bit_rate_bps": 1000
+          },
+          "calibration_q16": {
+            "med0_q16": -2112006,
+            "med1_q16": -382218,
+            "delta_med_q16": 1729788,
+            "noise_iqr_q16": 423680,
+            "thresh_q16": -1247112,
+            "snr_q16": 267567
+          },
+          "raw_waveform": {
+            "raw_bit_errors": 136,
+            "raw_ber_bps": 885,
+            "codewords_with_errors": 55,
+            "codewords_1to3_errors": 44,
+            "codewords_4_errors": 6,
+            "codewords_5plus_errors": 5,
+            "total_elapsed_ns": 783970057
+          },
+          "hard_decision_golay": {
+            "post_fec_bit_errors": 28,
+            "post_fec_ber_bps": 364,
+            "codewords_recovered": 54,
+            "codewords_uncorrectable_4err_flagged": 7,
+            "codeword_recovery_bps": 8437,
+            "effective_error_free_bit_rate_bps": 843,
+            "decode_ns": 3012
+          },
+          "soft_llr_chase2_golay": {
+            "post_fec_bit_errors": 20,
+            "post_fec_ber_bps": 260,
+            "codewords_recovered": 59,
+            "codeword_recovery_bps": 9218,
+            "effective_error_free_bit_rate_bps": 921,
+            "rescued_gt3_error_codewords": 6,
+            "rescued_4_error_codewords": 6,
+            "rescued_5plus_error_codewords": 0,
+            "decode_ns": 46575
+          },
+          "soft_vs_hard_delta": {
+            "additional_codewords_recovered": 5,
+            "ber_reduction_bps": 104,
+            "effective_bps_gain": 78
+          }
+        },
+        {
+          "contains_float": false,
+          "channel_config": {
+            "tx_cpu": 1,
+            "rx_cpu": 0,
+            "shared_ram_bytes": 0,
+            "ipc_pipes": 0,
+            "ipc_sockets": 0,
+            "ipc_files": 0,
+            "symbol_us": 350,
+            "n_blocks": 64,
+            "raw_bits": 1536,
+            "payload_bits": 768,
+            "chase2_p": 5,
+            "chase2_trials_per_cw": 32,
+            "raw_channel_bit_rate_bps": 2857,
+            "nominal_payload_bit_rate_bps": 1428
+          },
+          "calibration_q16": {
+            "med0_q16": -1185746,
+            "med1_q16": 287687,
+            "delta_med_q16": 1473433,
+            "noise_iqr_q16": 1884217,
+            "thresh_q16": -449029,
+            "snr_q16": 51248
+          },
+          "raw_waveform": {
+            "raw_bit_errors": 435,
+            "raw_ber_bps": 2832,
+            "codewords_with_errors": 64,
+            "codewords_1to3_errors": 5,
+            "codewords_4_errors": 8,
+            "codewords_5plus_errors": 51,
+            "total_elapsed_ns": 548779328
+          },
+          "hard_decision_golay": {
+            "post_fec_bit_errors": 236,
+            "post_fec_ber_bps": 3072,
+            "codewords_recovered": 6,
+            "codewords_uncorrectable_4err_flagged": 28,
+            "codeword_recovery_bps": 937,
+            "effective_error_free_bit_rate_bps": 133,
+            "decode_ns": 3453
+          },
+          "soft_llr_chase2_golay": {
+            "post_fec_bit_errors": 248,
+            "post_fec_ber_bps": 3229,
+            "codewords_recovered": 7,
+            "codeword_recovery_bps": 1093,
+            "effective_error_free_bit_rate_bps": 156,
+            "rescued_gt3_error_codewords": 3,
+            "rescued_4_error_codewords": 2,
+            "rescued_5plus_error_codewords": 1,
+            "decode_ns": 52016
+          },
+          "soft_vs_hard_delta": {
+            "additional_codewords_recovered": 1,
+            "ber_reduction_bps": -157,
+            "effective_bps_gain": 23
+          }
+        },
+        {
+          "contains_float": false,
+          "channel_config": {
+            "tx_cpu": 1,
+            "rx_cpu": 0,
+            "shared_ram_bytes": 0,
+            "ipc_pipes": 0,
+            "ipc_sockets": 0,
+            "ipc_files": 0,
+            "symbol_us": 250,
+            "n_blocks": 64,
+            "raw_bits": 1536,
+            "payload_bits": 768,
+            "chase2_p": 5,
+            "chase2_trials_per_cw": 32,
+            "raw_channel_bit_rate_bps": 4000,
+            "nominal_payload_bit_rate_bps": 2000
+          },
+          "calibration_q16": {
+            "med0_q16": -386799,
+            "med1_q16": 343374,
+            "delta_med_q16": 730173,
+            "noise_iqr_q16": 2809325,
+            "thresh_q16": -21712,
+            "snr_q16": 17033
+          },
+          "raw_waveform": {
+            "raw_bit_errors": 304,
+            "raw_ber_bps": 1979,
+            "codewords_with_errors": 58,
+            "codewords_1to3_errors": 33,
+            "codewords_4_errors": 7,
+            "codewords_5plus_errors": 18,
+            "total_elapsed_ns": 391987650
+          },
+          "hard_decision_golay": {
+            "post_fec_bit_errors": 124,
+            "post_fec_ber_bps": 1614,
+            "codewords_recovered": 39,
+            "codewords_uncorrectable_4err_flagged": 8,
+            "codeword_recovery_bps": 6093,
+            "effective_error_free_bit_rate_bps": 1218,
+            "decode_ns": 2971
+          },
+          "soft_llr_chase2_golay": {
+            "post_fec_bit_errors": 116,
+            "post_fec_ber_bps": 1510,
+            "codewords_recovered": 45,
+            "codeword_recovery_bps": 7031,
+            "effective_error_free_bit_rate_bps": 1406,
+            "rescued_gt3_error_codewords": 6,
+            "rescued_4_error_codewords": 6,
+            "rescued_5plus_error_codewords": 0,
+            "decode_ns": 40456
+          },
+          "soft_vs_hard_delta": {
+            "additional_codewords_recovered": 6,
+            "ber_reduction_bps": 104,
+            "effective_bps_gain": 188
+          }
+        }
+      ]
+    },
+    "challenge_3_formal_runtime_verification_bottleneck": {
+      "auditor_binary": "/tmp/stage6_frontier/stage6_3_k5_swarm/bin/dual_auditor_c99_v2",
+      "auditor_objdump_fp_ops": 0,
+      "auditor_objdump_shani_ops": 0,
+      "wal_path": "/tmp/stage7_unified_cluster/stage7_2_ecpu_compute_in_path/wal/stage7_2_cip_50k.jsonl",
+      "wal_bytes": 17148192,
+      "entries_verified": 50000,
+      "bytes_per_entry": 342,
+      "live_c11_engine_ticks_per_sec": 364994,
+      "median_internal_elapsed_us": 173685,
+      "min_internal_elapsed_us": 169520,
+      "max_internal_elapsed_us": 240871,
+      "median_entries_per_sec": 287877,
+      "peak_entries_per_sec": 294950,
+      "median_mib_per_sec_x1000": 94157,
+      "peak_mib_per_sec_x1000": 96471,
+      "median_ns_per_entry": 3473,
+      "realtime_audit_ratio_bps": 7887,
+      "peak_realtime_audit_ratio_bps": 8080,
+      "speedup_needed_for_1x_realtime_x1000": 1267,
+      "auditor_self_checks": {
+        "sha256_vectors_ok": true,
+        "istar_table_sha256_match": true,
+        "istar_rollback_self_test_ok": true,
+        "window_16step_rollbacks_verified": 3125,
+        "full_reverse_rollback_to_identity": true,
+        "mismatches": 0,
+        "status": "PASS"
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "internal_elapsed_us": 171481,
+          "wall_elapsed_us": 172506,
+          "entries_verified": 50000,
+          "entries_per_sec": 291577,
+          "mib_per_sec_x1000": 95367,
+          "status": "PASS",
+          "mismatches": 0
+        },
+        {
+          "trial": 2,
+          "internal_elapsed_us": 173685,
+          "wall_elapsed_us": 174776,
+          "entries_verified": 50000,
+          "entries_per_sec": 287877,
+          "mib_per_sec_x1000": 94157,
+          "status": "PASS",
+          "mismatches": 0
+        },
+        {
+          "trial": 3,
+          "internal_elapsed_us": 169520,
+          "wall_elapsed_us": 170617,
+          "entries_verified": 50000,
+          "entries_per_sec": 294950,
+          "mib_per_sec_x1000": 96471,
+          "status": "PASS",
+          "mismatches": 0
+        },
+        {
+          "trial": 4,
+          "internal_elapsed_us": 240871,
+          "wall_elapsed_us": 241957,
+          "entries_verified": 50000,
+          "entries_per_sec": 207579,
+          "mib_per_sec_x1000": 67894,
+          "status": "PASS",
+          "mismatches": 0
+        },
+        {
+          "trial": 5,
+          "internal_elapsed_us": 205706,
+          "wall_elapsed_us": 206940,
+          "entries_verified": 50000,
+          "entries_per_sec": 243065,
+          "mib_per_sec_x1000": 79500,
+          "status": "PASS",
+          "mismatches": 0
+        }
+      ],
+      "next_stage_innovations": [
+        "SIMD SHA-NI (_mm_sha256rnds2_epu32 / _mm_sha256msg1_epu32 / _mm_sha256msg2_epu32) inside dual_auditor_c99_v2 (currently 0 SHA-NI ops, pure scalar C99 SHA-256 on ~342 bytes/entry = 6 compression blocks/entry; SHA-NI accelerates SHA-256 ~4-5x, lifting single-core audit throughput above 500,000 entries/sec)",
+        "Lock-free SPSC streaming ring-buffer C99 co-auditor consuming binary-framed 192B SAVCE v2 frames directly from the live C11 engine (eliminating JSONL serialization/parsing overhead while retaining full 2I/I* holonomy + SHA-256 chain + 16-step rollback verification)",
+        "Merkle-windowed parallel verification across N auditor cores for offline cold-WAL audits"
+      ]
+    }
+  },
+  "audit_verdict_summary": {
+    "pinned_artifact_count": 41,
+    "contains_float": false,
+    "verdict": "STAGE8_CERTIFIED_PASS"
+  }
+}
