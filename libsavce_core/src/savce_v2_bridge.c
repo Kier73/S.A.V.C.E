@@ -36,6 +36,281 @@ static uint64_t load_u64_le(const uint8_t *src) {
            ((uint64_t)src[7] << 56U);
 }
 
+static void domain_sha256_str(const char *domain, const char *val, uint8_t out[32]) {
+    savce_sha256_ctx_t ctx;
+    uint8_t nul = 0U;
+    savce_sha256_init(&ctx);
+    savce_sha256_update(&ctx, (const uint8_t *)domain, strlen(domain));
+    savce_sha256_update(&ctx, &nul, 1U);
+    if (val != NULL) {
+        savce_sha256_update(&ctx, (const uint8_t *)val, strlen(val));
+    }
+    savce_sha256_final(&ctx, out);
+}
+
+/* =========================================================================
+ * 1. Canonical Kleene-3 <-> Virtual Layer vl.triad.K3 + conflict_h1 Bridge
+ * ========================================================================= */
+
+uint8_t savce_kleene3_to_vl_k3(uint8_t savce_k3) {
+    if (savce_k3 == (uint8_t)SAVCE_KLEENE_FALSE) {
+        return (uint8_t)SAVCE_VL_K3_FALSE;
+    }
+    if (savce_k3 == (uint8_t)SAVCE_KLEENE_TRUE) {
+        return (uint8_t)SAVCE_VL_K3_TRUE;
+    }
+    return (uint8_t)SAVCE_VL_K3_UNKNOWN;
+}
+
+uint8_t savce_vl_k3_to_kleene3(uint8_t vl_k3) {
+    if (vl_k3 == (uint8_t)SAVCE_VL_K3_FALSE) {
+        return (uint8_t)SAVCE_KLEENE_FALSE;
+    }
+    if (vl_k3 == (uint8_t)SAVCE_VL_K3_TRUE) {
+        return (uint8_t)SAVCE_KLEENE_TRUE;
+    }
+    return (uint8_t)SAVCE_KLEENE_UNKNOWN;
+}
+
+const char *savce_vl_k3_to_str(uint8_t vl_k3) {
+    if (vl_k3 == (uint8_t)SAVCE_VL_K3_FALSE) {
+        return "false";
+    }
+    if (vl_k3 == (uint8_t)SAVCE_VL_K3_TRUE) {
+        return "true";
+    }
+    return "unknown";
+}
+
+int savce_vl_k3_from_str(const char *s, uint8_t *out_vl_k3) {
+    if (s == NULL || out_vl_k3 == NULL) {
+        return -1;
+    }
+    if (strcmp(s, "false") == 0) {
+        *out_vl_k3 = (uint8_t)SAVCE_VL_K3_FALSE;
+        return 0;
+    }
+    if (strcmp(s, "unknown") == 0) {
+        *out_vl_k3 = (uint8_t)SAVCE_VL_K3_UNKNOWN;
+        return 0;
+    }
+    if (strcmp(s, "true") == 0) {
+        *out_vl_k3 = (uint8_t)SAVCE_VL_K3_TRUE;
+        return 0;
+    }
+    return -1;
+}
+
+savce_vl_evidence4_t savce_kleene3_to_vl_evidence4(uint8_t savce_k3, uint8_t conflict_h1) {
+    savce_vl_evidence4_t ev;
+    ev.reserved[0] = 0U;
+    ev.reserved[1] = 0U;
+    if (conflict_h1 != 0U) {
+        ev.vl_k3 = (uint8_t)SAVCE_VL_K3_UNKNOWN;
+        ev.conflict_h1 = 1U;
+    } else {
+        ev.vl_k3 = savce_kleene3_to_vl_k3(savce_k3);
+        ev.conflict_h1 = 0U;
+    }
+    return ev;
+}
+
+savce_vl_evidence4_t savce_vl_evidence4_from_bits(uint8_t supports, uint8_t refutes) {
+    savce_vl_evidence4_t ev;
+    uint8_t s = supports ? 1U : 0U;
+    uint8_t r = refutes ? 1U : 0U;
+    ev.reserved[0] = 0U;
+    ev.reserved[1] = 0U;
+    if (s && r) {
+        ev.vl_k3 = (uint8_t)SAVCE_VL_K3_UNKNOWN;
+        ev.conflict_h1 = 1U;
+    } else if (s) {
+        ev.vl_k3 = (uint8_t)SAVCE_VL_K3_TRUE;
+        ev.conflict_h1 = 0U;
+    } else if (r) {
+        ev.vl_k3 = (uint8_t)SAVCE_VL_K3_FALSE;
+        ev.conflict_h1 = 0U;
+    } else {
+        ev.vl_k3 = (uint8_t)SAVCE_VL_K3_UNKNOWN;
+        ev.conflict_h1 = 0U;
+    }
+    return ev;
+}
+
+int savce_vl_evidence4_to_bits(savce_vl_evidence4_t ev, uint8_t *out_supports, uint8_t *out_refutes) {
+    if (out_supports == NULL || out_refutes == NULL) {
+        return -1;
+    }
+    if (ev.conflict_h1 != 0U) {
+        if (ev.vl_k3 != (uint8_t)SAVCE_VL_K3_UNKNOWN) {
+            return -1; /* outside im(Phi): conflict must carry vl_k3=UNKNOWN */
+        }
+        *out_supports = 1U;
+        *out_refutes = 1U;
+        return 0;
+    }
+    if (ev.vl_k3 == (uint8_t)SAVCE_VL_K3_TRUE) {
+        *out_supports = 1U;
+        *out_refutes = 0U;
+        return 0;
+    }
+    if (ev.vl_k3 == (uint8_t)SAVCE_VL_K3_FALSE) {
+        *out_supports = 0U;
+        *out_refutes = 1U;
+        return 0;
+    }
+    if (ev.vl_k3 == (uint8_t)SAVCE_VL_K3_UNKNOWN) {
+        *out_supports = 0U;
+        *out_refutes = 0U;
+        return 0;
+    }
+    return -1;
+}
+
+savce_vl_evidence4_t savce_observer_return_to_vl_evidence4(
+    const savce_observer_return_t *ret,
+    uint8_t sheaf_h1_conflict
+) {
+    if (ret == NULL) {
+        return savce_kleene3_to_vl_evidence4((uint8_t)SAVCE_KLEENE_UNKNOWN, sheaf_h1_conflict);
+    }
+    return savce_kleene3_to_vl_evidence4(ret->predicate_value, sheaf_h1_conflict);
+}
+
+/* =========================================================================
+ * 2. savce_revision_pin_t <-> FileVisor RevisionPin Bridge
+ * ========================================================================= */
+
+const char *savce_pin_strength_to_str(uint8_t strength) {
+    if (strength == (uint8_t)SAVCE_PIN_STRENGTH_STRONG) {
+        return "strong";
+    }
+    if (strength == (uint8_t)SAVCE_PIN_STRENGTH_WEAK) {
+        return "weak";
+    }
+    return "unknown";
+}
+
+int savce_pin_strength_from_str(const char *s, uint8_t *out_strength) {
+    if (s == NULL || out_strength == NULL) {
+        return -1;
+    }
+    if (strcmp(s, "strong") == 0) {
+        *out_strength = (uint8_t)SAVCE_PIN_STRENGTH_STRONG;
+        return 0;
+    }
+    if (strcmp(s, "weak") == 0) {
+        *out_strength = (uint8_t)SAVCE_PIN_STRENGTH_WEAK;
+        return 0;
+    }
+    if (strcmp(s, "unknown") == 0) {
+        *out_strength = (uint8_t)SAVCE_PIN_STRENGTH_UNKNOWN;
+        return 0;
+    }
+    return -1;
+}
+
+int savce_filevisor_pin_build(
+    const char *source_id,
+    const char *revision_id,
+    uint8_t strength,
+    const char *etag,
+    uint64_t object_size_bytes,
+    uint8_t has_size,
+    uint64_t last_modified_epoch_s,
+    uint8_t has_last_modified,
+    uint64_t source_revision,
+    uint64_t high_water_epoch,
+    const uint8_t ground_digest[32],
+    const uint8_t intention_digest[32],
+    savce_filevisor_pin_bridge_t *out_bridge
+) {
+    if (source_id == NULL || revision_id == NULL || out_bridge == NULL) {
+        return -1;
+    }
+    if (strength > (uint8_t)SAVCE_PIN_STRENGTH_STRONG) {
+        return -1;
+    }
+    memset(out_bridge, 0, sizeof(*out_bridge));
+    out_bridge->savce_pin.source_revision = source_revision;
+    out_bridge->savce_pin.high_water_epoch = high_water_epoch;
+    if (etag != NULL && etag[0] != '\0') {
+        domain_sha256_str("filevisor.etag", etag, out_bridge->savce_pin.etag_hash);
+    }
+    if (ground_digest != NULL) {
+        memcpy(out_bridge->savce_pin.ground_digest, ground_digest, 32U);
+    }
+    if (intention_digest != NULL) {
+        memcpy(out_bridge->savce_pin.intention_digest, intention_digest, 32U);
+    }
+    out_bridge->object_size_bytes = has_size ? object_size_bytes : 0ULL;
+    out_bridge->last_modified_epoch_s = has_last_modified ? last_modified_epoch_s : 0ULL;
+    out_bridge->strength = strength;
+    out_bridge->has_size = has_size ? 1U : 0U;
+    out_bridge->has_last_modified = has_last_modified ? 1U : 0U;
+    domain_sha256_str("filevisor.source_id", source_id, out_bridge->source_id_sha256);
+    domain_sha256_str("filevisor.revision_id", revision_id, out_bridge->revision_id_sha256);
+    return 0;
+}
+
+int savce_filevisor_pin_is_strong_verified(const savce_filevisor_pin_bridge_t *bp) {
+    uint8_t acc = 0U;
+    uint32_t i;
+    if (bp == NULL || bp->strength != (uint8_t)SAVCE_PIN_STRENGTH_STRONG) {
+        return 0;
+    }
+    for (i = 0U; i < 32U; ++i) {
+        acc |= bp->savce_pin.etag_hash[i];
+    }
+    return (acc != 0U) ? 1 : 0;
+}
+
+int savce_filevisor_pin_matches_savce(
+    const savce_filevisor_pin_bridge_t *bp,
+    const savce_revision_pin_t *pin
+) {
+    if (bp == NULL || pin == NULL) {
+        return 0;
+    }
+    if (bp->savce_pin.source_revision != pin->source_revision ||
+        bp->savce_pin.high_water_epoch != pin->high_water_epoch) {
+        return 0;
+    }
+    if (!savce_sha256_ct_equal(bp->savce_pin.etag_hash, pin->etag_hash) ||
+        !savce_sha256_ct_equal(bp->savce_pin.ground_digest, pin->ground_digest) ||
+        !savce_sha256_ct_equal(bp->savce_pin.intention_digest, pin->intention_digest)) {
+        return 0;
+    }
+    return 1;
+}
+
+void savce_filevisor_pin_hash(const savce_filevisor_pin_bridge_t *bp, uint8_t out[32]) {
+    uint8_t wire[SAVCE_FILEVISOR_BRIDGE_BYTES];
+    uint8_t pin_digest[32];
+    savce_sha256_ctx_t ctx;
+    static const uint8_t dom[] = "savce.filevisor-pin-bridge.v1";
+    uint8_t nul = 0U;
+    if (bp == NULL || out == NULL) {
+        return;
+    }
+    memset(wire, 0, sizeof(wire));
+    savce_revision_pin_hash(&bp->savce_pin, pin_digest);
+    memcpy(wire, pin_digest, 32U);
+    store_u64_le(wire + 32U, bp->object_size_bytes);
+    store_u64_le(wire + 40U, bp->last_modified_epoch_s);
+    wire[48U] = bp->strength;
+    wire[49U] = bp->has_size;
+    wire[50U] = bp->has_last_modified;
+    memcpy(wire + 56U, bp->source_id_sha256, 32U);
+    memcpy(wire + 88U, bp->revision_id_sha256, 32U);
+
+    savce_sha256_init(&ctx);
+    savce_sha256_update(&ctx, dom, sizeof(dom) - 1U);
+    savce_sha256_update(&ctx, &nul, 1U);
+    savce_sha256_update(&ctx, wire, 120U);
+    savce_sha256_final(&ctx, out);
+}
+
 uint64_t savce_v2_etag_pin_from_revision(const savce_revision_pin_t *pin) {
     if (pin == NULL) {
         return 0ULL;

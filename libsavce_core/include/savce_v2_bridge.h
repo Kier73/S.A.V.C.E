@@ -39,6 +39,97 @@ extern "C" {
 /* Canonical wire sizes for bridge payloads */
 #define SAVCE_V2_ISTAR_WITNESS_BYTES  144U
 #define SAVCE_V2_EG2_WITNESS_BYTES    152U
+#define SAVCE_FILEVISOR_BRIDGE_BYTES  200U
+
+/* =========================================================================
+ * 1. Canonical Kleene-3 <-> Virtual Layer vl.triad.K3 + conflict_h1 Bridge
+ *    Resolves #64 Finding #1 & #4 via VL-Math OperationalLTS injection (#79):
+ *      Phi(supports, refutes) = (vl_k3, conflict_h1) in K3 x B
+ *    SAVCE native savce_kleene3_t : FALSE=0, TRUE=1,    UNKNOWN=2
+ *    Virtual Layer vl.triad.K3    : FALSE=0, UNKNOWN=1, TRUE=2
+ * ========================================================================= */
+typedef enum savce_vl_k3_e {
+    SAVCE_VL_K3_FALSE   = 0U,
+    SAVCE_VL_K3_UNKNOWN = 1U,
+    SAVCE_VL_K3_TRUE    = 2U
+} savce_vl_k3_t;
+
+typedef struct savce_vl_evidence4_s {
+    uint8_t vl_k3;        /* savce_vl_k3_t: FALSE=0, UNKNOWN=1, TRUE=2 */
+    uint8_t conflict_h1;  /* 1 iff Sheaf H^1 > 0 / (supports=1, refutes=1) */
+    uint8_t reserved[2];
+} savce_vl_evidence4_t;
+
+_Static_assert(sizeof(savce_vl_evidence4_t) == 4U,
+               "savce_vl_evidence4_t must be 4 bytes");
+
+/* Explicit fail-closed enum remappers (never pass raw uint8_t across FFI!) */
+uint8_t savce_kleene3_to_vl_k3(uint8_t savce_k3);
+uint8_t savce_vl_k3_to_kleene3(uint8_t vl_k3);
+
+/* Canonical wire strings ("false" | "unknown" | "true") */
+const char *savce_vl_k3_to_str(uint8_t vl_k3);
+int savce_vl_k3_from_str(const char *s, uint8_t *out_vl_k3);
+
+/* 4-valued OperationalLTS bijection: B^2 <-> im(Phi) subset of K3 x B */
+savce_vl_evidence4_t savce_kleene3_to_vl_evidence4(uint8_t savce_k3, uint8_t conflict_h1);
+savce_vl_evidence4_t savce_vl_evidence4_from_bits(uint8_t supports, uint8_t refutes);
+int savce_vl_evidence4_to_bits(savce_vl_evidence4_t ev, uint8_t *out_supports, uint8_t *out_refutes);
+savce_vl_evidence4_t savce_observer_return_to_vl_evidence4(
+    const savce_observer_return_t *ret,
+    uint8_t sheaf_h1_conflict
+);
+
+/* =========================================================================
+ * 2. savce_revision_pin_t <-> FileVisor RevisionPin Bridge
+ *    Resolves #64 Finding #5 while keeping savce_revision_pin_t 112 B intact.
+ * ========================================================================= */
+typedef enum savce_pin_strength_e {
+    SAVCE_PIN_STRENGTH_UNKNOWN = 0U,
+    SAVCE_PIN_STRENGTH_WEAK    = 1U,
+    SAVCE_PIN_STRENGTH_STRONG  = 2U
+} savce_pin_strength_t;
+
+typedef struct savce_filevisor_pin_bridge_s {
+    savce_revision_pin_t savce_pin;             /* 112 B canonical SAVCE pin */
+    uint64_t             object_size_bytes;     /* FileVisor size (0 if !has_size) */
+    uint64_t             last_modified_epoch_s; /* FileVisor UTC seconds (0 if !has_last_modified) */
+    uint8_t              strength;              /* savce_pin_strength_t */
+    uint8_t              has_size;              /* 0 or 1 */
+    uint8_t              has_last_modified;     /* 0 or 1 */
+    uint8_t              reserved[5];
+    uint8_t              source_id_sha256[32];  /* SHA-256("filevisor.source_id\0" || source_id) */
+    uint8_t              revision_id_sha256[32];/* SHA-256("filevisor.revision_id\0" || revision_id) */
+} savce_filevisor_pin_bridge_t;
+
+_Static_assert(sizeof(savce_filevisor_pin_bridge_t) == SAVCE_FILEVISOR_BRIDGE_BYTES,
+               "savce_filevisor_pin_bridge_t must be 200 bytes");
+
+const char *savce_pin_strength_to_str(uint8_t strength);
+int savce_pin_strength_from_str(const char *s, uint8_t *out_strength);
+
+int savce_filevisor_pin_build(
+    const char *source_id,
+    const char *revision_id,
+    uint8_t strength,
+    const char *etag,
+    uint64_t object_size_bytes,
+    uint8_t has_size,
+    uint64_t last_modified_epoch_s,
+    uint8_t has_last_modified,
+    uint64_t source_revision,
+    uint64_t high_water_epoch,
+    const uint8_t ground_digest[32],
+    const uint8_t intention_digest[32],
+    savce_filevisor_pin_bridge_t *out_bridge
+);
+
+int savce_filevisor_pin_is_strong_verified(const savce_filevisor_pin_bridge_t *bp);
+int savce_filevisor_pin_matches_savce(
+    const savce_filevisor_pin_bridge_t *bp,
+    const savce_revision_pin_t *pin
+);
+void savce_filevisor_pin_hash(const savce_filevisor_pin_bridge_t *bp, uint8_t out[32]);
 
 /*
  * Derive the 64-bit little-endian vIPC etag_pin directly from a GroundABI

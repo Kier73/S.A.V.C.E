@@ -35,6 +35,7 @@ class TestSAVCEConformance(unittest.TestCase):
             "libsavce_core/src/savce_wal_v2.c",
             "libsavce_core/include/savce_v2_bridge.h",
             "libsavce_core/src/savce_v2_bridge.c",
+            "libsavce_core/ABI_BRIDGE_CONTRACT.md",
             "libsavce_core/src/eg2_runtime.c",
             "libsavce_core/src/vipc_transport.c",
             "libsavce_core/src/vlk_compactor.c",

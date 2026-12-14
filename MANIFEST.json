@@ -1,6 +1,6 @@
 {
   "contains_float": false,
-  "file_count": 351,
+  "file_count": 352,
   "files": [
     {
       "bytes": 155,
@@ -1578,6 +1578,11 @@
       "sha256": "8f1fb810d64d5e232514ff332924cce04b2f03e99206225f45fec71161105bc9"
     },
     {
+      "bytes": 3646,
+      "path": "libsavce_core/ABI_BRIDGE_CONTRACT.md",
+      "sha256": "6766cfd5d6d5fed53ff68fd738eeb0537b5690fe70acf408f089f987b2d34888"
+    },
+    {
       "bytes": 6589,
       "path": "libsavce_core/Makefile",
       "sha256": "9a77802007cbb4af0c48bd8351de788e741bdbdad273399cbddfdcf21ad73635"
@@ -1603,9 +1608,9 @@
       "sha256": "583f11cfb3a7465611adc7f279f4900f8acbbcfcde88d4dced4df8308bbeea01"
     },
     {
-      "bytes": 3538,
+      "bytes": 7673,
       "path": "libsavce_core/include/savce_v2_bridge.h",
-      "sha256": "a2c1dd2db24fd85c3c29dffecc1d63ada44fee2bbdd6eaaa8ee524baf834a5e6"
+      "sha256": "4b56dcdcbd484f08c63452785a8232a97904748c0a77686a3d1e5bfaed8c0e2b"
     },
     {
       "bytes": 5735,
@@ -1663,9 +1668,9 @@
       "sha256": "4df80880cde12e68a7e000bb2379ca6dd0c292580659e325be37b7b08a761d78"
     },
     {
-      "bytes": 6195,
+      "bytes": 14961,
       "path": "libsavce_core/src/savce_v2_bridge.c",
-      "sha256": "6175dc383dd78ac5fc85d429f860bf067192ecf768ccc34e5c97e917cf70489f"
+      "sha256": "a1920c49491419660182682f41f10ad47f8a9691dfe08998bb9f4e02e11fd480"
     },
     {
       "bytes": 21547,
@@ -1703,9 +1708,9 @@
       "sha256": "77040796752e93719837da4ed1b31dff089834333e265b671c137517fbabbbee"
     },
     {
-      "bytes": 6354,
+      "bytes": 11339,
       "path": "libsavce_core/tests/test_v2_bridge.c",
-      "sha256": "caeeb206dead858f5c05f5e14235bc6ebf2d85d50c4eeba4907ee1701b3cc34d"
+      "sha256": "62f3c0ac301334689b64a48199ea58eb925d5a767de6d74dab7bf603e777e7ca"
     },
     {
       "bytes": 15309,
@@ -1743,9 +1748,9 @@
       "sha256": "c34396439dca5054a03a0c0b5ab91e8cc986bfe5e7a670b9c64a739a17d4d637"
     },
     {
-      "bytes": 3064,
+      "bytes": 3116,
       "path": "tests/test_savce_conformance.py",
-      "sha256": "6ebd6a08dbaa2eceefbdf9281cc240f50cae3fc561b61d36570cb836f4c94648"
+      "sha256": "68439f86eadfb80afb9815dd4a750366ecb5d6705f440c86e0f673141789d911"
     },
     {
       "bytes": 4042,
@@ -1758,9 +1763,9 @@
       "sha256": "aad6f9fe0c51e3468bffc2c06fa41c26409d4c67aacf8ef4e6174f31bd390dd9"
     }
   ],
-  "manifest_sha256": "65194f2df244b6a6f771b12da1dbc5ef231e0a2255f9fa2e4d2f741907b3e65b",
+  "manifest_sha256": "e8b39056d0cb2f3e79490d5b71bb069f9299f71804508c5cc05d2275703181d1",
   "max_file_bytes": 6758414,
   "repo": "Kier73/S.A.V.C.E",
   "schema": "vld.repo-manifest.v1",
-  "total_bytes": 38907140
+  "total_bytes": 38928724
 }

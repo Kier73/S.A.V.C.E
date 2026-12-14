@@ -144,6 +144,99 @@ int main(void) {
     }
     unlink(wal_path);
 
-    printf("[V2 BRIDGE PASS] eg2_runtime + vipc_transport + vlk_compactor + istar_holonomy unified over SAV7 WAL + GroundABI (2/2 records verified).\n");
+    /* 6. Phase 3B (#64 #1/#4 + #79): Kleene-3 <-> vl.triad.K3 + conflict_h1 bijection */
+    if (savce_kleene3_to_vl_k3(SAVCE_KLEENE_FALSE) != SAVCE_VL_K3_FALSE ||
+        savce_kleene3_to_vl_k3(SAVCE_KLEENE_TRUE) != SAVCE_VL_K3_TRUE ||
+        savce_kleene3_to_vl_k3(SAVCE_KLEENE_UNKNOWN) != SAVCE_VL_K3_UNKNOWN ||
+        savce_kleene3_to_vl_k3(99U) != SAVCE_VL_K3_UNKNOWN) {
+        fprintf(stderr, "FAIL: savce_kleene3_to_vl_k3 mapping\n");
+        return 1;
+    }
+    if (savce_vl_k3_to_kleene3(SAVCE_VL_K3_FALSE) != SAVCE_KLEENE_FALSE ||
+        savce_vl_k3_to_kleene3(SAVCE_VL_K3_UNKNOWN) != SAVCE_KLEENE_UNKNOWN ||
+        savce_vl_k3_to_kleene3(SAVCE_VL_K3_TRUE) != SAVCE_KLEENE_TRUE) {
+        fprintf(stderr, "FAIL: savce_vl_k3_to_kleene3 inverse\n");
+        return 1;
+    }
+    uint8_t parsed_k3 = 255U;
+    if (strcmp(savce_vl_k3_to_str(SAVCE_VL_K3_TRUE), "true") != 0 ||
+        savce_vl_k3_from_str("true", &parsed_k3) != 0 || parsed_k3 != SAVCE_VL_K3_TRUE ||
+        savce_vl_k3_from_str("unknown", &parsed_k3) != 0 || parsed_k3 != SAVCE_VL_K3_UNKNOWN ||
+        savce_vl_k3_from_str("false", &parsed_k3) != 0 || parsed_k3 != SAVCE_VL_K3_FALSE ||
+        savce_vl_k3_from_str("bogus", &parsed_k3) == 0) {
+        fprintf(stderr, "FAIL: savce_vl_k3 string roundtrip\n");
+        return 1;
+    }
+    /* Exhaustive 4-valued B^2 injectivity check (OperationalLTS.toKleene3WithConflict_injective) */
+    for (uint8_t s = 0U; s <= 1U; ++s) {
+        for (uint8_t r = 0U; r <= 1U; ++r) {
+            savce_vl_evidence4_t ev = savce_vl_evidence4_from_bits(s, r);
+            uint8_t s_out = 9U, r_out = 9U;
+            if (savce_vl_evidence4_to_bits(ev, &s_out, &r_out) != 0 || s_out != s || r_out != r) {
+                fprintf(stderr, "FAIL: evidence4 roundtrip for (%u,%u)\n", (unsigned)s, (unsigned)r);
+                return 1;
+            }
+        }
+    }
+    /* Observer return with Sheaf H^1 conflict must force vl_k3=UNKNOWN, conflict_h1=1 */
+    savce_vl_evidence4_t ev_ok = savce_observer_return_to_vl_evidence4(&obs_ret, 0U);
+    savce_vl_evidence4_t ev_conf = savce_observer_return_to_vl_evidence4(&obs_ret, 1U);
+    if (ev_ok.vl_k3 != SAVCE_VL_K3_TRUE || ev_ok.conflict_h1 != 0U ||
+        ev_conf.vl_k3 != SAVCE_VL_K3_UNKNOWN || ev_conf.conflict_h1 != 1U) {
+        fprintf(stderr, "FAIL: observer_return_to_vl_evidence4 conflict handling\n");
+        return 1;
+    }
+    /* Reject invalid pair outside im(Phi): (TRUE, conflict_h1=1) */
+    savce_vl_evidence4_t bad_ev = { (uint8_t)SAVCE_VL_K3_TRUE, 1U, { 0U, 0U } };
+    uint8_t bs = 0U, br = 0U;
+    if (savce_vl_evidence4_to_bits(bad_ev, &bs, &br) == 0) {
+        fprintf(stderr, "FAIL: accepted invalid (TRUE, conflict_h1=1)\n");
+        return 1;
+    }
+
+    /* 7. Phase 3B (#64 #5): savce_revision_pin_t <-> FileVisor RevisionPin bridge */
+    uint8_t parsed_str = 255U;
+    if (strcmp(savce_pin_strength_to_str(SAVCE_PIN_STRENGTH_STRONG), "strong") != 0 ||
+        savce_pin_strength_from_str("strong", &parsed_str) != 0 || parsed_str != SAVCE_PIN_STRENGTH_STRONG ||
+        savce_pin_strength_from_str("weak", &parsed_str) != 0 || parsed_str != SAVCE_PIN_STRENGTH_WEAK ||
+        savce_pin_strength_from_str("unknown", &parsed_str) != 0 || parsed_str != SAVCE_PIN_STRENGTH_UNKNOWN ||
+        savce_pin_strength_from_str("invalid", &parsed_str) == 0) {
+        fprintf(stderr, "FAIL: savce_pin_strength string roundtrip\n");
+        return 1;
+    }
+    savce_filevisor_pin_bridge_t fv_strong, fv_weak;
+    if (savce_filevisor_pin_build(
+            "https://example.org/model.eg2ext", "rev-46",
+            SAVCE_PIN_STRENGTH_STRONG, "\"etag-strong-46\"",
+            1073741824ULL, 1U, 1797206400ULL, 1U,
+            pin.source_revision, pin.high_water_epoch,
+            pin.ground_digest, pin.intention_digest, &fv_strong) != 0) {
+        fprintf(stderr, "FAIL: savce_filevisor_pin_build strong\n");
+        return 1;
+    }
+    if (savce_filevisor_pin_is_strong_verified(&fv_strong) != 1 ||
+        savce_filevisor_pin_matches_savce(&fv_strong, &fv_strong.savce_pin) != 1) {
+        fprintf(stderr, "FAIL: strong FileVisor pin verification\n");
+        return 1;
+    }
+    if (savce_filevisor_pin_build(
+            "https://example.org/model.eg2ext", "rev-46",
+            SAVCE_PIN_STRENGTH_WEAK, "W/\"etag-weak-46\"",
+            0ULL, 0U, 0ULL, 0U,
+            pin.source_revision, pin.high_water_epoch,
+            pin.ground_digest, pin.intention_digest, &fv_weak) != 0 ||
+        savce_filevisor_pin_is_strong_verified(&fv_weak) != 0) {
+        fprintf(stderr, "FAIL: weak FileVisor pin must not pass strong verification\n");
+        return 1;
+    }
+    uint8_t h_strong[32], h_weak[32];
+    savce_filevisor_pin_hash(&fv_strong, h_strong);
+    savce_filevisor_pin_hash(&fv_weak, h_weak);
+    if (savce_sha256_ct_equal(h_strong, h_weak) != 0) {
+        fprintf(stderr, "FAIL: distinct FileVisor pins produced identical hash\n");
+        return 1;
+    }
+
+    printf("[V2 BRIDGE PASS] eg2_runtime + vipc_transport + vlk_compactor + istar_holonomy + K3/Evidence4 + FileVisor RevisionPin unified over SAV7 WAL + GroundABI (2/2 records verified).\n");
     return 0;
 }
