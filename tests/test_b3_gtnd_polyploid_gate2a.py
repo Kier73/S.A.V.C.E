@@ -129,3 +129,25 @@ def test_mt1_skill_cartridge_compose_conflict_refusal_and_clean_revocation() -> 
     r5 = engine.admit_task_overlay("legal_compliance", w_med)
     assert r5["admitted"] is True
     assert r5["slot_id"] == 4
+
+
+def test_mt1_regression_int32_min_revoke_and_small_opposing_deltas_conflict() -> None:
+    """Regression: INT32_MIN delta revocation must not crash struct.pack, and small opposing
+    deltas (< 256 in Q16.16) must NOT underflow cosine_ppm_q16 to 0."""
+    # 1. INT32_MIN delta admission + clean revocation without struct.error
+    eng_min = GTNDPolyploidGate2A([0, 0, 0, 0])
+    r_min = eng_min.admit_task_overlay("min_i32_cartridge", [-(1 << 31), 0, 0, 0])
+    assert r_min["admitted"] is True
+    rev_min = eng_min.revoke_task_overlay("min_i32_cartridge")
+    assert rev_min["revoked"] is True
+    assert rev_min["wal_record_bytes"] == SAV7_WAL_RECORD_BYTES
+    assert rev_min["base_intact"] is True
+
+    # 2. Small directly opposing deltas (+200 vs -200) MUST trigger H^1 composition conflict
+    eng_small = GTNDPolyploidGate2A([0, 0, 0, 0])
+    eng_small.admit_task_overlay("pos_small", [200, 0, 0, 0])
+    eng_small.admit_task_overlay("neg_small", [-200, 0, 0, 0])
+    comp = eng_small.compose_overlays(["pos_small", "neg_small"], max_h1_ppm=50_000)
+    assert comp["composed"] is False
+    assert comp["reason"] == "SHEAF_H1_COMPOSITION_CONFLICT"
+    assert comp["sheaf_h1_ppm"] == 1_000_000

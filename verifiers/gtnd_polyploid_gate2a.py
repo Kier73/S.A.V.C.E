@@ -136,7 +136,14 @@ class GTNDPolyploidGate2A:
         """Admit a new task as an immutable `.gtnd` 2I-sheaf polyploid overlay without mutating base."""
         if len(target_weights_q16) != len(self._base):
             raise ValueError("target_weights_q16 length must match base_weights_q16")
-        if contradiction_ppm < 0 or max_h1_ppm < 0:
+        if (
+            isinstance(contradiction_ppm, bool)
+            or not isinstance(contradiction_ppm, int)
+            or contradiction_ppm < 0
+            or isinstance(max_h1_ppm, bool)
+            or not isinstance(max_h1_ppm, int)
+            or max_h1_ppm < 0
+        ):
             raise ValueError("contradiction_ppm and max_h1_ppm must be non-negative integers")
         if task_name in self._slots:
             raise ValueError(f"Duplicate task slot {task_name!r}")
@@ -171,9 +178,9 @@ class GTNDPolyploidGate2A:
             }
 
         slot_id = self._next_slot_id
-        # Non-identity 2I generator derived deterministically from (slot_id, task_name)
+        # Non-central 2I generator in [2..119] (excludes center Z(2I) = {0, 1})
         h_name = hashlib.sha256(f"gtnd.2i.slot:{slot_id}:{task_name}".encode("utf-8")).digest()
-        gen_2i = (int.from_bytes(h_name[:2], "little") % 119) + 1
+        gen_2i = (int.from_bytes(h_name[:2], "little") % 118) + 2
         new_hol = self._alu.mul(self._holonomy_acc, gen_2i)
         if new_hol >= 120:
             return {
@@ -264,8 +271,8 @@ class GTNDPolyploidGate2A:
         """
         if not task_names:
             raise ValueError("task_names must be non-empty")
-        if max_h1_ppm < 0:
-            raise ValueError("max_h1_ppm must be non-negative")
+        if isinstance(max_h1_ppm, bool) or not isinstance(max_h1_ppm, int) or max_h1_ppm < 0:
+            raise ValueError("max_h1_ppm must be a non-negative integer")
         seen: set[str] = set()
         slots: List[PolyploidOverlaySlot] = []
         for name in task_names:
@@ -296,6 +303,13 @@ class GTNDPolyploidGate2A:
         composed_hol = 0
         for s in slots:
             composed_hol = self._alu.mul(composed_hol, s.holonomy_elem_2i)
+        if composed_hol >= 120:
+            return {
+                "composed": False,
+                "contains_float": False,
+                "reason": "ISTAR_2I_TRAP_REFUSED",
+                "task_names": list(task_names),
+            }
         for idx, base_v in enumerate(self._base):
             val = base_v + sum(s.delta_q16[idx] for s in slots)
             if val < _I32_MIN or val > _I32_MAX:
@@ -339,8 +353,14 @@ class GTNDPolyploidGate2A:
         ).digest()
         new_dg = _sha256_bytes(prev_dg + revoke_tag)
 
+        _I32_MIN, _I32_MAX = -(1 << 31), (1 << 31) - 1
         wal_deltas = [
-            (idx % 16, slot.slot_id % 16, -slot.delta_q16[idx], 0)
+            (
+                idx % 16,
+                slot.slot_id % 16,
+                max(_I32_MIN, min(_I32_MAX, -slot.delta_q16[idx])),
+                0,
+            )
             for idx in range(min(4, len(slot.delta_q16)))
         ]
         wal_rec = _pack_sav7_wal_record(
@@ -360,7 +380,7 @@ class GTNDPolyploidGate2A:
             h_name = hashlib.sha256(
                 f"gtnd.2i.slot:{self._slots[remaining_name].slot_id}:{remaining_name}".encode("utf-8")
             ).digest()
-            gen_2i = (int.from_bytes(h_name[:2], "little") % 119) + 1
+            gen_2i = (int.from_bytes(h_name[:2], "little") % 118) + 2
             acc = self._alu.mul(acc, gen_2i)
         self._holonomy_acc = acc
 
