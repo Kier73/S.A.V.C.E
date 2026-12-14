@@ -161,8 +161,13 @@ int main(void) {
     uint8_t parsed_k3 = 255U;
     if (strcmp(savce_vl_k3_to_str(SAVCE_VL_K3_TRUE), "true") != 0 ||
         savce_vl_k3_from_str("true", &parsed_k3) != 0 || parsed_k3 != SAVCE_VL_K3_TRUE ||
+        savce_vl_k3_from_str("TRUE", &parsed_k3) != 0 || parsed_k3 != SAVCE_VL_K3_TRUE ||
         savce_vl_k3_from_str("unknown", &parsed_k3) != 0 || parsed_k3 != SAVCE_VL_K3_UNKNOWN ||
+        savce_vl_k3_from_str("UNKNOWN", &parsed_k3) != 0 || parsed_k3 != SAVCE_VL_K3_UNKNOWN ||
+        savce_vl_k3_from_str("indeterminate", &parsed_k3) != 0 || parsed_k3 != SAVCE_VL_K3_UNKNOWN ||
+        savce_vl_k3_from_str("INDETERMINATE", &parsed_k3) != 0 || parsed_k3 != SAVCE_VL_K3_UNKNOWN ||
         savce_vl_k3_from_str("false", &parsed_k3) != 0 || parsed_k3 != SAVCE_VL_K3_FALSE ||
+        savce_vl_k3_from_str("FALSE", &parsed_k3) != 0 || parsed_k3 != SAVCE_VL_K3_FALSE ||
         savce_vl_k3_from_str("bogus", &parsed_k3) == 0) {
         fprintf(stderr, "FAIL: savce_vl_k3 string roundtrip\n");
         return 1;

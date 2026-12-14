@@ -82,19 +82,34 @@ const char *savce_vl_k3_to_str(uint8_t vl_k3) {
     return "unknown";
 }
 
+static int ascii_eq_ci(const char *a, const char *b) {
+    while (*a != '\0' && *b != '\0') {
+        unsigned char ca = (unsigned char)*a;
+        unsigned char cb = (unsigned char)*b;
+        if (ca >= 'A' && ca <= 'Z') ca = (unsigned char)(ca + ('a' - 'A'));
+        if (cb >= 'A' && cb <= 'Z') cb = (unsigned char)(cb + ('a' - 'A'));
+        if (ca != cb) {
+            return 0;
+        }
+        ++a;
+        ++b;
+    }
+    return (*a == '\0' && *b == '\0') ? 1 : 0;
+}
+
 int savce_vl_k3_from_str(const char *s, uint8_t *out_vl_k3) {
     if (s == NULL || out_vl_k3 == NULL) {
         return -1;
     }
-    if (strcmp(s, "false") == 0) {
+    if (ascii_eq_ci(s, "false")) {
         *out_vl_k3 = (uint8_t)SAVCE_VL_K3_FALSE;
         return 0;
     }
-    if (strcmp(s, "unknown") == 0) {
+    if (ascii_eq_ci(s, "unknown") || ascii_eq_ci(s, "indeterminate")) {
         *out_vl_k3 = (uint8_t)SAVCE_VL_K3_UNKNOWN;
         return 0;
     }
-    if (strcmp(s, "true") == 0) {
+    if (ascii_eq_ci(s, "true")) {
         *out_vl_k3 = (uint8_t)SAVCE_VL_K3_TRUE;
         return 0;
     }
