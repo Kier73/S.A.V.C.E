@@ -108,6 +108,7 @@ class GTNDPolyploidGate2A:
         self._alu = IStarALU()
         self._slots: Dict[str, PolyploidOverlaySlot] = {}
         self._slot_order: List[str] = []
+        self._next_slot_id: int = 0
         self._wal_records: List[bytes] = []
         self._state_digest: bytes = bytes.fromhex(self._base_sha256)
         self._holonomy_acc: int = 0  # identity in 2I
@@ -169,7 +170,7 @@ class GTNDPolyploidGate2A:
                 "task_name": task_name,
             }
 
-        slot_id = len(self._slots)
+        slot_id = self._next_slot_id
         # Non-identity 2I generator derived deterministically from (slot_id, task_name)
         h_name = hashlib.sha256(f"gtnd.2i.slot:{slot_id}:{task_name}".encode("utf-8")).digest()
         gen_2i = (int.from_bytes(h_name[:2], "little") % 119) + 1
@@ -218,6 +219,7 @@ class GTNDPolyploidGate2A:
         )
         self._slots[task_name] = slot
         self._slot_order.append(task_name)
+        self._next_slot_id += 1
         self._wal_records.append(wal_rec)
         self._state_digest = new_dg
         self._holonomy_acc = new_hol
@@ -241,6 +243,138 @@ class GTNDPolyploidGate2A:
             return self._base
         slot = self._slots[task_name]
         return tuple(b + d for b, d in zip(self._base, slot.delta_q16))
+
+    def verify_base_binding(self, expected_base_sha256: str) -> bool:
+        """Verify cryptographically that the frozen base `.gtn` digest matches `expected_base_sha256`."""
+        current_sha = hashlib.sha256(
+            struct.pack("<" + str(len(self._base)) + "i", *self._base)
+        ).hexdigest()
+        return current_sha == self._base_sha256 and current_sha == expected_base_sha256
+
+    def compose_overlays(
+        self,
+        task_names: Sequence[str],
+        *,
+        max_h1_ppm: int = 50000,
+    ) -> Dict[str, Any]:
+        """Compose multiple mounted `.gtnd` Skill Cartridges via 2I-sheaf superposition.
+
+        Verifies pairwise sheaf H^1 == 0 (within `max_h1_ppm`) across all requested cartridges
+        at mount/composition time; fails closed if any pair has conflicting deltas.
+        """
+        if not task_names:
+            raise ValueError("task_names must be non-empty")
+        if max_h1_ppm < 0:
+            raise ValueError("max_h1_ppm must be non-negative")
+        seen: set[str] = set()
+        slots: List[PolyploidOverlaySlot] = []
+        for name in task_names:
+            if name in seen:
+                raise ValueError(f"Duplicate task_name in composition: {name!r}")
+            if name not in self._slots:
+                raise KeyError(f"Task cartridge {name!r} is not mounted")
+            seen.add(name)
+            slots.append(self._slots[name])
+
+        # Check pairwise H^1 obstruction across all requested cartridges
+        sheaf = check_sheaf_h1_obstruction(
+            [{"delta_vec": list(s.delta_q16), "contradiction_ppm": 0} for s in slots],
+            max_overlap_ppm=max_h1_ppm,
+        )
+        if not sheaf["admitted"]:
+            return {
+                "composed": False,
+                "contains_float": False,
+                "reason": "SHEAF_H1_COMPOSITION_CONFLICT",
+                "sheaf_h1_ppm": sheaf["sheaf_h1_ppm"],
+                "task_names": list(task_names),
+            }
+
+        # Compose deltas on top of immutable base with int32 bounds check
+        _I32_MIN, _I32_MAX = -(1 << 31), (1 << 31) - 1
+        composed_weights: List[int] = []
+        composed_hol = 0
+        for s in slots:
+            composed_hol = self._alu.mul(composed_hol, s.holonomy_elem_2i)
+        for idx, base_v in enumerate(self._base):
+            val = base_v + sum(s.delta_q16[idx] for s in slots)
+            if val < _I32_MIN or val > _I32_MAX:
+                return {
+                    "composed": False,
+                    "contains_float": False,
+                    "reason": "INT32_COMPOSITION_OVERFLOW",
+                    "task_names": list(task_names),
+                }
+            composed_weights.append(val)
+
+        return {
+            "base_sha256": self._base_sha256,
+            "composed": True,
+            "composed_holonomy_2i": composed_hol,
+            "composed_weights_q16": tuple(composed_weights),
+            "contains_float": False,
+            "sheaf_h1_ppm": sheaf["sheaf_h1_ppm"],
+            "task_names": list(task_names),
+        }
+
+    def revoke_task_overlay(self, task_name: str) -> Dict[str, Any]:
+        """Cleanly revoke a mounted `.gtnd` Skill Cartridge without touching the base `.gtn` model.
+
+        Emits a 168-byte SAV7 WAL64 revocation record (flags = 0xC000 | slot_id) and guarantees
+        bit-exact preservation of the base model and all remaining mounted cartridges.
+        """
+        if task_name not in self._slots:
+            return {
+                "contains_float": False,
+                "reason": "CARTRIDGE_NOT_MOUNTED",
+                "revoked": False,
+                "task_name": task_name,
+            }
+        slot = self._slots.pop(task_name)
+        self._slot_order.remove(task_name)
+
+        prev_dg = self._state_digest
+        revoke_tag = hashlib.sha256(
+            f"gtnd.revoke:{slot.slot_id}:{task_name}:{slot.gtnd_header_sha256}".encode("utf-8")
+        ).digest()
+        new_dg = _sha256_bytes(prev_dg + revoke_tag)
+
+        wal_deltas = [
+            (idx % 16, slot.slot_id % 16, -slot.delta_q16[idx], 0)
+            for idx in range(min(4, len(slot.delta_q16)))
+        ]
+        wal_rec = _pack_sav7_wal_record(
+            step_index=len(self._wal_records) + 1,
+            page_id=slot.slot_id,
+            flags=0xC000 | (slot.slot_id & 0xFF),
+            deltas=wal_deltas,
+            prev_digest=prev_dg,
+            state_digest=new_dg,
+        )
+        self._wal_records.append(wal_rec)
+        self._state_digest = new_dg
+
+        # Recompute cumulative 2I holonomy over remaining mounted cartridges
+        acc = 0
+        for remaining_name in self._slot_order:
+            h_name = hashlib.sha256(
+                f"gtnd.2i.slot:{self._slots[remaining_name].slot_id}:{remaining_name}".encode("utf-8")
+            ).digest()
+            gen_2i = (int.from_bytes(h_name[:2], "little") % 119) + 1
+            acc = self._alu.mul(acc, gen_2i)
+        self._holonomy_acc = acc
+
+        return {
+            "active_slots": len(self._slots),
+            "base_intact": self.verify_base_binding(self._base_sha256),
+            "base_sha256": self._base_sha256,
+            "contains_float": False,
+            "revoked": True,
+            "revoked_slot_id": slot.slot_id,
+            "state_digest": new_dg.hex(),
+            "task_name": task_name,
+            "wal_record_bytes": len(wal_rec),
+        }
 
     def predict_sign_accuracy_ppm(
         self,
