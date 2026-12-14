@@ -30,3 +30,21 @@ jobs:
               -o /tmp/dual_auditor_v5
           readelf -d /tmp/dual_auditor_v5 | grep -v libm
           ! objdump -d /tmp/dual_auditor_v5 | grep -E "mov[as]?[pd]|add[ps]d|sub[ps]d|mul[ps]d|div[ps]d"
+      - name: Compile & run zero-float SAVCE v2 4-library unified bridge
+        run: |
+          gcc -O3 -std=c11 -Wall -Wextra -Werror \
+              -mno-sse -mno-sse2 -mno-mmx -mno-80387 \
+              -Ilibsavce_core/include \
+              libsavce_core/src/savce_sha256_portable.c \
+              libsavce_core/src/savce_ground_abi.c \
+              libsavce_core/src/savce_wal_v2.c \
+              libsavce_core/src/eg2_runtime.c \
+              libsavce_core/src/vipc_transport.c \
+              libsavce_core/src/vlk_compactor.c \
+              libsavce_core/src/istar_holonomy.c \
+              libsavce_core/src/savce_v2_bridge.c \
+              libsavce_core/tests/test_v2_bridge.c \
+              -o /tmp/test_v2_bridge
+          /tmp/test_v2_bridge
+          ! readelf -d /tmp/test_v2_bridge | grep -q libm
+          ! objdump -d /tmp/test_v2_bridge | grep -E "mov[as]?[pd]|add[ps]d|sub[ps]d|mul[ps]d|div[ps]d"

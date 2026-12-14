@@ -33,6 +33,14 @@ class TestSAVCEConformance(unittest.TestCase):
             "EG2_Workspace_Swarm_SAVCE/SAVCE_Mathematics_Ledger/00_SAVCE_PIX_Pure_Mathematics_Formalization_v1.0.md",
             "libsavce_core/src/dual_auditor_v5.c",
             "libsavce_core/src/savce_wal_v2.c",
+            "libsavce_core/include/savce_v2_bridge.h",
+            "libsavce_core/src/savce_v2_bridge.c",
+            "libsavce_core/src/eg2_runtime.c",
+            "libsavce_core/src/vipc_transport.c",
+            "libsavce_core/src/vlk_compactor.c",
+            "libsavce_core/src/istar_holonomy.c",
+            "libsavce_core/rtl/istar_holonomy.v",
+            "libsavce_core/tests/test_v2_bridge.c",
         ]
         for rel in required:
             self.assertTrue((ROOT / rel).is_file(), msg=f"Missing required artifact: {rel}")

@@ -1,6 +1,6 @@
 {
   "contains_float": false,
-  "file_count": 334,
+  "file_count": 351,
   "files": [
     {
       "bytes": 155,
@@ -8,9 +8,9 @@
       "sha256": "cc91af4d7a25be5fa31fdeb76ec2e0e5ac836579b939f47a0871ccdc576e4c79"
     },
     {
-      "bytes": 1098,
+      "bytes": 2026,
       "path": ".github/workflows/ci.yml",
-      "sha256": "7b5bca41033ef1d6e1c3600b43796cfc65c146ffdff8ce14f3d9f76ce28cf338"
+      "sha256": "f187b1f8752408ec487acf5027c8768f7abd582610fab672e90ce690a1325ced"
     },
     {
       "bytes": 180,
@@ -303,6 +303,126 @@
       "sha256": "5071cc48d20ee6ff03d029308703b2cde8f4dbba89c675fe9bdc32e452ca5ea0"
     },
     {
+      "bytes": 14720,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] CROSS_SYSTEM_SYNTHESIS_TIME_COMPUTATION_MODELS.md",
+      "sha256": "6e65f0ef9276a3218f2533ee62c9ad24c965c6e45af91bab09eedcfd11530e78"
+    },
+    {
+      "bytes": 8311,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] DYNAMIC_LOCAL_GLOBALITY.md.md",
+      "sha256": "cdbae7e55f9f2aa5f96594459c356b2cb11c40b7e1249dd1c4d97afd64edb562"
+    },
+    {
+      "bytes": 35296,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] ECPU_COMPUTATIONAL_STATE_SPACE_ARCHITECTURE.md",
+      "sha256": "4fa1d50ca11d5f811e9b19ac948c5bf8840210f4e9772cefcacfb3b794f660e7"
+    },
+    {
+      "bytes": 54238,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] ECPU_SYSTEM_MATHEMATICAL_MAP.md",
+      "sha256": "47cdfb7c5234b5da134917d5b3e5e8956f062b54608ff2c58c7a3c7a67f73885"
+    },
+    {
+      "bytes": 6654,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 01 \u2014 Corner-Singularity Transfer Matrices & Cross-Harmonic Teleportation.md",
+      "sha256": "cca49666080038f02b80eafc8087a4422081fc0c21249eb126fbde4eb8a6a174"
+    },
+    {
+      "bytes": 6774,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 02 \u2014 Cyclotomic Transfer Law & PG(3,2) Hadamard H4.md",
+      "sha256": "1aa1e0fbb77cecbdbb664d1a635c805db4e3742ec01effa579aca533f43daf81"
+    },
+    {
+      "bytes": 6243,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 03 \u2014 3D Isospectral Orientable vs. Non-Orientable Polyhedra.md",
+      "sha256": "c3b011b73645dd36423aa9b72cb9f5e490aec2d30841e787044f932e3442eab1"
+    },
+    {
+      "bytes": 7102,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 04 \u2014 Universal Projective Fiber-Prism Theorem & Wave-Packet Prism.md",
+      "sha256": "62a8c2f5691312bbc381e1950f79b047cc14053f1b685ece159fa3fcc60c3d10"
+    },
+    {
+      "bytes": 8036,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 05 \u2014 Solid 3D Euclidean Isospectral Polyhedra & Recursive PG(3,2) Prism.md",
+      "sha256": "d44c6503690444edebf3de976aa132cdb616467cc7d07de1b51c9eb65b27b3d4"
+    },
+    {
+      "bytes": 6530,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 06 \u2014 3-Channel Haar Flag-Prism in PG(4, F2).md",
+      "sha256": "c7a9ce0411929faa22563be2bb1eae72ac8f7d5f542a529874aae4f93de400c6"
+    },
+    {
+      "bytes": 5554,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] PAPER_03_Async_S7_Fatigue_Attention_SAT_and_SU2_Holonomy.md",
+      "sha256": "86e939ea61fad66b3913ab5beae3766b822fefd4a22ada8acf2b968f30fc4a87"
+    },
+    {
+      "bytes": 16861,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] RCPU_Readme.md",
+      "sha256": "328c9a591d9338947ab1bdda8b73653d2f87b295ed879f4ee2d814028b19edc0"
+    },
+    {
+      "bytes": 358865,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] R_CPU_Mathematical_Foundations.pdf",
+      "sha256": "dbc40f60a99dbb829dc67b2469d4260f31cc9a1691d1955fd470a5424eb91312"
+    },
+    {
+      "bytes": 21435,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] SheafProof-VL v0.3 \u2014 Cohomological Proof-Manifold Geometry.md",
+      "sha256": "057c72595b876814a15dd1044d1a4a380622687e6fd596769c016925538bd2ec"
+    },
+    {
+      "bytes": 10621,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] V.I.P_CONTEXT_LOG (Persistent Shared Memory & Append-Only Lineage).md",
+      "sha256": "0bc973ae4fb75af19f07500977d1bff41f791b6d1c13d49f4d8a2f511e5d756d"
+    },
+    {
+      "bytes": 8040,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] VGI_VIRTUAL_LAYER.md",
+      "sha256": "5a3f0098ec305ac8e5014210cb8b418af4d74db504350bd7df3bfe24c37c4416"
+    },
+    {
+      "bytes": 9664,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] VIRTUAL_LAYER_COMPLEXITY.md",
+      "sha256": "7cad769cadc3482d4e95517dc4b59f16d67298462b14c4c6f2f67c2247ae463f"
+    },
+    {
+      "bytes": 11899,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] VIRTUAL_LAYER_WORKLOAD.md",
+      "sha256": "b345db99305116299ec0cb1f19f9c7a781bbb993e5cfaace895e1e7436a2b169"
+    },
+    {
+      "bytes": 3618,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] VL-Buildout.md",
+      "sha256": "b44e3e0c06602bfcd7f4d601229ab8e0c28a37fd0a9ca29f46ddd7aa3375877d"
+    },
+    {
+      "bytes": 21439,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] VL_Lifting_Architecture_Blueprint_20261206.md.md",
+      "sha256": "188a90b75123819b66da0d2e8355a062172a6a469aff99830c2e23b9d6ae6717"
+    },
+    {
+      "bytes": 52011,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] VOL_1_MATHEMATICAL_FOUNDATIONS.md",
+      "sha256": "1a9924b98bacb955b7924a9ec2bfe37390535633893c6b253c5cc1eee4287f19"
+    },
+    {
+      "bytes": 218153,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] VOL_4_DEVELOPMENT_ARTIFACTS_AND_VERIFICATION_MATRIX.md",
+      "sha256": "f1f72a6b6eab44186a1ca1165dab2c59ecc03cc1a6ab89817d86e2f1db8e320e"
+    },
+    {
+      "bytes": 8379,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Virtual Layer Time-State VM Generation.md",
+      "sha256": "1bc795e146e7d54a2122a896866551634aedfa01c7ee4cb067d10d08e51251c4"
+    },
+    {
+      "bytes": 43046,
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Virtual Layer Variation.md",
+      "sha256": "4fac08ba01f90d33de5d3195347f7c8dc0a1ad2e99d6287e1303e53f98f45686"
+    },
+    {
       "bytes": 27188,
       "path": "03_Corpus_Snapshots_and_Copies/[COPY] communication_sensors_and_virtual_layer_computation.md",
       "sha256": "cea081fa122155fc51ec84cdab4a1c907995c63ed92c3eab9404e0a642d382d5"
@@ -353,59 +473,9 @@
       "sha256": "2c69fb8b7908f2419b5a09f6ab18afb9868f21b4dd7537aa2795e526be0fee80"
     },
     {
-      "bytes": 14720,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] CROSS_SYSTEM_SYNTHESIS_TIME_COMPUTATION_MODELS.md",
-      "sha256": "6e65f0ef9276a3218f2533ee62c9ad24c965c6e45af91bab09eedcfd11530e78"
-    },
-    {
-      "bytes": 8311,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] DYNAMIC_LOCAL_GLOBALITY.md.md",
-      "sha256": "cdbae7e55f9f2aa5f96594459c356b2cb11c40b7e1249dd1c4d97afd64edb562"
-    },
-    {
-      "bytes": 35296,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] ECPU_COMPUTATIONAL_STATE_SPACE_ARCHITECTURE.md",
-      "sha256": "4fa1d50ca11d5f811e9b19ac948c5bf8840210f4e9772cefcacfb3b794f660e7"
-    },
-    {
-      "bytes": 54238,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] ECPU_SYSTEM_MATHEMATICAL_MAP.md",
-      "sha256": "47cdfb7c5234b5da134917d5b3e5e8956f062b54608ff2c58c7a3c7a67f73885"
-    },
-    {
       "bytes": 8880,
       "path": "03_Corpus_Snapshots_and_Copies/[COPY] holonomy_engine.py",
       "sha256": "dcb8020c5b6d20e4cc8ac097e7b69be843088512ec168ceca6a08ff8dc34bc81"
-    },
-    {
-      "bytes": 6654,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 01 \u2014 Corner-Singularity Transfer Matrices & Cross-Harmonic Teleportation.md",
-      "sha256": "cca49666080038f02b80eafc8087a4422081fc0c21249eb126fbde4eb8a6a174"
-    },
-    {
-      "bytes": 6774,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 02 \u2014 Cyclotomic Transfer Law & PG(3,2) Hadamard H4.md",
-      "sha256": "1aa1e0fbb77cecbdbb664d1a635c805db4e3742ec01effa579aca533f43daf81"
-    },
-    {
-      "bytes": 6243,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 03 \u2014 3D Isospectral Orientable vs. Non-Orientable Polyhedra.md",
-      "sha256": "c3b011b73645dd36423aa9b72cb9f5e490aec2d30841e787044f932e3442eab1"
-    },
-    {
-      "bytes": 7102,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 04 \u2014 Universal Projective Fiber-Prism Theorem & Wave-Packet Prism.md",
-      "sha256": "62a8c2f5691312bbc381e1950f79b047cc14053f1b685ece159fa3fcc60c3d10"
-    },
-    {
-      "bytes": 8036,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 05 \u2014 Solid 3D Euclidean Isospectral Polyhedra & Recursive PG(3,2) Prism.md",
-      "sha256": "d44c6503690444edebf3de976aa132cdb616467cc7d07de1b51c9eb65b27b3d4"
-    },
-    {
-      "bytes": 6530,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 06 \u2014 3-Channel Haar Flag-Prism in PG(4, F2).md",
-      "sha256": "c7a9ce0411929faa22563be2bb1eae72ac8f7d5f542a529874aae4f93de400c6"
     },
     {
       "bytes": 37781,
@@ -418,24 +488,9 @@
       "sha256": "24430a69db28863afa92761b672465387d2045a9cacfa1f3a4aca8f81e16c936"
     },
     {
-      "bytes": 5554,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] PAPER_03_Async_S7_Fatigue_Attention_SAT_and_SU2_Holonomy.md",
-      "sha256": "86e939ea61fad66b3913ab5beae3766b822fefd4a22ada8acf2b968f30fc4a87"
-    },
-    {
       "bytes": 23030,
       "path": "03_Corpus_Snapshots_and_Copies/[COPY] primal_dual_obstruction_functoriality.md",
       "sha256": "44b0146e8d118b4eb49304d818fb50dd80c37e20ceb611429d347f2265d50295"
-    },
-    {
-      "bytes": 358865,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] R_CPU_Mathematical_Foundations.pdf",
-      "sha256": "dbc40f60a99dbb829dc67b2469d4260f31cc9a1691d1955fd470a5424eb91312"
-    },
-    {
-      "bytes": 16861,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] RCPU_Readme.md",
-      "sha256": "328c9a591d9338947ab1bdda8b73653d2f87b295ed879f4ee2d814028b19edc0"
     },
     {
       "bytes": 21948,
@@ -453,31 +508,6 @@
       "sha256": "f8a2330de7c446487e31de1489a04b522079179a88dd0e29012d15978feaba26"
     },
     {
-      "bytes": 21435,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] SheafProof-VL v0.3 \u2014 Cohomological Proof-Manifold Geometry.md",
-      "sha256": "057c72595b876814a15dd1044d1a4a380622687e6fd596769c016925538bd2ec"
-    },
-    {
-      "bytes": 10621,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] V.I.P_CONTEXT_LOG (Persistent Shared Memory & Append-Only Lineage).md",
-      "sha256": "0bc973ae4fb75af19f07500977d1bff41f791b6d1c13d49f4d8a2f511e5d756d"
-    },
-    {
-      "bytes": 8040,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] VGI_VIRTUAL_LAYER.md",
-      "sha256": "5a3f0098ec305ac8e5014210cb8b418af4d74db504350bd7df3bfe24c37c4416"
-    },
-    {
-      "bytes": 8379,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Virtual Layer Time-State VM Generation.md",
-      "sha256": "1bc795e146e7d54a2122a896866551634aedfa01c7ee4cb067d10d08e51251c4"
-    },
-    {
-      "bytes": 43046,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Virtual Layer Variation.md",
-      "sha256": "4fac08ba01f90d33de5d3195347f7c8dc0a1ad2e99d6287e1303e53f98f45686"
-    },
-    {
       "bytes": 4087,
       "path": "03_Corpus_Snapshots_and_Copies/[COPY] virtual-layer-emergent-ideas-and-horizons.md",
       "sha256": "1021b1ddd1f283f169484d8603da400b615de6484d138e33ccbd78a138b8ad09"
@@ -488,39 +518,9 @@
       "sha256": "f827bd0156f56aaae2fc6b0cc0fcca7f3c7b25a412b608cbb2b4cc86f80f4fcf"
     },
     {
-      "bytes": 9664,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] VIRTUAL_LAYER_COMPLEXITY.md",
-      "sha256": "7cad769cadc3482d4e95517dc4b59f16d67298462b14c4c6f2f67c2247ae463f"
-    },
-    {
-      "bytes": 11899,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] VIRTUAL_LAYER_WORKLOAD.md",
-      "sha256": "b345db99305116299ec0cb1f19f9c7a781bbb993e5cfaace895e1e7436a2b169"
-    },
-    {
-      "bytes": 3618,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] VL-Buildout.md",
-      "sha256": "b44e3e0c06602bfcd7f4d601229ab8e0c28a37fd0a9ca29f46ddd7aa3375877d"
-    },
-    {
-      "bytes": 21439,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] VL_Lifting_Architecture_Blueprint_20261206.md.md",
-      "sha256": "188a90b75123819b66da0d2e8355a062172a6a469aff99830c2e23b9d6ae6717"
-    },
-    {
       "bytes": 22111,
       "path": "03_Corpus_Snapshots_and_Copies/[COPY] vld_sheaf.py",
       "sha256": "0198309bb5a17fda4908ca24fb2a54ed16d426ee83ed5e30a9b05dbb9765701b"
-    },
-    {
-      "bytes": 52011,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] VOL_1_MATHEMATICAL_FOUNDATIONS.md",
-      "sha256": "1a9924b98bacb955b7924a9ec2bfe37390535633893c6b253c5cc1eee4287f19"
-    },
-    {
-      "bytes": 218153,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] VOL_4_DEVELOPMENT_ARTIFACTS_AND_VERIFICATION_MATRIX.md",
-      "sha256": "f1f72a6b6eab44186a1ca1165dab2c59ecc03cc1a6ab89817d86e2f1db8e320e"
     },
     {
       "bytes": 11537,
@@ -643,21 +643,6 @@
       "sha256": "e95120ebfc09bd39c05f82503d2afb7de82ab3e81dcbe94dfb466ded2b77957b"
     },
     {
-      "bytes": 632,
-      "path": "EG2_Workspace_Swarm_SAVCE/04_apps_script_runtime/appsscript.json",
-      "sha256": "5c92efe0b004c1af8c3bebbf050a3a5c23a0c19fb6bc0b8c7df1cd320af84399"
-    },
-    {
-      "bytes": 25344,
-      "path": "EG2_Workspace_Swarm_SAVCE/04_apps_script_runtime/eg2_apps_script_runtime_bundle.tar.gz",
-      "sha256": "28efbba25c921d919240a84eea85ef6a4d464cc091d4f714fa6342ee88999879"
-    },
-    {
-      "bytes": 22517,
-      "path": "EG2_Workspace_Swarm_SAVCE/04_apps_script_runtime/eg2_apps_script_runtime_bundle_v2.tar.gz",
-      "sha256": "83d18a423f70ce9f24b574596b88095defe0b2158534479bc49f046b4f32db90"
-    },
-    {
       "bytes": 7906,
       "path": "EG2_Workspace_Swarm_SAVCE/04_apps_script_runtime/EG2_Lifter.gs.md",
       "sha256": "1a77e9dc2b8df2a8655fd8ace4854226b4d007a3dfeba400acc54c0d9785c894"
@@ -678,6 +663,21 @@
       "sha256": "7b5888bc3281d154d7f246cf85264dda39166deaa546633d98acd3b167d035a9"
     },
     {
+      "bytes": 632,
+      "path": "EG2_Workspace_Swarm_SAVCE/04_apps_script_runtime/appsscript.json",
+      "sha256": "5c92efe0b004c1af8c3bebbf050a3a5c23a0c19fb6bc0b8c7df1cd320af84399"
+    },
+    {
+      "bytes": 25344,
+      "path": "EG2_Workspace_Swarm_SAVCE/04_apps_script_runtime/eg2_apps_script_runtime_bundle.tar.gz",
+      "sha256": "28efbba25c921d919240a84eea85ef6a4d464cc091d4f714fa6342ee88999879"
+    },
+    {
+      "bytes": 22517,
+      "path": "EG2_Workspace_Swarm_SAVCE/04_apps_script_runtime/eg2_apps_script_runtime_bundle_v2.tar.gz",
+      "sha256": "83d18a423f70ce9f24b574596b88095defe0b2158534479bc49f046b4f32db90"
+    },
+    {
       "bytes": 15961,
       "path": "EG2_Workspace_Swarm_SAVCE/05_remote_computer_runtime/eg2_remote_computer_runtime.tar.gz",
       "sha256": "93351ccefbee38bdf26ee5f2286e1249b0956ebd9c39dfc3e724f9e216a2b5c8"
@@ -686,6 +686,11 @@
       "bytes": 9426,
       "path": "EG2_Workspace_Swarm_SAVCE/06_breakthrough_v2/eg2_breakthrough_v2_fairy_turbo_istar.tar.gz",
       "sha256": "8526af7fe2694476d409087c90d122b345091c7e664ddcbe3d34f85ba9ad7b63"
+    },
+    {
+      "bytes": 5344,
+      "path": "EG2_Workspace_Swarm_SAVCE/07_stage3_stage4_coupled_v3/Stage3_Stage4_Coupled_v3_Certification_Report.md",
+      "sha256": "60e741ddd9c9eb4e953cc1fa07086251d1cf12ed556f9e18235296b1a645c3a0"
     },
     {
       "bytes": 6603,
@@ -698,14 +703,14 @@
       "sha256": "815b906fedcc603726c350eb139f0f07c159a27a17318a3feadacf586f79426c"
     },
     {
-      "bytes": 5344,
-      "path": "EG2_Workspace_Swarm_SAVCE/07_stage3_stage4_coupled_v3/Stage3_Stage4_Coupled_v3_Certification_Report.md",
-      "sha256": "60e741ddd9c9eb4e953cc1fa07086251d1cf12ed556f9e18235296b1a645c3a0"
-    },
-    {
       "bytes": 906,
       "path": "EG2_Workspace_Swarm_SAVCE/07_stage3_stage4_coupled_v3/stage3_stage4_master_evidence.json",
       "sha256": "699319f1767375a9f0d5829ada6fb0b7ca53b40b442fb518c80e4a53d951dd14"
+    },
+    {
+      "bytes": 4224,
+      "path": "EG2_Workspace_Swarm_SAVCE/08_stage5_subms_ecosystem_por/Stage5_Subms_Ecosystem_PoR_Certification_Report.md",
+      "sha256": "773eed2e3c0ceab9c2b6c000b091b76306c9e77764ede983142aed893a4cc343"
     },
     {
       "bytes": 2289759,
@@ -723,9 +728,9 @@
       "sha256": "5ef3715ea90d9ef3899d3553cb9f0f688c6b4fd8c8d41e84c52d39306e98d7bb"
     },
     {
-      "bytes": 4224,
-      "path": "EG2_Workspace_Swarm_SAVCE/08_stage5_subms_ecosystem_por/Stage5_Subms_Ecosystem_PoR_Certification_Report.md",
-      "sha256": "773eed2e3c0ceab9c2b6c000b091b76306c9e77764ede983142aed893a4cc343"
+      "bytes": 5209,
+      "path": "EG2_Workspace_Swarm_SAVCE/09_stage6_frontier_production/Stage6_Frontier_Production_Certification_Report.md",
+      "sha256": "8e27baf8fbdb3ef567f3b987ce90b5f23c6371360e27991fa022e5a107ac32d7"
     },
     {
       "bytes": 13186,
@@ -738,14 +743,14 @@
       "sha256": "9534e687b2b4c78fef197892eae3cbe15278d17eefd58f23fb3a3be4fa5393dc"
     },
     {
-      "bytes": 5209,
-      "path": "EG2_Workspace_Swarm_SAVCE/09_stage6_frontier_production/Stage6_Frontier_Production_Certification_Report.md",
-      "sha256": "8e27baf8fbdb3ef567f3b987ce90b5f23c6371360e27991fa022e5a107ac32d7"
-    },
-    {
       "bytes": 1713,
       "path": "EG2_Workspace_Swarm_SAVCE/09_stage6_frontier_production/stage6_master_evidence.json",
       "sha256": "bf11e853cf0f3e93da116f9038a662e1c4c9239283745b206ea28919c58e552b"
+    },
+    {
+      "bytes": 5634,
+      "path": "EG2_Workspace_Swarm_SAVCE/10_stage7_unified_fabric/Stage7_Unified_Fabric_Certification_Report.md",
+      "sha256": "9aa71362f07a11774f1cfb586ce32aff04446e39794a6d30e5439b04c3fd6058"
     },
     {
       "bytes": 10985,
@@ -756,11 +761,6 @@
       "bytes": 1804,
       "path": "EG2_Workspace_Swarm_SAVCE/10_stage7_unified_fabric/stage7_master_evidence.json",
       "sha256": "6cc0f7fc754406365c927d151207efbfc9e8360b0a4bf8e2da90e311e6d9dfe0"
-    },
-    {
-      "bytes": 5634,
-      "path": "EG2_Workspace_Swarm_SAVCE/10_stage7_unified_fabric/Stage7_Unified_Fabric_Certification_Report.md",
-      "sha256": "9aa71362f07a11774f1cfb586ce32aff04446e39794a6d30e5439b04c3fd6058"
     },
     {
       "bytes": 157875,
@@ -793,6 +793,11 @@
       "sha256": "c600ce492949ef3d01fb85b536c5b2a1dd0cb7f0fc8fdb00c547feb5fd9a2e09"
     },
     {
+      "bytes": 5113,
+      "path": "EG2_Workspace_Swarm_SAVCE/12_stage9_frontier_and_continuity_log/Stage9_Frontier_Certification_Report.md",
+      "sha256": "78a56e590fae485884bf728a3926ba72eb6b6c0097591855dd8758786500e552"
+    },
+    {
       "bytes": 30278,
       "path": "EG2_Workspace_Swarm_SAVCE/12_stage9_frontier_and_continuity_log/savce_trajectory_ledger_v1.json",
       "sha256": "b6ff928de1f7b8ad8549328e5ac81e64dbe1b669849167b260b8d9bff7ce1531"
@@ -803,14 +808,14 @@
       "sha256": "3ffa209ac2d1f079526ba63f46769dfbf034c447542a6cdd2261b052d28cfdb7"
     },
     {
-      "bytes": 5113,
-      "path": "EG2_Workspace_Swarm_SAVCE/12_stage9_frontier_and_continuity_log/Stage9_Frontier_Certification_Report.md",
-      "sha256": "78a56e590fae485884bf728a3926ba72eb6b6c0097591855dd8758786500e552"
-    },
-    {
       "bytes": 200722,
       "path": "EG2_Workspace_Swarm_SAVCE/12_stage9_frontier_and_continuity_log/stage9_frontier_certified_bundle.tar.gz",
       "sha256": "49a38a45e06087529b215906a75c8f9104f49f496fc680c2bd54ad196e6f2f32"
+    },
+    {
+      "bytes": 5053,
+      "path": "EG2_Workspace_Swarm_SAVCE/13_stage10_verified_cognitive_node/Stage10_Verified_Cognitive_Node_Report.md",
+      "sha256": "84bcd65b2072f962d8982601cde6ecc8e23a9bb77aee42a175689c609509d358"
     },
     {
       "bytes": 291905,
@@ -823,9 +828,9 @@
       "sha256": "53e5f168539186e6227ab3dde912c1266ea78aa89e95c11a654b786a7e3ec032"
     },
     {
-      "bytes": 5053,
-      "path": "EG2_Workspace_Swarm_SAVCE/13_stage10_verified_cognitive_node/Stage10_Verified_Cognitive_Node_Report.md",
-      "sha256": "84bcd65b2072f962d8982601cde6ecc8e23a9bb77aee42a175689c609509d358"
+      "bytes": 4925,
+      "path": "EG2_Workspace_Swarm_SAVCE/14_stage11_turbo_real_lm_and_kn_chaos/Stage11_Turbo_RealLM_and_KN_Chaos_Report.md",
+      "sha256": "b46bc9215052c1210443abc0623f5a3710dc4e79eb6cbf8a3ec3d9c74d6ee1a1"
     },
     {
       "bytes": 13099,
@@ -838,9 +843,9 @@
       "sha256": "44d632d7d955ad06fa640c909fecb290178776559e159e329dd7e8f0ef356c64"
     },
     {
-      "bytes": 4925,
-      "path": "EG2_Workspace_Swarm_SAVCE/14_stage11_turbo_real_lm_and_kn_chaos/Stage11_Turbo_RealLM_and_KN_Chaos_Report.md",
-      "sha256": "b46bc9215052c1210443abc0623f5a3710dc4e79eb6cbf8a3ec3d9c74d6ee1a1"
+      "bytes": 7042,
+      "path": "EG2_Workspace_Swarm_SAVCE/15_stage12_self_hosting_bootstrap/Stage12_Self_Hosting_Bootstrap_Report.md",
+      "sha256": "bfee0701f119d784056aa4b017502f3cf0628df9f9d0e5107913fde8fdf146f2"
     },
     {
       "bytes": 320130,
@@ -853,11 +858,6 @@
       "sha256": "e3f572f7c024308962a6fceae03e5615e6a82b56f434f59aa0679496cb1a1059"
     },
     {
-      "bytes": 7042,
-      "path": "EG2_Workspace_Swarm_SAVCE/15_stage12_self_hosting_bootstrap/Stage12_Self_Hosting_Bootstrap_Report.md",
-      "sha256": "bfee0701f119d784056aa4b017502f3cf0628df9f9d0e5107913fde8fdf146f2"
-    },
-    {
       "bytes": 7734,
       "path": "EG2_Workspace_Swarm_SAVCE/16_stage13_frontier_hotswap_resonance_gsdg/ECPU_RCPU_Deep_Dynamics_Architecture_v13.md",
       "sha256": "f233abf6d789a18b4b4d8f7e6ae93b83e81fd816318e3eb7b22bef5c90b62eb7"
@@ -866,6 +866,11 @@
       "bytes": 11605,
       "path": "EG2_Workspace_Swarm_SAVCE/16_stage13_frontier_hotswap_resonance_gsdg/GSDG_Curriculum_and_Pipeline_Blueprint_v13.md",
       "sha256": "44c796fdb33367a339143709d5ff669b04bf796d0469b274dee6373eb383178d"
+    },
+    {
+      "bytes": 6696,
+      "path": "EG2_Workspace_Swarm_SAVCE/16_stage13_frontier_hotswap_resonance_gsdg/Stage13_Frontier_Report.md",
+      "sha256": "1b112179df10875e2deca3f7efcdc4512e93f0e36a60fc242d0f816f1b41ded4"
     },
     {
       "bytes": 15389,
@@ -878,11 +883,6 @@
       "sha256": "35282181ae987060648c1b0d89d6ae7c2096a8b4afdbcbe1e59fe17d74ad8f82"
     },
     {
-      "bytes": 6696,
-      "path": "EG2_Workspace_Swarm_SAVCE/16_stage13_frontier_hotswap_resonance_gsdg/Stage13_Frontier_Report.md",
-      "sha256": "1b112179df10875e2deca3f7efcdc4512e93f0e36a60fc242d0f816f1b41ded4"
-    },
-    {
       "bytes": 6622,
       "path": "EG2_Workspace_Swarm_SAVCE/17_stage14_autonomous_loop_chimera_moe/Chimera_Bifurcation_and_Seam_Obstruction_v14.md",
       "sha256": "23149948a78f5f04781b06db83f0ffa6a8c8471bbb39002cbbaf10579afa7255"
@@ -891,6 +891,11 @@
       "bytes": 6524,
       "path": "EG2_Workspace_Swarm_SAVCE/17_stage14_autonomous_loop_chimera_moe/Stage14_Autonomous_Loop_and_Ultrametric_MoE_Report.md",
       "sha256": "dac3a80ab9edf42302ea0e1944d3b08c8ea8ed1b16fcea640cf6d7e6b754d808"
+    },
+    {
+      "bytes": 8402,
+      "path": "EG2_Workspace_Swarm_SAVCE/17_stage14_autonomous_loop_chimera_moe/Ultrametric_5adic_Ternary_MoE_Findings_v14.md",
+      "sha256": "367bf696cc34624d0b75b520e6885a5d00b6bcc90ddda851794b0205d9a96a41"
     },
     {
       "bytes": 605430,
@@ -903,19 +908,9 @@
       "sha256": "3806a6d3a972a219eeb69b109702063c6463ad034e0242e3f4d3b7e0e89b9448"
     },
     {
-      "bytes": 8402,
-      "path": "EG2_Workspace_Swarm_SAVCE/17_stage14_autonomous_loop_chimera_moe/Ultrametric_5adic_Ternary_MoE_Findings_v14.md",
-      "sha256": "367bf696cc34624d0b75b520e6885a5d00b6bcc90ddda851794b0205d9a96a41"
-    },
-    {
       "bytes": 9403,
       "path": "EG2_Workspace_Swarm_SAVCE/18_stage15_ultrametric_quorum_454m_chimera/Asymmetric_Chimera_and_MultiBridge_Sheaf_v15.md",
       "sha256": "5d93c22f1ee52b2204da2f42fe1360d13231268fc79513473fa1d28cb30a1ab0"
-    },
-    {
-      "bytes": 24398,
-      "path": "EG2_Workspace_Swarm_SAVCE/18_stage15_ultrametric_quorum_454m_chimera/stage15_final_audit_certification.json",
-      "sha256": "725c57b558f7ee6067eea43fa068d502552c38a33f5d5b39c26372758519d1a8"
     },
     {
       "bytes": 6133,
@@ -923,29 +918,24 @@
       "sha256": "a85dd2b9e487f7220d550a7180e608a9c87902789608ef0a18dbf82b05cf68f0"
     },
     {
-      "bytes": 226304,
-      "path": "EG2_Workspace_Swarm_SAVCE/18_stage15_ultrametric_quorum_454m_chimera/stage15_ultrametric_quorum_certified_bundle.tar.gz",
-      "sha256": "c9d1030aa066931eeb84c457fb780eaef4ff305321ae5378a0a5b2c74af776f0"
-    },
-    {
       "bytes": 6992,
       "path": "EG2_Workspace_Swarm_SAVCE/18_stage15_ultrametric_quorum_454m_chimera/Ultrametric_400M_MultiLayer_Scaling_v15.md",
       "sha256": "cede8413d8e1b6cf610e47fe7177eb436a81336358dc8380becf4a2e3edf2350"
     },
     {
-      "bytes": 105611,
-      "path": "EG2_Workspace_Swarm_SAVCE/19_stage16_external_gateway_bpe_limits_audit/stage16_external_frontier_certified_bundle.tar.gz",
-      "sha256": "31bfa61aa20ff64559f191aed30f4b8cc5cc2b070c619f8644dcfd7c242eb579"
+      "bytes": 24398,
+      "path": "EG2_Workspace_Swarm_SAVCE/18_stage15_ultrametric_quorum_454m_chimera/stage15_final_audit_certification.json",
+      "sha256": "725c57b558f7ee6067eea43fa068d502552c38a33f5d5b39c26372758519d1a8"
+    },
+    {
+      "bytes": 226304,
+      "path": "EG2_Workspace_Swarm_SAVCE/18_stage15_ultrametric_quorum_454m_chimera/stage15_ultrametric_quorum_certified_bundle.tar.gz",
+      "sha256": "c9d1030aa066931eeb84c457fb780eaef4ff305321ae5378a0a5b2c74af776f0"
     },
     {
       "bytes": 9069,
       "path": "EG2_Workspace_Swarm_SAVCE/19_stage16_external_gateway_bpe_limits_audit/Stage16_External_Navigation_and_Limits_Audit_Report.md",
       "sha256": "75c3938931a83c21da73dc1e12d2611ecc808b12cb07906cc4b6c23fc50c2607"
-    },
-    {
-      "bytes": 21977,
-      "path": "EG2_Workspace_Swarm_SAVCE/19_stage16_external_gateway_bpe_limits_audit/stage16_final_audit_certification.json",
-      "sha256": "31a8a841319e4dd5ba01f4e32303ffcaa9135c105ddf9f81c8efb82b4b8ceec0"
     },
     {
       "bytes": 12225,
@@ -958,9 +948,14 @@
       "sha256": "1e004531f88ab7820f3c2ce2fcfa3a7290458bbd9b09a6cfda1b0a0aa512b641"
     },
     {
-      "bytes": 15938,
-      "path": "EG2_Workspace_Swarm_SAVCE/20_stage17_bpe_kvcache_tls_airlock/stage17_final_audit_certification.json",
-      "sha256": "194a3baaf577af652ee1c6e86773d37b84f69fd57b0b7b90e3407b3bac8e9c71"
+      "bytes": 105611,
+      "path": "EG2_Workspace_Swarm_SAVCE/19_stage16_external_gateway_bpe_limits_audit/stage16_external_frontier_certified_bundle.tar.gz",
+      "sha256": "31bfa61aa20ff64559f191aed30f4b8cc5cc2b070c619f8644dcfd7c242eb579"
+    },
+    {
+      "bytes": 21977,
+      "path": "EG2_Workspace_Swarm_SAVCE/19_stage16_external_gateway_bpe_limits_audit/stage16_final_audit_certification.json",
+      "sha256": "31a8a841319e4dd5ba01f4e32303ffcaa9135c105ddf9f81c8efb82b4b8ceec0"
     },
     {
       "bytes": 6441,
@@ -968,9 +963,19 @@
       "sha256": "f79c5a0f9a99dc199968dfd5a9e4fdd3604b3daecc0b2e75f8216b056a59a2b7"
     },
     {
+      "bytes": 15938,
+      "path": "EG2_Workspace_Swarm_SAVCE/20_stage17_bpe_kvcache_tls_airlock/stage17_final_audit_certification.json",
+      "sha256": "194a3baaf577af652ee1c6e86773d37b84f69fd57b0b7b90e3407b3bac8e9c71"
+    },
+    {
       "bytes": 116648,
       "path": "EG2_Workspace_Swarm_SAVCE/20_stage17_bpe_kvcache_tls_airlock/stage17_unified_frontier_certified_bundle.tar.gz",
       "sha256": "1a127ec552e771a60c8bb46d7c95b33872df7593b476ad2e3dcc291b46183595"
+    },
+    {
+      "bytes": 5766,
+      "path": "EG2_Workspace_Swarm_SAVCE/21_stage18_tropical_directed_sheaf_gfni/Stage18_Math_Ignition_Certified_Report.md",
+      "sha256": "c03ecd7c44e2c7f0a12db229b4976581b2dc65374ec26a9d5d87637c0a71c249"
     },
     {
       "bytes": 14552,
@@ -983,9 +988,9 @@
       "sha256": "2996c1b86e1997062492cb1bed53557023a5beb142acb5efa2864602d8aa69a3"
     },
     {
-      "bytes": 5766,
-      "path": "EG2_Workspace_Swarm_SAVCE/21_stage18_tropical_directed_sheaf_gfni/Stage18_Math_Ignition_Certified_Report.md",
-      "sha256": "c03ecd7c44e2c7f0a12db229b4976581b2dc65374ec26a9d5d87637c0a71c249"
+      "bytes": 6967,
+      "path": "EG2_Workspace_Swarm_SAVCE/22_stage19_unified_bruhat_tits_selfhealing_quorum/Stage19_Unified_SelfHealing_BruhatTits_Report.md",
+      "sha256": "83260adaa6cea11a51f8138eb154105e31fe3667eba39034d48b6e2fcce0d22f"
     },
     {
       "bytes": 16773,
@@ -998,9 +1003,9 @@
       "sha256": "cdde00d837c80610bd57c652bcdc9db8e237b98dfa4e552e0fa5c8c002cbafdf"
     },
     {
-      "bytes": 6967,
-      "path": "EG2_Workspace_Swarm_SAVCE/22_stage19_unified_bruhat_tits_selfhealing_quorum/Stage19_Unified_SelfHealing_BruhatTits_Report.md",
-      "sha256": "83260adaa6cea11a51f8138eb154105e31fe3667eba39034d48b6e2fcce0d22f"
+      "bytes": 6622,
+      "path": "EG2_Workspace_Swarm_SAVCE/23_stage20_5of5_unified_quorum_fluency_wave2_ledger/Stage20_Full5of5_Quorum_Fluency_Wave2_Report.md",
+      "sha256": "0ba30d474e5ecf5e624e0fb0808955bcb35b2d8cdd94f6e906fb1b1eb04f8c93"
     },
     {
       "bytes": 13304,
@@ -1008,14 +1013,14 @@
       "sha256": "68a09424c1b520457e4de077cd4535381dbb6f68a6dab30a09dfb87e8751dfd6"
     },
     {
-      "bytes": 6622,
-      "path": "EG2_Workspace_Swarm_SAVCE/23_stage20_5of5_unified_quorum_fluency_wave2_ledger/Stage20_Full5of5_Quorum_Fluency_Wave2_Report.md",
-      "sha256": "0ba30d474e5ecf5e624e0fb0808955bcb35b2d8cdd94f6e906fb1b1eb04f8c93"
-    },
-    {
       "bytes": 115253,
       "path": "EG2_Workspace_Swarm_SAVCE/23_stage20_5of5_unified_quorum_fluency_wave2_ledger/stage20_unified_frontier_certified_bundle.tar.gz",
       "sha256": "17850b56f21f82b57a0cefeef7c8dd90f8aaf7d7992fcf6ab6a515b62abbe485"
+    },
+    {
+      "bytes": 5627,
+      "path": "EG2_Workspace_Swarm_SAVCE/24_stage21_wave2_silicon_comb6_9_10/Stage21_Wave2_Silicon_Comb6_9_10_Report.md",
+      "sha256": "59711b842cfdefdb04a371c6237cf38b80039bddff431cd10cb3b9f3895838bd"
     },
     {
       "bytes": 6793,
@@ -1026,11 +1031,6 @@
       "bytes": 49265,
       "path": "EG2_Workspace_Swarm_SAVCE/24_stage21_wave2_silicon_comb6_9_10/stage21_wave2_silicon_certified_bundle.tar.gz",
       "sha256": "1f92c54819b92b47b108b5e5ee4ebdc69823e716f4db5c63d6468d6ce0b7936a"
-    },
-    {
-      "bytes": 5627,
-      "path": "EG2_Workspace_Swarm_SAVCE/24_stage21_wave2_silicon_comb6_9_10/Stage21_Wave2_Silicon_Comb6_9_10_Report.md",
-      "sha256": "59711b842cfdefdb04a371c6237cf38b80039bddff431cd10cb3b9f3895838bd"
     },
     {
       "bytes": 7067,
@@ -1063,6 +1063,11 @@
       "sha256": "9a3bf20bf917b71684f995c1ac583977fc58e632e186ae5aee81e3b536b006ec"
     },
     {
+      "bytes": 5676,
+      "path": "EG2_Workspace_Swarm_SAVCE/27_stage24_scale_durability_12mb_rskv_f2_gateway/Stage24_Scale_Durability_12MB_RSKV_F2_Gateway_Report.md",
+      "sha256": "7979404c8b2dff9c0a6dacfccbd48aadb38a3cd7237f3f683c4f7b29ae4e3f7a"
+    },
+    {
       "bytes": 18094,
       "path": "EG2_Workspace_Swarm_SAVCE/27_stage24_scale_durability_12mb_rskv_f2_gateway/stage24_final_audit_certification.json",
       "sha256": "45c41ea4d4fa4019d1e5ad4eb7a92b0170475d9b421b4efc781b395748d1d625"
@@ -1073,9 +1078,9 @@
       "sha256": "0bcee05605e68a2a06acfff439c077b9c541043c4eae681b024317bd031e4230"
     },
     {
-      "bytes": 5676,
-      "path": "EG2_Workspace_Swarm_SAVCE/27_stage24_scale_durability_12mb_rskv_f2_gateway/Stage24_Scale_Durability_12MB_RSKV_F2_Gateway_Report.md",
-      "sha256": "7979404c8b2dff9c0a6dacfccbd48aadb38a3cd7237f3f683c4f7b29ae4e3f7a"
+      "bytes": 4761,
+      "path": "EG2_Workspace_Swarm_SAVCE/28_stage25_bottlenecks_solved_and_wave3_substrate_agnostic/Stage25_Bottlenecks_Resolved_and_Wave3_Report.md",
+      "sha256": "f0a72fa27abc622e76733c93daac03c114debaf7a64f7213a104f4460a2bea74"
     },
     {
       "bytes": 883313,
@@ -1083,19 +1088,9 @@
       "sha256": "a97000cc9dca7cc8e59a96cb943cd9d539d1a6bedc95f264402e288b86c2e7e0"
     },
     {
-      "bytes": 4761,
-      "path": "EG2_Workspace_Swarm_SAVCE/28_stage25_bottlenecks_solved_and_wave3_substrate_agnostic/Stage25_Bottlenecks_Resolved_and_Wave3_Report.md",
-      "sha256": "f0a72fa27abc622e76733c93daac03c114debaf7a64f7213a104f4460a2bea74"
-    },
-    {
       "bytes": 18617,
       "path": "EG2_Workspace_Swarm_SAVCE/28_stage25_bottlenecks_solved_and_wave3_substrate_agnostic/stage25_final_audit_certification.json",
       "sha256": "9fa3e3ef2728f5674262f26acdcc559f79bcf709812712942f8ab434d5298fac"
-    },
-    {
-      "bytes": 11887,
-      "path": "EG2_Workspace_Swarm_SAVCE/29_stage26_wave3_silicon_comb11_12_13/stage26_final_audit_certification.json",
-      "sha256": "a9b0923db211e969261a456e13bc65ca50fae498e65f8129e0e15f3eae39a6c7"
     },
     {
       "bytes": 2694,
@@ -1103,9 +1098,19 @@
       "sha256": "a617ae40d8d3241d10f2d21c51723a97783cdf0b01d3458b757c0a8f7d2a6067"
     },
     {
+      "bytes": 11887,
+      "path": "EG2_Workspace_Swarm_SAVCE/29_stage26_wave3_silicon_comb11_12_13/stage26_final_audit_certification.json",
+      "sha256": "a9b0923db211e969261a456e13bc65ca50fae498e65f8129e0e15f3eae39a6c7"
+    },
+    {
       "bytes": 365968,
       "path": "EG2_Workspace_Swarm_SAVCE/29_stage26_wave3_silicon_comb11_12_13/stage26_wave3_substrate_agnostic_silicon_certified_bundle.tar.gz",
       "sha256": "c04450ecf489fa806af0054424f64ce8bcfb93158d27b57b7254b8be1369fe32"
+    },
+    {
+      "bytes": 2512,
+      "path": "EG2_Workspace_Swarm_SAVCE/30_stage27_wave3_completion_15of15_comb14_15/Stage27_Wave3_Completion_15of15_Report.md",
+      "sha256": "f3815dc2a66266fe8e1d3350fe0caaeb64c8e8e68a6225e8cf79938344db780d"
     },
     {
       "bytes": 6507,
@@ -1118,9 +1123,9 @@
       "sha256": "ba4efa961fba2efdd8d3ced785494caa24db06fea5586223610baf951de34ef8"
     },
     {
-      "bytes": 2512,
-      "path": "EG2_Workspace_Swarm_SAVCE/30_stage27_wave3_completion_15of15_comb14_15/Stage27_Wave3_Completion_15of15_Report.md",
-      "sha256": "f3815dc2a66266fe8e1d3350fe0caaeb64c8e8e68a6225e8cf79938344db780d"
+      "bytes": 3121,
+      "path": "EG2_Workspace_Swarm_SAVCE/31_stage28_unified_15of15_virtual_compute_daemon/Stage28_Unified_15of15_Virtual_Compute_Report.md",
+      "sha256": "ac59fc933258c9594a673187b8328570a4bd154e7a6f1ccfc8fbaa54adf1a6a5"
     },
     {
       "bytes": 13490,
@@ -1133,9 +1138,9 @@
       "sha256": "146140cd01b3b688cd7bce1e9ba28e07a549a7c443e5b5b2e4e82cb4a4d00c58"
     },
     {
-      "bytes": 3121,
-      "path": "EG2_Workspace_Swarm_SAVCE/31_stage28_unified_15of15_virtual_compute_daemon/Stage28_Unified_15of15_Virtual_Compute_Report.md",
-      "sha256": "ac59fc933258c9594a673187b8328570a4bd154e7a6f1ccfc8fbaa54adf1a6a5"
+      "bytes": 4873,
+      "path": "EG2_Workspace_Swarm_SAVCE/32_stage29_wave4_horizon_6isa_noisy_k3_128mib_moe/Stage29_Wave4_Horizon_Report.md",
+      "sha256": "685bbae18a9bdf01403a8d1759c68419556dade63546a891e3841a5a877b0e3e"
     },
     {
       "bytes": 15075,
@@ -1148,9 +1153,9 @@
       "sha256": "ec4246a1adbcc736c5a012f74f11d602840a2787bb11bebddbd98126681ee4cf"
     },
     {
-      "bytes": 4873,
-      "path": "EG2_Workspace_Swarm_SAVCE/32_stage29_wave4_horizon_6isa_noisy_k3_128mib_moe/Stage29_Wave4_Horizon_Report.md",
-      "sha256": "685bbae18a9bdf01403a8d1759c68419556dade63546a891e3841a5a877b0e3e"
+      "bytes": 4263,
+      "path": "EG2_Workspace_Swarm_SAVCE/33_stage30_hetero_4isa_quorum_trained_128mib_remote_range/Stage30_Hetero_Quorum_Fabric_Report.md",
+      "sha256": "bcd023f66c09b0d57b4be435eb5789bb787cb50fe358f00a09b9e33305bf6e1e"
     },
     {
       "bytes": 22033,
@@ -1163,9 +1168,9 @@
       "sha256": "e8a9bda4e7cb8ed879529f25ba168dca09f4aed0ae07cda451e591db4df51884"
     },
     {
-      "bytes": 4263,
-      "path": "EG2_Workspace_Swarm_SAVCE/33_stage30_hetero_4isa_quorum_trained_128mib_remote_range/Stage30_Hetero_Quorum_Fabric_Report.md",
-      "sha256": "bcd023f66c09b0d57b4be435eb5789bb787cb50fe358f00a09b9e33305bf6e1e"
+      "bytes": 3919,
+      "path": "EG2_Workspace_Swarm_SAVCE/34_stage31_1gib_sub001pct_ram_4isa_trained_quorum_k3/Stage31_1GiB_Quorum_Convergence_Report.md",
+      "sha256": "f15a043fcb16e05b2041246d7400b8b34e38a1884e1604119bd4086b40551d02"
     },
     {
       "bytes": 132391,
@@ -1173,19 +1178,9 @@
       "sha256": "e61ee47e7c1c7b515607d9392c29f31fb751d05adf7e163e1163def98f4041b6"
     },
     {
-      "bytes": 3919,
-      "path": "EG2_Workspace_Swarm_SAVCE/34_stage31_1gib_sub001pct_ram_4isa_trained_quorum_k3/Stage31_1GiB_Quorum_Convergence_Report.md",
-      "sha256": "f15a043fcb16e05b2041246d7400b8b34e38a1884e1604119bd4086b40551d02"
-    },
-    {
       "bytes": 22076,
       "path": "EG2_Workspace_Swarm_SAVCE/34_stage31_1gib_sub001pct_ram_4isa_trained_quorum_k3/stage31_final_audit_certification.json",
       "sha256": "c120946f71528613afbc9a00997e574b19e17ae6412a1fcb9bb0adb3ca5d979e"
-    },
-    {
-      "bytes": 121781,
-      "path": "EG2_Workspace_Swarm_SAVCE/35_stage32_trained_1gib_49ppm_online_hotpatch_4isa_signoff/stage32_closed_loop_1gib_hotpatch_certified_bundle.tar.gz",
-      "sha256": "6ae389f30d6fae0076a7983225f653d2540c4da3ef3046f9ac93331ae66ef17e"
     },
     {
       "bytes": 4020,
@@ -1193,14 +1188,14 @@
       "sha256": "205938ee9a2a622cabfdf2794a18a1a82dcd7b556e0086fd7ac90ea9073fe3a6"
     },
     {
+      "bytes": 121781,
+      "path": "EG2_Workspace_Swarm_SAVCE/35_stage32_trained_1gib_49ppm_online_hotpatch_4isa_signoff/stage32_closed_loop_1gib_hotpatch_certified_bundle.tar.gz",
+      "sha256": "6ae389f30d6fae0076a7983225f653d2540c4da3ef3046f9ac93331ae66ef17e"
+    },
+    {
       "bytes": 20249,
       "path": "EG2_Workspace_Swarm_SAVCE/35_stage32_trained_1gib_49ppm_online_hotpatch_4isa_signoff/stage32_final_audit_certification.json",
       "sha256": "e0c358bf5d4579189e2a0513c200fa6a9a75e956f8c7d591be9cbc62ebe7938e"
-    },
-    {
-      "bytes": 20330,
-      "path": "EG2_Workspace_Swarm_SAVCE/36_stage33_unified_1gib_production_fabric_10k_soak/stage33_final_audit_certification.json",
-      "sha256": "1203b9d0f772f2d1208bc783f514199c461b4f80b5de0ef5c8959669147c5eb2"
     },
     {
       "bytes": 4226,
@@ -1208,14 +1203,14 @@
       "sha256": "20b51085c0a7b819b6a08497000c10fcdbc59fa8dba60d343a2918cd64bca37e"
     },
     {
+      "bytes": 20330,
+      "path": "EG2_Workspace_Swarm_SAVCE/36_stage33_unified_1gib_production_fabric_10k_soak/stage33_final_audit_certification.json",
+      "sha256": "1203b9d0f772f2d1208bc783f514199c461b4f80b5de0ef5c8959669147c5eb2"
+    },
+    {
       "bytes": 439139,
       "path": "EG2_Workspace_Swarm_SAVCE/36_stage33_unified_1gib_production_fabric_10k_soak/stage33_unified_1gib_production_fabric_certified_bundle.tar.gz",
       "sha256": "5b381a6a7a842539bcd54ce9df13a9cda155385d2e91f61a76c9379687ab4ec0"
-    },
-    {
-      "bytes": 30432,
-      "path": "EG2_Workspace_Swarm_SAVCE/37_stage34_sharded_cow_rollback_savce_self_build/stage34_final_audit_certification.json",
-      "sha256": "c2943f3cffb16602adf7cc0b4e1c6ac5a5c1570601546df6bcc8d3daf3c90a33"
     },
     {
       "bytes": 4190,
@@ -1223,14 +1218,14 @@
       "sha256": "fb12666673c8f54da4c20db10b1e585ec0fec24435db99bbfe822384137390f9"
     },
     {
+      "bytes": 30432,
+      "path": "EG2_Workspace_Swarm_SAVCE/37_stage34_sharded_cow_rollback_savce_self_build/stage34_final_audit_certification.json",
+      "sha256": "c2943f3cffb16602adf7cc0b4e1c6ac5a5c1570601546df6bcc8d3daf3c90a33"
+    },
+    {
       "bytes": 190294,
       "path": "EG2_Workspace_Swarm_SAVCE/37_stage34_sharded_cow_rollback_savce_self_build/stage34_sharded_self_build_fabric_certified_bundle.tar.gz",
       "sha256": "5f3462b7016ec402fa4e91267412b269490dce1cd07c7486dc4ae995095ed007"
-    },
-    {
-      "bytes": 346940,
-      "path": "EG2_Workspace_Swarm_SAVCE/38_stage35_autonomous_co_build_code_purity_self_healing/stage35_autonomous_co_build_fabric_certified_bundle.tar.gz",
-      "sha256": "7be9e5e6ab656439a6dd45be65b7e67b2bedd9fd6bcfb48aa21c1c8a5d77d777"
     },
     {
       "bytes": 4865,
@@ -1238,14 +1233,14 @@
       "sha256": "9e08105d310283b8a9f2179f95f1d04e9cc8c4e8ea6529338e3b77740892742f"
     },
     {
+      "bytes": 346940,
+      "path": "EG2_Workspace_Swarm_SAVCE/38_stage35_autonomous_co_build_code_purity_self_healing/stage35_autonomous_co_build_fabric_certified_bundle.tar.gz",
+      "sha256": "7be9e5e6ab656439a6dd45be65b7e67b2bedd9fd6bcfb48aa21c1c8a5d77d777"
+    },
+    {
       "bytes": 35378,
       "path": "EG2_Workspace_Swarm_SAVCE/38_stage35_autonomous_co_build_code_purity_self_healing/stage35_final_audit_certification.json",
       "sha256": "0504a4fad84a64f6cb2cc9966c376df6aee76708f9aac462f70010b71e9b1293"
-    },
-    {
-      "bytes": 392253,
-      "path": "EG2_Workspace_Swarm_SAVCE/39_stage36_autonomous_closed_loop_multi_isa_fleet/stage36_autonomous_closed_loop_fabric_certified_bundle.tar.gz",
-      "sha256": "3888c7daa7230b2205b2caef3ac0cb5262903426fe7d32b6f26f691c366b45b2"
     },
     {
       "bytes": 5790,
@@ -1253,19 +1248,24 @@
       "sha256": "1818415141810625380e5fa09670a83ddd383b9f2f08d9ba2d53d290b49217ee"
     },
     {
+      "bytes": 392253,
+      "path": "EG2_Workspace_Swarm_SAVCE/39_stage36_autonomous_closed_loop_multi_isa_fleet/stage36_autonomous_closed_loop_fabric_certified_bundle.tar.gz",
+      "sha256": "3888c7daa7230b2205b2caef3ac0cb5262903426fe7d32b6f26f691c366b45b2"
+    },
+    {
       "bytes": 32759,
       "path": "EG2_Workspace_Swarm_SAVCE/39_stage36_autonomous_closed_loop_multi_isa_fleet/stage36_final_audit_certification.json",
       "sha256": "0cd2e091fbdf613bc460fff78b4512beda701be0f70ba2fd61dfbe8766aaea2b"
     },
     {
-      "bytes": 726443,
-      "path": "EG2_Workspace_Swarm_SAVCE/40_stage37_autonomous_self_evolving_online_cow_chaos/stage37_autonomous_self_evolving_fabric_certified_bundle.tar.gz",
-      "sha256": "4c7b330d7230f55e90368fdc2740b9652d13422c8fcaaf01c1806ee212dee764"
-    },
-    {
       "bytes": 6012,
       "path": "EG2_Workspace_Swarm_SAVCE/40_stage37_autonomous_self_evolving_online_cow_chaos/Stage37_Autonomous_SelfEvolving_OnlineCoW_Chaos_Report.md",
       "sha256": "a673f0454e356373e96e9b2519ab97d601c57ee92e39d79ab3a14bb8cea989db"
+    },
+    {
+      "bytes": 726443,
+      "path": "EG2_Workspace_Swarm_SAVCE/40_stage37_autonomous_self_evolving_online_cow_chaos/stage37_autonomous_self_evolving_fabric_certified_bundle.tar.gz",
+      "sha256": "4c7b330d7230f55e90368fdc2740b9652d13422c8fcaaf01c1806ee212dee764"
     },
     {
       "bytes": 46298,
@@ -1406,11 +1406,6 @@
       "bytes": 910867,
       "path": "EG2_Workspace_Swarm_SAVCE/45_savce_pix_gate4_hw_kernel_rtl_kit/savce_gate4_hw_kit.tar.gz",
       "sha256": "abe9e3c007e5fadf209a2c2d4a126f07c26186d84b171a16e9b20ff6b3a30e6f"
-    },
-    {
-      "bytes": 2108,
-      "path": "EG2_Workspace_Swarm_SAVCE/_SWARM_REGISTRY.csv",
-      "sha256": "517f00f6281bda5649b5dcefefcaf6582cdd45abd5e31438a1f7a4b04a1040b4"
     },
     {
       "bytes": 12141,
@@ -1568,6 +1563,36 @@
       "sha256": "a70e0d9c891a8a5562f7a0b510647620008cc6a0f09f76f434ad816a78192f3c"
     },
     {
+      "bytes": 2108,
+      "path": "EG2_Workspace_Swarm_SAVCE/_SWARM_REGISTRY.csv",
+      "sha256": "517f00f6281bda5649b5dcefefcaf6582cdd45abd5e31438a1f7a4b04a1040b4"
+    },
+    {
+      "bytes": 1063,
+      "path": "LICENSE",
+      "sha256": "9a05cf22448bc765a227a90064abcdab21c2e5a9422437a1be12cb7d83f43602"
+    },
+    {
+      "bytes": 8686,
+      "path": "README.md",
+      "sha256": "8f1fb810d64d5e232514ff332924cce04b2f03e99206225f45fec71161105bc9"
+    },
+    {
+      "bytes": 6589,
+      "path": "libsavce_core/Makefile",
+      "sha256": "9a77802007cbb4af0c48bd8351de788e741bdbdad273399cbddfdcf21ad73635"
+    },
+    {
+      "bytes": 5694,
+      "path": "libsavce_core/include/eg2_runtime.h",
+      "sha256": "88afc74842383185046cfdf11c41f6e27c2d721d41eda81239eab91c6002e570"
+    },
+    {
+      "bytes": 3631,
+      "path": "libsavce_core/include/istar_holonomy.h",
+      "sha256": "c6af1ceb47411b9441a22ba3bdbede4816468e91dfd2afabbc522caaf2790d9f"
+    },
+    {
       "bytes": 9559,
       "path": "libsavce_core/include/savce_ground_abi.h",
       "sha256": "9cde5509511284373fd07e8da9b9b54cce17b00a9a12fc3a44197f176c6bc52d"
@@ -1578,19 +1603,49 @@
       "sha256": "583f11cfb3a7465611adc7f279f4900f8acbbcfcde88d4dced4df8308bbeea01"
     },
     {
+      "bytes": 3538,
+      "path": "libsavce_core/include/savce_v2_bridge.h",
+      "sha256": "a2c1dd2db24fd85c3c29dffecc1d63ada44fee2bbdd6eaaa8ee524baf834a5e6"
+    },
+    {
       "bytes": 5735,
       "path": "libsavce_core/include/savce_wal_v2.h",
       "sha256": "07aba3b38643d4c66e90190ef8d35b32e8205d0973cca6fb63f44f098dae868f"
     },
     {
-      "bytes": 5674,
-      "path": "libsavce_core/Makefile",
-      "sha256": "badaefcb36b9025f7095a8ad5b13b650100a91c38b2187f637b3bfefddca2755"
+      "bytes": 4631,
+      "path": "libsavce_core/include/vipc_transport.h",
+      "sha256": "f3771a54a79c0b8702aa9ac4cbec1461b90f3e476290092713b7f4b1d6e56e20"
+    },
+    {
+      "bytes": 5432,
+      "path": "libsavce_core/include/vlk_compactor.h",
+      "sha256": "1b917ddc7880ff74249e0266984e4f25cdd38856fc65e367c0bf16315049917f"
+    },
+    {
+      "bytes": 14003,
+      "path": "libsavce_core/rtl/istar_holonomy.v",
+      "sha256": "51f4bf65b303535e7258702af8fa7646646f8eea60d29ca074456adf20ca615a"
+    },
+    {
+      "bytes": 2576,
+      "path": "libsavce_core/rtl/tb_istar_holonomy.v",
+      "sha256": "270363301bbcd2decf74c972338804f1bc2a3ed3283343ade13852dad7e51b40"
     },
     {
       "bytes": 3804,
       "path": "libsavce_core/src/dual_auditor_v5.c",
       "sha256": "839a4c355c7a77135774462580a2057a2ed29dcc272f4d9c3e3cf06f08146d8f"
+    },
+    {
+      "bytes": 26608,
+      "path": "libsavce_core/src/eg2_runtime.c",
+      "sha256": "5ced3f0219ecac55da61d4cb62cd791fcd1ce5fff127f5d8f4e6fe5accd72bda"
+    },
+    {
+      "bytes": 19629,
+      "path": "libsavce_core/src/istar_holonomy.c",
+      "sha256": "55eca6d1445e565da5dc2404fe4241b7c2786ec390ebe361129e600ea8c7bdb3"
     },
     {
       "bytes": 3579,
@@ -1608,9 +1663,29 @@
       "sha256": "4df80880cde12e68a7e000bb2379ca6dd0c292580659e325be37b7b08a761d78"
     },
     {
+      "bytes": 6195,
+      "path": "libsavce_core/src/savce_v2_bridge.c",
+      "sha256": "6175dc383dd78ac5fc85d429f860bf067192ecf768ccc34e5c97e917cf70489f"
+    },
+    {
       "bytes": 21547,
       "path": "libsavce_core/src/savce_wal_v2.c",
       "sha256": "88c810977e6ab69bb02fa74140d17adfffe58a92786d21e622f67292905e4f20"
+    },
+    {
+      "bytes": 16305,
+      "path": "libsavce_core/src/vipc_transport.c",
+      "sha256": "8883450b7535442e26bed195fd4769f35387c811dfba33ecc5c5123bc16d92cf"
+    },
+    {
+      "bytes": 26434,
+      "path": "libsavce_core/src/vlk_compactor.c",
+      "sha256": "e918c5af4a8f3b5aa4858ff732283945ebd1f3f579da4f5fa1738753677205a3"
+    },
+    {
+      "bytes": 6046,
+      "path": "libsavce_core/tests/eg2_test_harness.c",
+      "sha256": "01fc6bfc8d2dffabb1efaf974661dbc188330e6188618d13951528cfac935c68"
     },
     {
       "bytes": 4899,
@@ -1618,24 +1693,34 @@
       "sha256": "25758eda4ef2ad537c3c2072a369d4867542edcb462ff0605b626fb38c0e582c"
     },
     {
+      "bytes": 10416,
+      "path": "libsavce_core/tests/istar_test.c",
+      "sha256": "3f5c4dab10ef88a5bed94651047944a6ad212cbca1392479082f4f800f82bdf2"
+    },
+    {
       "bytes": 4981,
       "path": "libsavce_core/tests/test_core_parity.c",
       "sha256": "77040796752e93719837da4ed1b31dff089834333e265b671c137517fbabbbee"
     },
     {
+      "bytes": 6354,
+      "path": "libsavce_core/tests/test_v2_bridge.c",
+      "sha256": "caeeb206dead858f5c05f5e14235bc6ebf2d85d50c4eeba4907ee1701b3cc34d"
+    },
+    {
+      "bytes": 15309,
+      "path": "libsavce_core/tests/vipc_bench.c",
+      "sha256": "13b907a5fd9510a20f44c3f684f7cd999dbd608d7cf0517054f74af205b465aa"
+    },
+    {
+      "bytes": 9734,
+      "path": "libsavce_core/tests/vlk_test.c",
+      "sha256": "ca854f74ada517653bcdc857a503aada24f162c6eda98ac8b33d14b6ce8f0bc0"
+    },
+    {
       "bytes": 2842,
       "path": "libsavce_core/tests/wasm_parity_entry.c",
       "sha256": "462af1a0071d0c5d9310ba709214087d1ca1965958810ead5fde937578a0172d"
-    },
-    {
-      "bytes": 1063,
-      "path": "LICENSE",
-      "sha256": "9a05cf22448bc765a227a90064abcdab21c2e5a9422437a1be12cb7d83f43602"
-    },
-    {
-      "bytes": 8469,
-      "path": "README.md",
-      "sha256": "5efc006c38c45605fbb3a46b230fb833b4c10a93cb5ae12a306633d4fd9b5508"
     },
     {
       "bytes": 28464,
@@ -1658,9 +1743,9 @@
       "sha256": "c34396439dca5054a03a0c0b5ab91e8cc986bfe5e7a670b9c64a739a17d4d637"
     },
     {
-      "bytes": 2660,
+      "bytes": 3064,
       "path": "tests/test_savce_conformance.py",
-      "sha256": "d9064cb3e6388da7f4cfb024e421236cb24bb4747abe98084de95eea2541acde"
+      "sha256": "6ebd6a08dbaa2eceefbdf9281cc240f50cae3fc561b61d36570cb836f4c94648"
     },
     {
       "bytes": 4042,
@@ -1673,9 +1758,9 @@
       "sha256": "aad6f9fe0c51e3468bffc2c06fa41c26409d4c67aacf8ef4e6174f31bd390dd9"
     }
   ],
-  "manifest_sha256": "94d0bf9766e04f175e7f8a9d05cd386b73d19a66f0b7ea558c5f3f6589a39f82",
+  "manifest_sha256": "65194f2df244b6a6f771b12da1dbc5ef231e0a2255f9fa2e4d2f741907b3e65b",
   "max_file_bytes": 6758414,
   "repo": "Kier73/S.A.V.C.E",
   "schema": "vld.repo-manifest.v1",
-  "total_bytes": 38722141
+  "total_bytes": 38907140
 }

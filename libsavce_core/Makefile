@@ -32,7 +32,8 @@ all: \
 	build/test_parity_x86_64_portable \
 	build/test_parity_aarch64 \
 	build/test_parity_riscv64 \
-	build/wasm_parity_test.wasm
+	build/wasm_parity_test.wasm \
+	build/test_v2_bridge
 
 # --- x86_64 objects ---
 build/savce_sha256_shani.o: src/savce_sha256_shani.c include/savce_sha256.h
@@ -124,5 +125,24 @@ build/test_parity_aarch64: tests/test_core_parity.c lib/libsavce_core_aarch64.a
 build/test_parity_riscv64: tests/test_core_parity.c lib/libsavce_core_riscv64.a
 	$(CC_RISCV64) $(CFLAGS_RISCV64) -static -o $@ tests/test_core_parity.c lib/libsavce_core_riscv64.a
 
+# --- SAVCE v2 unified 4-library + bridge target ---
+build/eg2_runtime_x86.o: src/eg2_runtime.c include/eg2_runtime.h
+	$(CC_X86) $(CFLAGS_X86_ZF) -c $< -o $@
+
+build/vipc_transport_x86.o: src/vipc_transport.c include/vipc_transport.h
+	$(CC_X86) $(CFLAGS_X86_ZF) -c $< -o $@
+
+build/vlk_compactor_x86.o: src/vlk_compactor.c include/vlk_compactor.h
+	$(CC_X86) $(CFLAGS_X86_ZF) -c $< -o $@
+
+build/istar_holonomy_x86.o: src/istar_holonomy.c include/istar_holonomy.h
+	$(CC_X86) $(CFLAGS_X86_ZF) -c $< -o $@
+
+build/savce_v2_bridge_x86.o: src/savce_v2_bridge.c include/savce_v2_bridge.h
+	$(CC_X86) $(CFLAGS_X86_ZF) -c $< -o $@
+
+build/test_v2_bridge: tests/test_v2_bridge.c build/eg2_runtime_x86.o build/vipc_transport_x86.o build/vlk_compactor_x86.o build/istar_holonomy_x86.o build/savce_v2_bridge_x86.o lib/libsavce_core_x86_64_portable.a
+	$(CC_X86) $(CFLAGS_X86_ZF) -o $@ $^
+
 clean:
-	rm -f build/*.o build/*.wasm build/test_parity_* build/gen_wal_fixtures lib/*.a bin/dual_auditor_v5
+	rm -f build/*.o build/*.wasm build/test_parity_* build/gen_wal_fixtures build/test_v2_bridge lib/*.a bin/dual_auditor_v5
