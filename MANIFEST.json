@@ -1,6 +1,6 @@
 {
   "contains_float": false,
-  "file_count": 352,
+  "file_count": 354,
   "files": [
     {
       "bytes": 155,
@@ -1668,9 +1668,9 @@
       "sha256": "4df80880cde12e68a7e000bb2379ca6dd0c292580659e325be37b7b08a761d78"
     },
     {
-      "bytes": 14961,
+      "bytes": 15472,
       "path": "libsavce_core/src/savce_v2_bridge.c",
-      "sha256": "a1920c49491419660182682f41f10ad47f8a9691dfe08998bb9f4e02e11fd480"
+      "sha256": "502f738740c75ab7bea4507da349f0b8c35d16300b5823bab2df3621de530926"
     },
     {
       "bytes": 21547,
@@ -1708,9 +1708,9 @@
       "sha256": "77040796752e93719837da4ed1b31dff089834333e265b671c137517fbabbbee"
     },
     {
-      "bytes": 11339,
+      "bytes": 11821,
       "path": "libsavce_core/tests/test_v2_bridge.c",
-      "sha256": "62f3c0ac301334689b64a48199ea58eb925d5a767de6d74dab7bf603e777e7ca"
+      "sha256": "60e6fbbb0a1b133da5091273f2e546ef5e965f91e6bbff1b3f409b9404f08c55"
     },
     {
       "bytes": 15309,
@@ -1748,6 +1748,11 @@
       "sha256": "c34396439dca5054a03a0c0b5ab91e8cc986bfe5e7a670b9c64a739a17d4d637"
     },
     {
+      "bytes": 7539,
+      "path": "tests/test_b3_gtnd_polyploid_gate2a.py",
+      "sha256": "fbf327443957b79705a739a0cfb2020d923a42cc93022a04d38a0f741e4e4f55"
+    },
+    {
       "bytes": 3116,
       "path": "tests/test_savce_conformance.py",
       "sha256": "68439f86eadfb80afb9815dd4a750366ecb5d6705f440c86e0f673141789d911"
@@ -1761,11 +1766,16 @@
       "bytes": 3785,
       "path": "verifiers/audit_savce_receipts.py",
       "sha256": "aad6f9fe0c51e3468bffc2c06fa41c26409d4c67aacf8ef4e6174f31bd390dd9"
+    },
+    {
+      "bytes": 16101,
+      "path": "verifiers/gtnd_polyploid_gate2a.py",
+      "sha256": "4c3c8a56e69771757ddf849cee607678c49cda13f93b1c9e55e9df5fcbdf1352"
     }
   ],
-  "manifest_sha256": "e8b39056d0cb2f3e79490d5b71bb069f9299f71804508c5cc05d2275703181d1",
+  "manifest_sha256": "41ca89db4f19c8466f55c4dddefdd53471ef87b091573f2b9758225fa8d9cd5e",
   "max_file_bytes": 6758414,
   "repo": "Kier73/S.A.V.C.E",
   "schema": "vld.repo-manifest.v1",
-  "total_bytes": 38928724
+  "total_bytes": 38953357
 }
