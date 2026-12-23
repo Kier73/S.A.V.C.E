@@ -106,6 +106,27 @@ bool barrington_compile(const BarringtonNode *root, BarringtonProgram *out_prog)
 uint8_t barrington_eval_group(const BarringtonProgram *prog, uint32_t input_mask);
 bool barrington_eval_bool(const BarringtonProgram *prog, uint32_t input_mask);
 
+/* Unbounded heap-backed Barrington program (removes ISTAR_MAX_BARRINGTON_INSTS cap) */
+typedef struct {
+    BarringtonInst *insts;
+    size_t length;
+    size_t capacity;
+    uint8_t sigma;
+} BarringtonDynProgram;
+
+bool barrington_compile_dynamic(const BarringtonNode *root, BarringtonDynProgram *out_prog);
+uint8_t barrington_eval_group_dynamic(
+    const BarringtonDynProgram *prog,
+    const uint8_t *input_bits,
+    size_t n_bits
+);
+bool barrington_eval_bool_dynamic(
+    const BarringtonDynProgram *prog,
+    const uint8_t *input_bits,
+    size_t n_bits
+);
+void barrington_dyn_free(BarringtonDynProgram *prog);
+
 /* Syscall-trace holonomy trap enforcer */
 typedef struct {
     uint64_t state;

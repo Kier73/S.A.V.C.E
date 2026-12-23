@@ -1,6 +1,7 @@
 #include "istar_holonomy.h"
 
 #include <stdalign.h>
+#include <stdlib.h>
 #include <string.h>
 
 alignas(64) uint8_t ISTAR_MUL[ISTAR_TABLE_DIM][ISTAR_TABLE_DIM];
@@ -528,6 +529,137 @@ uint8_t barrington_eval_group(const BarringtonProgram *prog, uint32_t input_mask
 
 bool barrington_eval_bool(const BarringtonProgram *prog, uint32_t input_mask) {
     return barrington_eval_group(prog, input_mask) == prog->sigma;
+}
+
+static bool barr_dyn_push(BarringtonDynProgram *prog, BarringtonInst inst) {
+    if (prog->length == prog->capacity) {
+        size_t new_cap = prog->capacity == 0 ? 256u : prog->capacity * 2u;
+        if (new_cap < prog->capacity || new_cap > ((size_t)-1) / sizeof(BarringtonInst)) {
+            return false;
+        }
+        BarringtonInst *next = (BarringtonInst *)realloc(prog->insts, new_cap * sizeof(BarringtonInst));
+        if (!next) {
+            return false;
+        }
+        prog->insts = next;
+        prog->capacity = new_cap;
+    }
+    prog->insts[prog->length++] = inst;
+    return true;
+}
+
+static void barr_dyn_conjugate_range(BarringtonDynProgram *prog, size_t start, size_t end, uint8_t h) {
+    uint8_t h_inv = ISTAR_INV[h];
+    for (size_t i = start; i < end; ++i) {
+        prog->insts[i].g_false = ISTAR_MUL[ISTAR_MUL[h][prog->insts[i].g_false]][h_inv];
+        prog->insts[i].g_true  = ISTAR_MUL[ISTAR_MUL[h][prog->insts[i].g_true]][h_inv];
+    }
+}
+
+static bool barr_dyn_emit(const BarringtonNode *node, BarringtonDynProgram *prog) {
+    if (!node) {
+        return false;
+    }
+    switch (node->kind) {
+        case BARR_VAR:
+            return barr_dyn_push(prog, (BarringtonInst){
+                .var_idx = node->var_idx,
+                .g_false = ISTAR_IDENTITY,
+                .g_true  = g_barr_sigma
+            });
+        case BARR_NOT: {
+            size_t start = prog->length;
+            if (!barr_dyn_emit(node->left, prog)) return false;
+            size_t end = prog->length;
+            if (end == start) return false;
+            uint8_t s_inv = ISTAR_INV[g_barr_sigma];
+            prog->insts[end - 1u].g_false = ISTAR_MUL[prog->insts[end - 1u].g_false][s_inv];
+            prog->insts[end - 1u].g_true  = ISTAR_MUL[prog->insts[end - 1u].g_true][s_inv];
+            barr_dyn_conjugate_range(prog, start, end, g_barr_conj_si);
+            return true;
+        }
+        case BARR_AND: {
+            size_t s1 = prog->length;
+            if (!barr_dyn_emit(node->left, prog)) return false;
+            barr_dyn_conjugate_range(prog, s1, prog->length, g_barr_conj_a);
+
+            size_t s2 = prog->length;
+            if (!barr_dyn_emit(node->right, prog)) return false;
+            barr_dyn_conjugate_range(prog, s2, prog->length, g_barr_conj_b);
+
+            size_t s3 = prog->length;
+            if (!barr_dyn_emit(node->left, prog)) return false;
+            barr_dyn_conjugate_range(prog, s3, prog->length, g_barr_conj_ai);
+
+            size_t s4 = prog->length;
+            if (!barr_dyn_emit(node->right, prog)) return false;
+            barr_dyn_conjugate_range(prog, s4, prog->length, g_barr_conj_bi);
+            return true;
+        }
+        case BARR_OR: {
+            BarringtonNode na = { BARR_NOT, 0, node->left, NULL };
+            BarringtonNode nb = { BARR_NOT, 0, node->right, NULL };
+            BarringtonNode and_ab = { BARR_AND, 0, &na, &nb };
+            BarringtonNode or_root = { BARR_NOT, 0, &and_ab, NULL };
+            return barr_dyn_emit(&or_root, prog);
+        }
+        default:
+            return false;
+    }
+}
+
+bool barrington_compile_dynamic(const BarringtonNode *root, BarringtonDynProgram *out_prog) {
+    if (!g_initialized) {
+        istar_init();
+    }
+    if (!root || !out_prog || g_barr_sigma == 0u) {
+        return false;
+    }
+    out_prog->insts = NULL;
+    out_prog->length = 0;
+    out_prog->capacity = 0;
+    out_prog->sigma = g_barr_sigma;
+    if (!barr_dyn_emit(root, out_prog)) {
+        barrington_dyn_free(out_prog);
+        return false;
+    }
+    return true;
+}
+
+uint8_t barrington_eval_group_dynamic(
+    const BarringtonDynProgram *prog,
+    const uint8_t *input_bits,
+    size_t n_bits
+) {
+    uint8_t acc = ISTAR_IDENTITY;
+    if (!prog || !input_bits) {
+        return acc;
+    }
+    for (size_t i = 0; i < prog->length; ++i) {
+        size_t v = prog->insts[i].var_idx;
+        uint8_t bit = (v < n_bits) ? (uint8_t)(input_bits[v] & 1u) : 0u;
+        uint8_t g = bit ? prog->insts[i].g_true : prog->insts[i].g_false;
+        acc = ISTAR_MUL[acc][g];
+    }
+    return acc;
+}
+
+bool barrington_eval_bool_dynamic(
+    const BarringtonDynProgram *prog,
+    const uint8_t *input_bits,
+    size_t n_bits
+) {
+    return prog && barrington_eval_group_dynamic(prog, input_bits, n_bits) == prog->sigma;
+}
+
+void barrington_dyn_free(BarringtonDynProgram *prog) {
+    if (!prog) {
+        return;
+    }
+    free(prog->insts);
+    prog->insts = NULL;
+    prog->length = 0;
+    prog->capacity = 0;
 }
 
 uint64_t syscall_generator(uint8_t syscall_id) {
