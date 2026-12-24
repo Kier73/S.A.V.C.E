@@ -10,7 +10,7 @@
     {
       "bytes": 2490,
       "path": ".github/workflows/ci.yml",
-      "sha256": "17bcdf59df7f946dbf1994aa83b9a853071cc23bdb9900c3b97b6175052dda1c"
+      "sha256": "f2358c5dcb7d9749491c18795a56ba3b8b1773604cc96bcf012f33ce31b95fe5"
     },
     {
       "bytes": 180,
@@ -1758,22 +1758,22 @@
       "sha256": "68439f86eadfb80afb9815dd4a750366ecb5d6705f440c86e0f673141789d911"
     },
     {
-      "bytes": 4042,
+      "bytes": 4290,
       "path": "verifiers/audit_savce_receipts.mjs",
-      "sha256": "79c24e906703e8218fd9dea5554b4d99fb5df66f6a8eed44353a9328e75159f4"
+      "sha256": "5cf1e20a096065f5dbe2cd5a06729f5aa5f6370e5f814215c3de5cf98f3f3e1b"
     },
     {
-      "bytes": 3785,
+      "bytes": 4289,
       "path": "verifiers/audit_savce_receipts.py",
-      "sha256": "aad6f9fe0c51e3468bffc2c06fa41c26409d4c67aacf8ef4e6174f31bd390dd9"
+      "sha256": "56f376dadc9da2fa37361c9c2f4370f10553325f0edabdb6cecbc2caec8b9812"
     },
     {
       "bytes": 16101,
       "path": "verifiers/gtnd_polyploid_gate2a.py",
-      "sha256": "4c3c8a56e69771757ddf849cee607678c49cda13f93b1c9e55e9df5fcbdf1352"
+      "sha256": "e691a70d40e6ea2ade87b2655efb14191611710279caa7ea9fa72ce31b669a5e"
     }
   ],
-  "manifest_sha256": "fda313b60d1d6934c900a4f17a685c73465e824c109fe7c99ecabefd3e678f14",
+  "manifest_sha256": "cee66e34b2a3def1d44a59fca5f3faa7e01c5477acc327342513ac4afd8b2086",
   "max_file_bytes": 6758414,
   "repo": "Kier73/S.A.V.C.E",
   "schema": "vld.repo-manifest.v1",
