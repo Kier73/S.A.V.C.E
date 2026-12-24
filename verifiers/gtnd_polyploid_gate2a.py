@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-_ROOT = Path(__file__).resolve().parents[2]
+_ROOT = Path(__file__).resolve().parents[1]
 _VLD_GA_SRC = _ROOT / "VLD Genomic-Algebra" / "src"
 _ISTAR_PY = _ROOT / "I_star" / "istar-subos" / "python"
 _ISTAR_SPEC = _ROOT / "I_star" / "istar-subos" / "spec"
