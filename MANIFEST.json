@@ -1648,9 +1648,9 @@
       "sha256": "5ced3f0219ecac55da61d4cb62cd791fcd1ce5fff127f5d8f4e6fe5accd72bda"
     },
     {
-      "bytes": 19629,
+      "bytes": 24150,
       "path": "libsavce_core/src/istar_holonomy.c",
-      "sha256": "55eca6d1445e565da5dc2404fe4241b7c2786ec390ebe361129e600ea8c7bdb3"
+      "sha256": "6e0191504afea8848a06c05f96f122270d50fd0783ecef3bba9b8b73e0771646"
     },
     {
       "bytes": 3579,
@@ -1773,7 +1773,7 @@
       "sha256": "e691a70d40e6ea2ade87b2655efb14191611710279caa7ea9fa72ce31b669a5e"
     }
   ],
-  "manifest_sha256": "0620d9a1f92f3fcb76c8fe14383cfa3fd025db9f4692f4706a81d8ff3d530168",
+  "manifest_sha256": "88b29c065aa33017f74fd752302656438ebac61f5290bb2d33d8dd84102c6d6c",
   "max_file_bytes": 6758414,
   "repo": "Kier73/S.A.V.C.E",
   "schema": "vld.repo-manifest.v1",
