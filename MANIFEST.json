@@ -8,9 +8,9 @@
       "sha256": "cc91af4d7a25be5fa31fdeb76ec2e0e5ac836579b939f47a0871ccdc576e4c79"
     },
     {
-      "bytes": 2490,
+      "bytes": 2579,
       "path": ".github/workflows/ci.yml",
-      "sha256": "f2358c5dcb7d9749491c18795a56ba3b8b1773604cc96bcf012f33ce31b95fe5"
+      "sha256": "65f3d0c157be5b654d98d1118e694202a00bbf3d08eef31ad88c6d9f04c0b805"
     },
     {
       "bytes": 180,
@@ -1563,9 +1563,9 @@
       "sha256": "a70e0d9c891a8a5562f7a0b510647620008cc6a0f09f76f434ad816a78192f3c"
     },
     {
-      "bytes": 2108,
+      "bytes": 2083,
       "path": "EG2_Workspace_Swarm_SAVCE/_SWARM_REGISTRY.csv",
-      "sha256": "517f00f6281bda5649b5dcefefcaf6582cdd45abd5e31438a1f7a4b04a1040b4"
+      "sha256": "977f2e4e46930fafb8305809cd16d7f8c157a84bac084ba774312b7966a27ed0"
     },
     {
       "bytes": 1063,
@@ -1773,9 +1773,9 @@
       "sha256": "e691a70d40e6ea2ade87b2655efb14191611710279caa7ea9fa72ce31b669a5e"
     }
   ],
-  "manifest_sha256": "cee66e34b2a3def1d44a59fca5f3faa7e01c5477acc327342513ac4afd8b2086",
+  "manifest_sha256": "9cf37163be1ebed464a4c79a56beb86590836f054ce5f992059fc03a0d47a9bc",
   "max_file_bytes": 6758414,
   "repo": "Kier73/S.A.V.C.E",
   "schema": "vld.repo-manifest.v1",
-  "total_bytes": 38952573
+  "total_bytes": 38952637
 }
