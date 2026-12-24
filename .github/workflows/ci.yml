@@ -14,13 +14,13 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Kier73/I_Star
-          ref: 8bd37937064a29de0b3019152b27754380b787fe
+          ref: bc0a36ff8c8a7431081fdb61ab064a4e4853551f
           path: I_star
       - name: Checkout pinned VLD Genomic-Algebra dependency
         uses: actions/checkout@v4
         with:
           repository: Kier73/VLD-Genomic-Algebra
-          ref: 1dcbbe2d2af3d6c1f958daa3db53dd6ad91cacd3
+          ref: 15b9ce321dc525ce7c9e5ce89283252c8117756e
           path: VLD Genomic-Algebra
       - uses: actions/setup-python@v5
         with:
