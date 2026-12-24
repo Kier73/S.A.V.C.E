@@ -16,7 +16,7 @@
 #include "savce_wal_v2.h"
 
 static void bytes_to_hex(const uint8_t in[32], char out[65]) {
-    static const char HEX[16] = "0123456789abcdef";
+    static const char HEX[17] = "0123456789abcdef";
     uint32_t i;
     for (i = 0U; i < 32U; ++i) {
         out[i * 2U]      = HEX[(in[i] >> 4U) & 0x0FU];
