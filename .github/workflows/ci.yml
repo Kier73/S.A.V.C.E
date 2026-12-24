@@ -28,6 +28,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Install numerical test dependency
+        run: python -m pip install numpy
       - name: Run Python & Node.js dual-auditor conformance suite
         run: python3 -m unittest discover -s tests -v
       - name: Compile portable zero-float libsavce_core dual_auditor_v5 & parity tests
