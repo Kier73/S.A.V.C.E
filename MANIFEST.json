@@ -1640,7 +1640,7 @@
     {
       "bytes": 3804,
       "path": "libsavce_core/src/dual_auditor_v5.c",
-      "sha256": "839a4c355c7a77135774462580a2057a2ed29dcc272f4d9c3e3cf06f08146d8f"
+      "sha256": "003ed29bf2646a14c490403314389b31bd84920a9f1dfafbad88d22ed8eaac6c"
     },
     {
       "bytes": 26608,
@@ -1773,7 +1773,7 @@
       "sha256": "e691a70d40e6ea2ade87b2655efb14191611710279caa7ea9fa72ce31b669a5e"
     }
   ],
-  "manifest_sha256": "88b29c065aa33017f74fd752302656438ebac61f5290bb2d33d8dd84102c6d6c",
+  "manifest_sha256": "88c5e6b6e0dc881593d23199b718619ae829b84affa600be2b294b95c83eb65c",
   "max_file_bytes": 6758414,
   "repo": "Kier73/S.A.V.C.E",
   "schema": "vld.repo-manifest.v1",
