@@ -48,8 +48,17 @@ def canonical_json(obj) -> str:
 
 def main() -> int:
     root = pathlib.Path(__file__).resolve().parent.parent
-    certs = sorted(root.rglob("*final_audit_certification.json"))
-    receipts = sorted(root.rglob("*_receipt.json"))
+    external_dependency_dirs = {"I_star", "VLD Genomic-Algebra"}
+
+    def is_external_dependency(path: pathlib.Path) -> bool:
+        return any(part in external_dependency_dirs for part in path.relative_to(root).parts)
+
+    # External source checkouts are imported as dependencies, not SAVCE-owned
+    # certification artifacts. Their receipt policies are audited upstream.
+    certs = sorted(p for p in root.rglob("*final_audit_certification.json")
+                   if not is_external_dependency(p))
+    receipts = sorted(p for p in root.rglob("*_receipt.json")
+                      if not is_external_dependency(p))
     targets = sorted(set(certs) | set(receipts))
     if not targets:
         print("FAIL: no SAVCE certification or stage receipts found")
