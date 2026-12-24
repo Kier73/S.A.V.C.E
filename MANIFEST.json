@@ -8,9 +8,9 @@
       "sha256": "cc91af4d7a25be5fa31fdeb76ec2e0e5ac836579b939f47a0871ccdc576e4c79"
     },
     {
-      "bytes": 2026,
+      "bytes": 2490,
       "path": ".github/workflows/ci.yml",
-      "sha256": "f187b1f8752408ec487acf5027c8768f7abd582610fab672e90ce690a1325ced"
+      "sha256": "17bcdf59df7f946dbf1994aa83b9a853071cc23bdb9900c3b97b6175052dda1c"
     },
     {
       "bytes": 180,
@@ -114,72 +114,72 @@
     },
     {
       "bytes": 11708,
-      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 12 \u2014 Cross-Silo Synthesis_ Native I_ K_6 Grounded SheafProof-VL & Live HTTP 206 Parseval-Unified NOC-002-SwiGLU.md",
+      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 12 — Cross-Silo Synthesis_ Native I_ K_6 Grounded SheafProof-VL & Live HTTP 206 Parseval-Unified NOC-002-SwiGLU.md",
       "sha256": "d10389a80ab916e53927ca0e4234692c4002c1887c03fde0fd437d09eb6c874f"
     },
     {
       "bytes": 12357,
-      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 13 \u2014 Shattering the 2.78T SwiGLU Certification Wall (NOC-004-Subspace-Lipschitz) & Native I_ AVX2 K_6 Soft-List Decoder.md",
+      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 13 — Shattering the 2.78T SwiGLU Certification Wall (NOC-004-Subspace-Lipschitz) & Native I_ AVX2 K_6 Soft-List Decoder.md",
       "sha256": "32009890c097cc65fffdafde7b89d8754283b34a21de4cf754050e3e2f628ee3"
     },
     {
       "bytes": 11888,
-      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 14 \u2014 End-to-End 2.78T Certified SwiGLU Production Kernel, AVX-512 I_ _ FWHT-4096 Accelerator & Subspace-Factored FWHT-32 I.md",
+      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 14 — End-to-End 2.78T Certified SwiGLU Production Kernel, AVX-512 I_ _ FWHT-4096 Accelerator & Subspace-Factored FWHT-32 I.md",
       "sha256": "7e0fbb9b6c1ebf08b5d7cbbd89bf484e4f757c932477960749ff0deb35514ce8"
     },
     {
       "bytes": 8517,
-      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 15 \u2014 Complete Natural Language Interaction_ Bare-Metal C11+AVX2+I_ Qwen2.5-0.5B-Instruct Engine & NOC-005-LogitCert.md",
+      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 15 — Complete Natural Language Interaction_ Bare-Metal C11+AVX2+I_ Qwen2.5-0.5B-Instruct Engine & NOC-005-LogitCert.md",
       "sha256": "123bdfdf835d6fe78716523005b5d861b27f28ab361543c98dfe0615bf60b422"
     },
     {
       "bytes": 10243,
-      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 16 \u2014 Certified In-Context Weight-Writing Natural Language Engine, NOC-006-VocabCert & Live I_ 600-Cell Semantic Topology G.md",
+      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 16 — Certified In-Context Weight-Writing Natural Language Engine, NOC-006-VocabCert & Live I_ 600-Cell Semantic Topology G.md",
       "sha256": "c534ef0c8675b9c1a4d60b25b22f3f465123731f9c3887b4c7a0022dbbb7e928"
     },
     {
       "bytes": 12470,
-      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 17 \u2014 SAVCE-OS-NL v1.0, AVX-512 VNNI NOC-006-VocabCert & Signed ICW-bin Memory Cartridges.md",
+      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 17 — SAVCE-OS-NL v1.0, AVX-512 VNNI NOC-006-VocabCert & Signed ICW-bin Memory Cartridges.md",
       "sha256": "9f31f0816aab01f8a03a4acda5022fd8c261f2981e51dbd93c3004bf6436e5c9"
     },
     {
       "bytes": 16082,
-      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 18 \u2014 Full-Stack Cognitive OS_ SAVCE-OS-NL v2.0, 30.25 tok_s VNNI-Core, ICW-Mesh & Synthesizable Verilog I_ RTL Core.md",
+      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 18 — Full-Stack Cognitive OS_ SAVCE-OS-NL v2.0, 30.25 tok_s VNNI-Core, ICW-Mesh & Synthesizable Verilog I_ RTL Core.md",
       "sha256": "1f92d6824c8adb37ba102d4d0241eb48c53004773fb8cfd1f3bbd1b7f4240619"
     },
     {
       "bytes": 11263,
-      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 19 \u2014 SAVCE-OS-NL v3.0 Unified CLI, 10-Cartridge ICW-Scale-1K & AXI4-Lite Hardware-in-the-Loop Co-Simulation.md",
+      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 19 — SAVCE-OS-NL v3.0 Unified CLI, 10-Cartridge ICW-Scale-1K & AXI4-Lite Hardware-in-the-Loop Co-Simulation.md",
       "sha256": "42775e4aa9e2bd83d040051a132db878b939a9cf8de0985a2b1c633515028d84"
     },
     {
       "bytes": 14473,
-      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 20 Lab Note \u2014 Trillion-Scale Cold-Shard Engine, EmbeddingGemma-2 & 5TB-Drive Fleet Host.md",
+      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 20 Lab Note — Trillion-Scale Cold-Shard Engine, EmbeddingGemma-2 & 5TB-Drive Fleet Host.md",
       "sha256": "d134a4959afd42583e12d3c470d3af8b66b9a61792804a840c78539dca5d8288"
     },
     {
       "bytes": 12990,
-      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 21 Lab Note \u2014 No Facades_ Live 4-Model HTTP-206, Unified Core, Byzantine Drive Fleet & Hardened 128-Bit RTL.md",
+      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 21 Lab Note — No Facades_ Live 4-Model HTTP-206, Unified Core, Byzantine Drive Fleet & Hardened 128-Bit RTL.md",
       "sha256": "bb6b45c2824188f5c3bd67369279217c4d496fb4f6187ea513336e75ebc013c8"
     },
     {
       "bytes": 15705,
-      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 22 Lab Note \u2014 Closing GAP-01 (NOC-007-AnisoCert), Multi-Layer HTTP-206 Prefetch, INT8-Native ICW-Tree-10K, Ed25519 Sheaf F.md",
+      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 22 Lab Note — Closing GAP-01 (NOC-007-AnisoCert), Multi-Layer HTTP-206 Prefetch, INT8-Native ICW-Tree-10K, Ed25519 Sheaf F.md",
       "sha256": "7833401f4ec8f7549b64e4574f0771c0ceb7d346af2dfdb83095ec1b6fe1a8d6"
     },
     {
       "bytes": 8938,
-      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 22 Lab Note \u2014 Live 6-Layer Kimi-K3.1-Pro (2.78T) HTTP-206 Pipeline & NOC-008-AnisoCert Redesign.md",
+      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 22 Lab Note — Live 6-Layer Kimi-K3.1-Pro (2.78T) HTTP-206 Pipeline & NOC-008-AnisoCert Redesign.md",
       "sha256": "dbafa12a3879cf427fd7d27cde09e3d6f153ad481d6d1535aa797951a0c1bf4f"
     },
     {
       "bytes": 9033,
-      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 23 Lab Note \u2014 24-Layer NOC-007-ZonoChain, Zero-PyTorch BF16 Safetensors Host Runner & Self-Checking SAVCE-RoT-v3 AXI4-Lite.md",
+      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 23 Lab Note — 24-Layer NOC-007-ZonoChain, Zero-PyTorch BF16 Safetensors Host Runner & Self-Checking SAVCE-RoT-v3 AXI4-Lite.md",
       "sha256": "72addfad5a5f2d2c472bbd79b325c2fd2f56cb8d68199d287cde946b3a4027d5"
     },
     {
       "bytes": 7821,
-      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 24 Lab Note \u2014 Full EmbeddingGemma-2 Production Pivot (CenteredRMSNorm + GeGLU ZonoChain, Theorem D+ Double Homogeneity, Re.md",
+      "path": "02_Exploration_Lab_Notes_and_Suites/SAVCE Exploration 24 Lab Note — Full EmbeddingGemma-2 Production Pivot (CenteredRMSNorm + GeGLU ZonoChain, Theorem D+ Double Homogeneity, Re.md",
       "sha256": "db666cf06101323d30284ad9231e3987eb81208d32de5c451cc96497e062cb84"
     },
     {
@@ -324,32 +324,32 @@
     },
     {
       "bytes": 6654,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 01 \u2014 Corner-Singularity Transfer Matrices & Cross-Harmonic Teleportation.md",
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 01 — Corner-Singularity Transfer Matrices & Cross-Harmonic Teleportation.md",
       "sha256": "cca49666080038f02b80eafc8087a4422081fc0c21249eb126fbde4eb8a6a174"
     },
     {
       "bytes": 6774,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 02 \u2014 Cyclotomic Transfer Law & PG(3,2) Hadamard H4.md",
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 02 — Cyclotomic Transfer Law & PG(3,2) Hadamard H4.md",
       "sha256": "1aa1e0fbb77cecbdbb664d1a635c805db4e3742ec01effa579aca533f43daf81"
     },
     {
       "bytes": 6243,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 03 \u2014 3D Isospectral Orientable vs. Non-Orientable Polyhedra.md",
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 03 — 3D Isospectral Orientable vs. Non-Orientable Polyhedra.md",
       "sha256": "c3b011b73645dd36423aa9b72cb9f5e490aec2d30841e787044f932e3442eab1"
     },
     {
       "bytes": 7102,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 04 \u2014 Universal Projective Fiber-Prism Theorem & Wave-Packet Prism.md",
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 04 — Universal Projective Fiber-Prism Theorem & Wave-Packet Prism.md",
       "sha256": "62a8c2f5691312bbc381e1950f79b047cc14053f1b685ece159fa3fcc60c3d10"
     },
     {
       "bytes": 8036,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 05 \u2014 Solid 3D Euclidean Isospectral Polyhedra & Recursive PG(3,2) Prism.md",
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 05 — Solid 3D Euclidean Isospectral Polyhedra & Recursive PG(3,2) Prism.md",
       "sha256": "d44c6503690444edebf3de976aa132cdb616467cc7d07de1b51c9eb65b27b3d4"
     },
     {
       "bytes": 6530,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 06 \u2014 3-Channel Haar Flag-Prism in PG(4, F2).md",
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] Lab Note 06 — 3-Channel Haar Flag-Prism in PG(4, F2).md",
       "sha256": "c7a9ce0411929faa22563be2bb1eae72ac8f7d5f542a529874aae4f93de400c6"
     },
     {
@@ -369,7 +369,7 @@
     },
     {
       "bytes": 21435,
-      "path": "03_Corpus_Snapshots_and_Copies/[COPY] SheafProof-VL v0.3 \u2014 Cohomological Proof-Manifold Geometry.md",
+      "path": "03_Corpus_Snapshots_and_Copies/[COPY] SheafProof-VL v0.3 — Cohomological Proof-Manifold Geometry.md",
       "sha256": "057c72595b876814a15dd1044d1a4a380622687e6fd596769c016925538bd2ec"
     },
     {
@@ -408,9 +408,9 @@
       "sha256": "1a9924b98bacb955b7924a9ec2bfe37390535633893c6b253c5cc1eee4287f19"
     },
     {
-      "bytes": 218153,
+      "bytes": 216905,
       "path": "03_Corpus_Snapshots_and_Copies/[COPY] VOL_4_DEVELOPMENT_ARTIFACTS_AND_VERIFICATION_MATRIX.md",
-      "sha256": "f1f72a6b6eab44186a1ca1165dab2c59ecc03cc1a6ab89817d86e2f1db8e320e"
+      "sha256": "318bb08f195c6a10c6c701f34338e6a18a5e3de01b16043531e400ab34d76e1b"
     },
     {
       "bytes": 8379,
@@ -1773,9 +1773,9 @@
       "sha256": "4c3c8a56e69771757ddf849cee607678c49cda13f93b1c9e55e9df5fcbdf1352"
     }
   ],
-  "manifest_sha256": "41ca89db4f19c8466f55c4dddefdd53471ef87b091573f2b9758225fa8d9cd5e",
+  "manifest_sha256": "fda313b60d1d6934c900a4f17a685c73465e824c109fe7c99ecabefd3e678f14",
   "max_file_bytes": 6758414,
   "repo": "Kier73/S.A.V.C.E",
   "schema": "vld.repo-manifest.v1",
-  "total_bytes": 38953357
+  "total_bytes": 38952573
 }
