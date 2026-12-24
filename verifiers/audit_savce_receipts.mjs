@@ -58,8 +58,13 @@ function walkFiles(dir, out = []) {
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const allFiles = walkFiles(root).sort();
+const externalDependencyDirs = new Set(["I_star", "VLD Genomic-Algebra"]);
+function isExternalDependency(file) {
+  return path.relative(root, file).split(path.sep).some(part => externalDependencyDirs.has(part));
+}
 const targets = allFiles.filter(
-  f => f.endsWith("final_audit_certification.json") || f.endsWith("_receipt.json")
+  f => !isExternalDependency(f) &&
+    (f.endsWith("final_audit_certification.json") || f.endsWith("_receipt.json"))
 );
 
 if (targets.length === 0) {
