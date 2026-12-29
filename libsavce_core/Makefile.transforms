@@ -1,0 +1,54 @@
+# SAVCE x I_star Holonomy-Sealed Transformation Library 4-ISA Zero-Float Makefile
+# Additive companion Makefile (leaves MANIFEST.json-pinned libsavce_core/Makefile untouched).
+
+CC_X86     := gcc
+CC_AARCH64 := aarch64-linux-gnu-gcc
+CC_RISCV64 := riscv64-linux-gnu-gcc
+CC_WASM    := clang --target=wasm32
+WASM_LD    := wasm-ld
+
+CFLAGS_COMMON  := -O2 -std=c11 -Wall -Wextra -Werror -Iinclude -fno-tree-vectorize -fno-tree-slp-vectorize
+CFLAGS_X86_ZF  := $(CFLAGS_COMMON) -mno-sse -mno-sse2 -mno-mmx -mno-avx -msoft-float
+CFLAGS_AARCH64 := $(CFLAGS_COMMON) -mgeneral-regs-only
+CFLAGS_RISCV64 := $(CFLAGS_COMMON)
+CFLAGS_WASM    := -O2 -std=c11 -Wall -Wextra -Werror -Iinclude -ffreestanding -fno-builtin -nostdlib
+
+HT_SRCS := src/savce_holonomy_transforms.c src/savce_istar_canonical_tables.c src/savce_sha256_portable.c src/savce_ground_abi.c
+
+.PHONY: all clean
+
+all: \
+	build/test_ht_x86_64 \
+	build/test_ht_aarch64 \
+	build/test_ht_riscv64 \
+	wasm/savce_holonomy_transforms.wasm
+
+build/test_ht_x86_64: tests/test_holonomy_transforms_cli.c $(HT_SRCS) include/savce_holonomy_transforms.h
+	$(CC_X86) $(CFLAGS_X86_ZF) -o $@ tests/test_holonomy_transforms_cli.c $(HT_SRCS)
+
+build/test_ht_aarch64: tests/test_holonomy_transforms_cli.c $(HT_SRCS) include/savce_holonomy_transforms.h
+	$(CC_AARCH64) $(CFLAGS_AARCH64) -static -o $@ tests/test_holonomy_transforms_cli.c $(HT_SRCS)
+
+build/test_ht_riscv64: tests/test_holonomy_transforms_cli.c $(HT_SRCS) include/savce_holonomy_transforms.h
+	$(CC_RISCV64) $(CFLAGS_RISCV64) -static -o $@ tests/test_holonomy_transforms_cli.c $(HT_SRCS)
+
+build/ht_core_wasm32.o: src/savce_holonomy_transforms.c include/savce_holonomy_transforms.h
+	$(CC_WASM) $(CFLAGS_WASM) -c $< -o $@
+
+build/ht_tables_wasm32.o: src/savce_istar_canonical_tables.c
+	$(CC_WASM) $(CFLAGS_WASM) -c $< -o $@
+
+build/ht_entry_wasm32.o: tests/wasm_holonomy_transforms_entry.c include/savce_holonomy_transforms.h
+	$(CC_WASM) $(CFLAGS_WASM) -c $< -o $@
+
+wasm/savce_holonomy_transforms.wasm: build/ht_entry_wasm32.o build/ht_core_wasm32.o build/ht_tables_wasm32.o build/savce_core_wasm32.o
+	mkdir -p wasm
+	$(WASM_LD) --no-entry \
+		--export=savce_ht_in_buf_ptr \
+		--export=savce_ht_out_vec_ptr \
+		--export=savce_ht_result_ptr \
+		--export=savce_ht_exec_packet \
+		$^ -o $@
+
+clean:
+	rm -f build/test_ht_x86_64 build/test_ht_aarch64 build/test_ht_riscv64 build/ht_*_wasm32.o wasm/savce_holonomy_transforms.wasm
