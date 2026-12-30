@@ -286,7 +286,7 @@
     "author": "Kier73 <kier73research@gmail.com>",
     "created_at": "2026-12-29T16:20:00Z",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "461ac713bc746c945de03b2c69d6b78bfd8a339450b76eea4bdde54767ff219b",
+    "envelope_sha256": "4602057bd6c8a7c3852dfd5d8a69454fe89ac2800bb6a55ee6fa1144b2521272",
     "source_repository": "SAVCE"
   },
   "resource_requirements": {
