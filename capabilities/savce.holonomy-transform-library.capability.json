@@ -2,11 +2,14 @@
   "compatibility": {
     "envelope_schema": "vl.capability-envelope.v1",
     "platforms": [
-      "windows",
+      "darwin",
       "linux",
-      "darwin"
+      "windows"
     ],
-    "python": ">=3.11"
+    "python": ">=3.11",
+    "protocol_version": "vl.capability-envelope.v1",
+    "python_min": "3.11",
+    "zero_float_wire": true
   },
   "dependencies": [
     {
@@ -55,255 +58,139 @@
   ],
   "identity": "savce.holonomy-transform-library",
   "input_contract": {
-    "properties": {
-      "input_vec": {
-        "items": {
-          "type": "integer"
-        },
-        "max_items": 256,
-        "min_items": 2,
-        "type": "array"
-      },
-      "run_adversarial_audit": {
-        "type": "boolean"
-      },
-      "run_wsl_3isa": {
-        "type": "boolean"
-      },
-      "steps": {
-        "items": {
-          "properties": {
-            "op": {
-              "max": 7,
-              "min": 1,
-              "type": "integer"
-            },
-            "param": {
-              "type": "integer"
-            },
-            "step_tag": {
-              "min": 0,
-              "type": "integer"
-            }
-          },
-          "required": [
-            "op"
-          ],
-          "type": "object"
-        },
-        "max_items": 32,
-        "min_items": 1,
-        "type": "array"
-      }
-    },
-    "required": [
+    "schema": "vl.contract.v1",
+    "media_type": "application/json",
+    "required_fields": [
       "input_vec",
       "steps"
     ],
-    "schema": "vl.contract.v1",
-    "type": "object",
-    "media_type": "application/json"
+    "field_types": {
+      "input_vec": "list",
+      "run_adversarial_audit": "bool",
+      "run_wsl_3isa": "bool",
+      "steps": "list"
+    },
+    "required_invariants": []
   },
   "intention": {
     "domain": "cross-substrate-holonomy-transforms",
     "goal": "Execute zero-float invariant-preserving transformations (Sylvester FWHT, bijective signed permutations, reversible ARX Feistel, bitset256 sign flips) sealed by I_star canonical (2I)^8 non-Abelian holonomy across Python, 3-ISA native C11 (x86_64, aarch64, riscv64), and 0-import wasm32.",
     "operations": [
+      "audit_commutator_reordering",
       "execute_holonomy_transform_chain",
-      "verify_5substrate_parity",
-      "audit_commutator_reordering"
+      "verify_5substrate_parity"
     ],
     "tags": [
-      "savce",
-      "istar",
-      "holonomy",
-      "fwht",
-      "zero-float",
-      "wasm32",
-      "zero-import",
       "4-isa",
       "aarch64",
-      "riscv64"
+      "fwht",
+      "holonomy",
+      "istar",
+      "riscv64",
+      "savce",
+      "wasm32",
+      "zero-float",
+      "zero-import"
     ]
   },
   "invariants": [
-    {
-      "description": "Strictly zero floating-point tokens",
-      "field": "contains_float",
-      "id": "inv.zero_float",
-      "op": "eq",
-      "value": false
-    },
-    {
-      "description": "WASM module has 0 external imports",
-      "field": "wasm_import_count",
-      "id": "inv.zero_import_wasm",
-      "op": "eq",
-      "value": 0
-    },
-    {
-      "description": "Matches I_star canonical 128x128 Cayley table SHA-256",
-      "field": "table_sha256",
-      "id": "inv.canonical_table",
-      "op": "eq",
-      "value": "90e3d2062e8bed34f9b32c707e441c18a86d996e246a71238041dc9095a8183f"
-    },
-    {
-      "description": "Bit-exact digest & holonomy parity across all active substrates",
-      "field": "bit_exact_cross_substrate_parity",
-      "id": "inv.parity",
-      "op": "eq",
-      "value": true
-    },
-    {
-      "description": "Exact zero-copy (2I)^8 rollback to identity",
-      "field": "rollback_exact",
-      "id": "inv.rollback",
-      "op": "eq",
-      "value": true
-    },
-    {
-      "description": "Canonical SHA-256 chain seal",
-      "field": "chain_sha256",
-      "id": "inv.chain_sha256",
-      "op": "sha256_hex"
-    }
+    "inv.canonical_table",
+    "inv.chain_sha256",
+    "inv.parity",
+    "inv.rollback",
+    "inv.zero_float",
+    "inv.zero_import_wasm"
   ],
   "output_contract": {
-    "properties": {
-      "adjacent_non_abelian": {
-        "min": 0,
-        "type": "integer"
-      },
-      "bit_exact_cross_substrate_parity": {
-        "type": "boolean"
-      },
-      "chain_sha256": {
-        "max_length": 64,
-        "min_length": 64,
-        "type": "string"
-      },
-      "contains_float": {
-        "type": "boolean"
-      },
-      "energy_in_folded": {
-        "type": "object"
-      },
-      "energy_out_folded": {
-        "type": "object"
-      },
-      "holonomy_hex": {
-        "max_length": 16,
-        "min_length": 16,
-        "type": "string"
-      },
-      "output_vec": {
-        "items": {
-          "type": "integer"
-        },
-        "type": "array"
-      },
-      "permutations_detected": {
-        "min": 0,
-        "type": "integer"
-      },
-      "permutations_tested": {
-        "min": 0,
-        "type": "integer"
-      },
-      "replay_detected": {
-        "type": "boolean"
-      },
-      "rollback_exact": {
-        "type": "boolean"
-      },
-      "status": {
-        "enum": [
-          "verified",
-          "refused"
-        ],
-        "type": "string"
-      },
-      "step_count": {
-        "min": 1,
-        "type": "integer"
-      },
-      "substrate_count": {
-        "min": 2,
-        "type": "integer"
-      },
-      "substrates_verified": {
-        "items": {
-          "type": "string"
-        },
-        "type": "array"
-      },
-      "table_sha256": {
-        "max_length": 64,
-        "min_length": 64,
-        "type": "string"
-      },
-      "vec_len": {
-        "min": 2,
-        "type": "integer"
-      },
-      "wasm_bytes": {
-        "min": 1,
-        "type": "integer"
-      },
-      "wasm_import_count": {
-        "max": 0,
-        "min": 0,
-        "type": "integer"
-      }
-    },
-    "required": [
-      "contains_float",
-      "status",
-      "table_sha256",
-      "vec_len",
-      "step_count",
-      "wasm_bytes",
-      "wasm_import_count",
-      "substrates_verified",
-      "substrate_count",
+    "schema": "vl.contract.v1",
+    "media_type": "application/json",
+    "provided_fields": [
+      "adjacent_non_abelian",
       "bit_exact_cross_substrate_parity",
-      "holonomy_hex",
       "chain_sha256",
+      "contains_float",
       "energy_in_folded",
       "energy_out_folded",
-      "rollback_exact",
-      "adjacent_non_abelian",
-      "permutations_tested",
+      "holonomy_hex",
+      "output_vec",
       "permutations_detected",
+      "permutations_tested",
       "replay_detected",
-      "output_vec"
+      "rollback_exact",
+      "status",
+      "step_count",
+      "substrate_count",
+      "substrates_verified",
+      "table_sha256",
+      "vec_len",
+      "wasm_bytes",
+      "wasm_import_count"
     ],
-    "schema": "vl.contract.v1",
-    "type": "object",
-    "media_type": "application/json"
+    "field_types": {
+      "adjacent_non_abelian": "int",
+      "bit_exact_cross_substrate_parity": "bool",
+      "chain_sha256": "str",
+      "contains_float": "bool",
+      "energy_in_folded": "dict",
+      "energy_out_folded": "dict",
+      "holonomy_hex": "str",
+      "output_vec": "list",
+      "permutations_detected": "int",
+      "permutations_tested": "int",
+      "replay_detected": "bool",
+      "rollback_exact": "bool",
+      "status": "str",
+      "step_count": "int",
+      "substrate_count": "int",
+      "substrates_verified": "list",
+      "table_sha256": "str",
+      "vec_len": "int",
+      "wasm_bytes": "int",
+      "wasm_import_count": "int"
+    },
+    "guaranteed_invariants": []
   },
   "provenance": {
     "author": "Kier73 <kier73research@gmail.com>",
     "created_at": "2026-12-29T16:20:00Z",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "4602057bd6c8a7c3852dfd5d8a69454fe89ac2800bb6a55ee6fa1144b2521272",
-    "source_repository": "SAVCE"
+    "envelope_sha256": "00999aef81b86525c7f2629612d88ae27f93da0313ea438a30db63f886943fa6",
+    "source_repository": "SAVCE",
+    "source_revision": "e8ec655c68f41a4857a8cde67ebbab554e4c0845",
+    "created_by": "Kier73 <kier73research@gmail.com>",
+    "lineage_kind": "atomic_peer",
+    "parent_capabilities": [],
+    "supersedes": null
   },
   "resource_requirements": {
     "deterministic": true,
     "max_memory_bytes": 67108864,
     "max_wall_seconds": 30,
-    "network_policy": "none"
+    "network_policy": "none",
+    "max_memory_mb": 64,
+    "max_time_ms": 30000,
+    "network_required": false,
+    "external_packages": []
   },
   "schema": "vl.capability-envelope.v1",
   "source_repository": "SAVCE",
-  "source_revision": "c595fa700c0bae0c8b05a032fbc58a0623e4589d",
+  "source_revision": "e8ec655c68f41a4857a8cde67ebbab554e4c0845",
   "verification_evidence": {
     "failed_count": 0,
     "passed": true,
     "protocol": "5-substrate bit-exact parity (Python, x86_64, qemu-aarch64, qemu-riscv64, 0-import wasm32) + 23/23 permutation & replay commutator trap",
-    "status": "verified",
-    "suite": "tests/test_holonomy_transform_library.py"
+    "status": "VERIFIED",
+    "suite": "tests/test_holonomy_transform_library.py",
+    "verifier": "GitHub Actions SAVCE CI",
+    "workflow": "SAVCE CI",
+    "workflow_run_id": 52770069001,
+    "source_revision": "e8ec655c68f41a4857a8cde67ebbab554e4c0845",
+    "result": "success",
+    "checks_passed": 1,
+    "test_vectors": [
+      "tests/test_holonomy_transform_library.py"
+    ],
+    "evidence_digest": "f47e6f11e943b3f57611742f81ab38a36d4178140c8d4e7225ab0e1c56bb9daa"
   },
   "version": "1.0.0"
 }
