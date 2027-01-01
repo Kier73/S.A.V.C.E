@@ -6,8 +6,8 @@
       "linux",
       "windows"
     ],
-    "python": ">=3.11",
     "protocol_version": "vl.capability-envelope.v1",
+    "python": ">=3.11",
     "python_min": "3.11",
     "zero_float_wire": true
   },
@@ -58,19 +58,19 @@
   ],
   "identity": "savce.holonomy-transform-library",
   "input_contract": {
-    "schema": "vl.contract.v1",
-    "media_type": "application/json",
-    "required_fields": [
-      "input_vec",
-      "steps"
-    ],
     "field_types": {
       "input_vec": "list",
       "run_adversarial_audit": "bool",
       "run_wsl_3isa": "bool",
       "steps": "list"
     },
-    "required_invariants": []
+    "media_type": "application/json",
+    "required_fields": [
+      "input_vec",
+      "steps"
+    ],
+    "required_invariants": [],
+    "schema": "vl.contract.v1"
   },
   "intention": {
     "domain": "cross-substrate-holonomy-transforms",
@@ -102,7 +102,29 @@
     "inv.zero_import_wasm"
   ],
   "output_contract": {
-    "schema": "vl.contract.v1",
+    "field_types": {
+      "adjacent_non_abelian": "int",
+      "bit_exact_cross_substrate_parity": "bool",
+      "chain_sha256": "str",
+      "contains_float": "bool",
+      "energy_in_folded": "dict",
+      "energy_out_folded": "dict",
+      "holonomy_hex": "str",
+      "output_vec": "list",
+      "permutations_detected": "int",
+      "permutations_tested": "int",
+      "replay_detected": "bool",
+      "rollback_exact": "bool",
+      "status": "str",
+      "step_count": "int",
+      "substrate_count": "int",
+      "substrates_verified": "list",
+      "table_sha256": "str",
+      "vec_len": "int",
+      "wasm_bytes": "int",
+      "wasm_import_count": "int"
+    },
+    "guaranteed_invariants": [],
     "media_type": "application/json",
     "provided_fields": [
       "adjacent_non_abelian",
@@ -126,71 +148,49 @@
       "wasm_bytes",
       "wasm_import_count"
     ],
-    "field_types": {
-      "adjacent_non_abelian": "int",
-      "bit_exact_cross_substrate_parity": "bool",
-      "chain_sha256": "str",
-      "contains_float": "bool",
-      "energy_in_folded": "dict",
-      "energy_out_folded": "dict",
-      "holonomy_hex": "str",
-      "output_vec": "list",
-      "permutations_detected": "int",
-      "permutations_tested": "int",
-      "replay_detected": "bool",
-      "rollback_exact": "bool",
-      "status": "str",
-      "step_count": "int",
-      "substrate_count": "int",
-      "substrates_verified": "list",
-      "table_sha256": "str",
-      "vec_len": "int",
-      "wasm_bytes": "int",
-      "wasm_import_count": "int"
-    },
-    "guaranteed_invariants": []
+    "schema": "vl.contract.v1"
   },
   "provenance": {
     "author": "Kier73 <kier73research@gmail.com>",
     "created_at": "2026-12-29T16:20:00Z",
-    "digest_algorithm": "sha256",
-    "envelope_sha256": "00999aef81b86525c7f2629612d88ae27f93da0313ea438a30db63f886943fa6",
-    "source_repository": "SAVCE",
-    "source_revision": "e8ec655c68f41a4857a8cde67ebbab554e4c0845",
     "created_by": "Kier73 <kier73research@gmail.com>",
+    "digest_algorithm": "sha256",
+    "envelope_sha256": "e20111d17633b771aec462d4117bc4058dfc95391578c60af892128725dd37b4",
     "lineage_kind": "atomic_peer",
     "parent_capabilities": [],
+    "source_repository": "SAVCE",
+    "source_revision": "e8ec655c68f41a4857a8cde67ebbab554e4c0845",
     "supersedes": null
   },
   "resource_requirements": {
     "deterministic": true,
+    "external_packages": [],
     "max_memory_bytes": 67108864,
-    "max_wall_seconds": 30,
-    "network_policy": "none",
     "max_memory_mb": 64,
     "max_time_ms": 30000,
-    "network_required": false,
-    "external_packages": []
+    "max_wall_seconds": 30,
+    "network_policy": "none",
+    "network_required": false
   },
   "schema": "vl.capability-envelope.v1",
   "source_repository": "SAVCE",
   "source_revision": "e8ec655c68f41a4857a8cde67ebbab554e4c0845",
   "verification_evidence": {
+    "checks_passed": 1,
+    "evidence_digest": "f47e6f11e943b3f57611742f81ab38a36d4178140c8d4e7225ab0e1c56bb9daa",
     "failed_count": 0,
     "passed": true,
     "protocol": "5-substrate bit-exact parity (Python, x86_64, qemu-aarch64, qemu-riscv64, 0-import wasm32) + 23/23 permutation & replay commutator trap",
+    "result": "success",
+    "source_revision": "e8ec655c68f41a4857a8cde67ebbab554e4c0845",
     "status": "VERIFIED",
     "suite": "tests/test_holonomy_transform_library.py",
-    "verifier": "GitHub Actions SAVCE CI",
-    "workflow": "SAVCE CI",
-    "workflow_run_id": 52770069001,
-    "source_revision": "e8ec655c68f41a4857a8cde67ebbab554e4c0845",
-    "result": "success",
-    "checks_passed": 1,
     "test_vectors": [
       "tests/test_holonomy_transform_library.py"
     ],
-    "evidence_digest": "f47e6f11e943b3f57611742f81ab38a36d4178140c8d4e7225ab0e1c56bb9daa"
+    "verifier": "GitHub Actions SAVCE CI",
+    "workflow": "SAVCE CI",
+    "workflow_run_id": 52770069001
   },
   "version": "1.0.0"
 }
