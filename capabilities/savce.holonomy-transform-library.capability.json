@@ -50,11 +50,11 @@
       "sha256": "fd5beb359aa180b5ea51bb3849750bd5493cdad12b625c6a40bc073cdfd24060"
     },
     {
+      "entrypoint": "verifiers/savce_holonomy_wasm_runner.mjs",
       "id": "savce_holonomy_wasm_runner",
       "kind": "data_artifact",
       "path": "verifiers/savce_holonomy_wasm_runner.mjs",
-      "sha256": "0a487e92e84d01c1764b698a192b535ba07dad0829cb345378bb2d0e3fd734e0",
-      "entrypoint": "verifiers/savce_holonomy_wasm_runner.mjs"
+      "sha256": "0a487e92e84d01c1764b698a192b535ba07dad0829cb345378bb2d0e3fd734e0"
     }
   ],
   "identity": "savce.holonomy-transform-library",
@@ -156,12 +156,12 @@
     "created_at": "2026-12-29T16:20:00Z",
     "created_by": "Kier73 <kier73research@gmail.com>",
     "digest_algorithm": "sha256",
+    "envelope_sha256": "1e63003da28aa3c8c0bc01986192585865c3dd535455de7e38e9dd7a6493fde6",
     "lineage_kind": "atomic_peer",
     "parent_capabilities": [],
     "source_repository": "SAVCE",
     "source_revision": "e8ec655c68f41a4857a8cde67ebbab554e4c0845",
-    "supersedes": null,
-    "envelope_sha256": "e6fb72e7cc99b6133671403a6a45b3f98ab6a00cff314e6a79a637eed5f17a3d"
+    "supersedes": null
   },
   "resource_requirements": {
     "deterministic": true,
