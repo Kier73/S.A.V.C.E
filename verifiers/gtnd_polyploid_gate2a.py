@@ -17,17 +17,21 @@ from __future__ import annotations
 import hashlib
 import struct
 import sys
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any
 
-_ROOT = Path(__file__).resolve().parents[1]
-_VLD_GA_SRC = _ROOT / "VLD Genomic-Algebra" / "src"
-_ISTAR_PY = _ROOT / "I_star" / "istar-subos" / "python"
-_ISTAR_SPEC = _ROOT / "I_star" / "istar-subos" / "spec"
-for _p in (_VLD_GA_SRC, _ISTAR_PY, _ISTAR_SPEC):
-    if str(_p) not in sys.path:
-        sys.path.insert(0, str(_p))
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+_WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
+for _base in (_WORKSPACE_ROOT, _REPO_ROOT):
+    for _p in (
+        _base / "VLD Genomic-Algebra" / "src",
+        _base / "I_star" / "istar-subos" / "python",
+        _base / "I_star" / "istar-subos" / "spec",
+    ):
+        if _p.is_dir() and str(_p) not in sys.path:
+            sys.path.insert(0, str(_p))
 
 from istar_subos import IStarALU
 from vld_genomic_algebra.gtn_delta_adapter import (
@@ -52,7 +56,7 @@ def _pack_sav7_wal_record(
     step_index: int,
     page_id: int,
     flags: int,
-    deltas: Sequence[Tuple[int, int, int, int]],
+    deltas: Sequence[tuple[int, int, int, int]],
     prev_digest: bytes,
     state_digest: bytes,
 ) -> bytes:
@@ -82,7 +86,7 @@ class PolyploidOverlaySlot:
     slot_id: int
     task_name: str
     holonomy_elem_2i: int
-    delta_q16: Tuple[int, ...]
+    delta_q16: tuple[int, ...]
     gtnd_header_sha256: str
     wal_record_168b: bytes
 
@@ -97,19 +101,19 @@ class GTNDPolyploidGate2A:
         vals = []
         for v in base_weights_q16:
             if isinstance(v, bool) or not isinstance(v, int):
-                raise ValueError(f"base_weights_q16 elements must be int, got {type(v).__name__}")
+                raise TypeError(f"base_weights_q16 elements must be int, got {type(v).__name__}")
             if v < _I32_MIN or v > _I32_MAX:
                 raise ValueError(f"base_weights_q16 element {v} overflows int32")
             vals.append(v)
-        self._base: Tuple[int, ...] = tuple(vals)
+        self._base: tuple[int, ...] = tuple(vals)
         self._base_sha256: str = hashlib.sha256(
             struct.pack("<" + str(len(self._base)) + "i", *self._base)
         ).hexdigest()
         self._alu = IStarALU()
-        self._slots: Dict[str, PolyploidOverlaySlot] = {}
-        self._slot_order: List[str] = []
+        self._slots: dict[str, PolyploidOverlaySlot] = {}
+        self._slot_order: list[str] = []
         self._next_slot_id: int = 0
-        self._wal_records: List[bytes] = []
+        self._wal_records: list[bytes] = []
         self._state_digest: bytes = bytes.fromhex(self._base_sha256)
         self._holonomy_acc: int = 0  # identity in 2I
 
@@ -132,7 +136,7 @@ class GTNDPolyploidGate2A:
         *,
         contradiction_ppm: int = 0,
         max_h1_ppm: int = 50000,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Admit a new task as an immutable `.gtnd` 2I-sheaf polyploid overlay without mutating base."""
         if len(target_weights_q16) != len(self._base):
             raise ValueError("target_weights_q16 length must match base_weights_q16")
@@ -151,10 +155,10 @@ class GTNDPolyploidGate2A:
             raise ValueError(f"Polyploid capacity N_max={N_MAX_POLYPLOID} exceeded")
 
         _I32_MIN, _I32_MAX = -(1 << 31), (1 << 31) - 1
-        delta_list: List[int] = []
+        delta_list: list[int] = []
         for t, b in zip(target_weights_q16, self._base):
             if isinstance(t, bool) or not isinstance(t, int):
-                raise ValueError(f"target_weights_q16 elements must be int, got {type(t).__name__}")
+                raise TypeError(f"target_weights_q16 elements must be int, got {type(t).__name__}")
             d = t - b
             if d < _I32_MIN or d > _I32_MAX:
                 raise ValueError(f"Overlay delta {d} overflows signed int32")
@@ -179,7 +183,7 @@ class GTNDPolyploidGate2A:
 
         slot_id = self._next_slot_id
         # Non-central 2I generator in [2..119] (excludes center Z(2I) = {0, 1})
-        h_name = hashlib.sha256(f"gtnd.2i.slot:{slot_id}:{task_name}".encode("utf-8")).digest()
+        h_name = hashlib.sha256(f"gtnd.2i.slot:{slot_id}:{task_name}".encode()).digest()
         gen_2i = (int.from_bytes(h_name[:2], "little") % 118) + 2
         new_hol = self._alu.mul(self._holonomy_acc, gen_2i)
         if new_hol >= 120:
@@ -244,7 +248,7 @@ class GTNDPolyploidGate2A:
             "wal_record_bytes": len(wal_rec),
         }
 
-    def effective_weights(self, task_name: Optional[str] = None) -> Tuple[int, ...]:
+    def effective_weights(self, task_name: str | None = None) -> tuple[int, ...]:
         """Materialize effective Q16.16 weights for `task_name` (or immutable base if None)."""
         if task_name is None:
             return self._base
@@ -263,7 +267,7 @@ class GTNDPolyploidGate2A:
         task_names: Sequence[str],
         *,
         max_h1_ppm: int = 50000,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Compose multiple mounted `.gtnd` Skill Cartridges via 2I-sheaf superposition.
 
         Verifies pairwise sheaf H^1 == 0 (within `max_h1_ppm`) across all requested cartridges
@@ -274,7 +278,7 @@ class GTNDPolyploidGate2A:
         if isinstance(max_h1_ppm, bool) or not isinstance(max_h1_ppm, int) or max_h1_ppm < 0:
             raise ValueError("max_h1_ppm must be a non-negative integer")
         seen: set[str] = set()
-        slots: List[PolyploidOverlaySlot] = []
+        slots: list[PolyploidOverlaySlot] = []
         for name in task_names:
             if name in seen:
                 raise ValueError(f"Duplicate task_name in composition: {name!r}")
@@ -299,7 +303,7 @@ class GTNDPolyploidGate2A:
 
         # Compose deltas on top of immutable base with int32 bounds check
         _I32_MIN, _I32_MAX = -(1 << 31), (1 << 31) - 1
-        composed_weights: List[int] = []
+        composed_weights: list[int] = []
         composed_hol = 0
         for s in slots:
             composed_hol = self._alu.mul(composed_hol, s.holonomy_elem_2i)
@@ -331,7 +335,7 @@ class GTNDPolyploidGate2A:
             "task_names": list(task_names),
         }
 
-    def revoke_task_overlay(self, task_name: str) -> Dict[str, Any]:
+    def revoke_task_overlay(self, task_name: str) -> dict[str, Any]:
         """Cleanly revoke a mounted `.gtnd` Skill Cartridge without touching the base `.gtn` model.
 
         Emits a 168-byte SAV7 WAL64 revocation record (flags = 0xC000 | slot_id) and guarantees
@@ -349,7 +353,7 @@ class GTNDPolyploidGate2A:
 
         prev_dg = self._state_digest
         revoke_tag = hashlib.sha256(
-            f"gtnd.revoke:{slot.slot_id}:{task_name}:{slot.gtnd_header_sha256}".encode("utf-8")
+            f"gtnd.revoke:{slot.slot_id}:{task_name}:{slot.gtnd_header_sha256}".encode()
         ).digest()
         new_dg = _sha256_bytes(prev_dg + revoke_tag)
 
@@ -378,7 +382,7 @@ class GTNDPolyploidGate2A:
         acc = 0
         for remaining_name in self._slot_order:
             h_name = hashlib.sha256(
-                f"gtnd.2i.slot:{self._slots[remaining_name].slot_id}:{remaining_name}".encode("utf-8")
+                f"gtnd.2i.slot:{self._slots[remaining_name].slot_id}:{remaining_name}".encode()
             ).digest()
             gen_2i = (int.from_bytes(h_name[:2], "little") % 118) + 2
             acc = self._alu.mul(acc, gen_2i)
