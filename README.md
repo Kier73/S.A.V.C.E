@@ -1,99 +1,88 @@
-# S.A.V.C.E — Substrate Agnostic Virtual Computation Explorations
+# S.A.V.C.E (Substrate Agnostic Virtual Computation Explorations)
 
-**Compiled Resonant Intuition vs. Explicit Runtime Search: A Zero-Float, Cross-Substrate Mathematical & Silicon Research Program Spanning Theorems T-01 through T-31, Stages 1–40, PIX-001..014, Consolidation v1, and Gate 4 Hardware/Kernel Isolation.**
+SAVCE defines zero-float fixed-point arithmetic laws, dual-language receipt auditors, portable C11 verification primitives, and holonomy transform libraries shared across the Virtual Layer ecosystem. It inspects JSON receipts, manifests, and holonomy transform payloads, and it outputs deterministic pass/refusal audits and zero-float capability receipts.
 
----
+| Field | Value |
+|---|---|
+| Ecosystem role | Zero-float audit standard, portable C11 verification core (`libsavce_core`), and holonomy transform library (`savce.holonomy-transform-library`). |
+| Status | Verified locally (13 pytest tests pass; 57/57 receipts pass both Python and Node.js zero-float auditors; `MANIFEST.json` verified). |
+| Runtime | Python >=3.10 (zero third-party dependencies), Node.js >=18 (`verifiers/audit_savce_receipts.mjs`), optional Linux GCC C11 (`-mno-sse`). |
+| Verification | `python -m pytest -q && python verifiers/audit_savce_receipts.py && node verifiers/audit_savce_receipts.mjs` |
+| Upstream / Downstream | `I_star` (optional) -> `V.I.P`, plus shared zero-float laws across `vDNA-Lang`, `VLD Genomic-Algebra`, and `Virtual Layer Observer`. |
 
-## Core Research Thesis & Governing Equations
+## Implemented Behavior
 
-SAVCE unifies physical wave substrates, non-Abelian consensus, cellular sheaf cohomology, zero-float fixed-point silicon, and external HTTP-206 neural streaming around one operational loop:
+- Enforces SAVCE Theorem T-06 raw-token JSON float rejection across all 57 repository certification and stage receipts (`39` `*final_audit_certification.json` and `18` `*_receipt.json`) in independent zero-import Python (`verifiers/audit_savce_receipts.py`) and Node.js (`verifiers/audit_savce_receipts.mjs`) auditors.
+- Verifies `MANIFEST.json` domain-separated SHA-256 integrity, byte sizes, file hashes, and `contains_float: false` across all tracked repository files.
+- Surfaces 27 portable zero-float C11 source/header/test and Verilog RTL files in `libsavce_core/` (`dual_auditor_v5.c`, `savce_wal_v2.c`, `savce_sha256_portable.c`, `savce_ground_abi.c`, and v2 bridge modules) with zero `float`, `double`, or `<math.h>` tokens.
+- Evaluates Gate-2a polyploid zero-forgetting checks (`verifiers/gtnd_polyploid_gate2a.py`) against sibling `I_star` and `VLD Genomic-Algebra` primitives.
+- Exports the 15-key zero-float capability manifest (`capabilities/savce.holonomy-transform-library.capability.json`).
 
-1. **Compiled Intuition (Passive Resonant Reception):** $O(1)$ geometric/algebraic filters (`PG(d, F_2)` zero-multiplier Sylvester FWHT flag-prisms, `Spin(4) = 2I × 2I` / `2I^3` exact $\mathbb{Z}[\phi]$ holonomy gates, pairwise NOC-002 MoE certificates) handle stationary structure without paying iterative search overhead.
-2. **Event-Driven Mismatch Gating (T-09, T-14):** AR(1)-whitened Huber-CUSUM normalized by exact sensor innovation propagation $\sigma_{\text{innov}} = \sigma_w \sqrt{1 + a^2 + ((1-a)\beta_1)^2}$, conservative zero-trig $S^3$ equator guards $|q.w| \le \varepsilon \ggg 1$, and Moore-quotient Verilog-2001 FSMs stay dark under routine noise.
-3. **Explicit Runtime Search (Certified Online Recompile, T-20):** Bounded integer search wakes strictly on regime shifts or observability cliffs, committing new compiled laws only after held-out certification.
+## Scope and Non-Claims
 
-### Key Governing Laws
-- **Zero-Float Q16.16 Ties-to-Even Arithmetic (T-14, Layer I):**
-  $$a \otimes_{16} b = \operatorname{sat}_{32}\!\left(\operatorname{round\_half\_even}\!\left(\frac{a \cdot b}{2^{16}}\right)\right), \qquad \texttt{contains\_float} = \mathsf{False}$$
-- **Zero-Multiplier Projective Haar Flag-Prisms & Sylvester FWHT Factorization (T-18, T-19, T-24, T-26, T-28):**
-  $$I_{2^{d+1}-1}[B_{2^{k+1}}] \cdot B_{k,\text{int}} = 2^{d-1-k} R_k, \qquad R_k^\top R_k = 2^{k+1} I \implies \text{exact dyadic recovery via } \gg d \text{ (0 multipliers, 0 ROM)}$$
-- **Non-Abelian $2I$ Gauge Sheaf, Discrete Bianchi Identity & $K_5$ 5-Class Taxonomy (T-22, T-27, T-29, T-30):**
-  $$U_{t+1}(u \to v) = g_v U_t(u \to v) g_u^{-1}, \qquad W_0^{-1} W_2^{-1} W_1 (e_0^{-1} W_3 e_0) = 1$$
-  On $K_5 = \Delta^4$ (10 edges, 10 faces, $d_{\min}=4$ edges, 40D chord $2/\phi = 1.2361$): `0` frustrated faces = Flat; `3` = 1-edge nilpotent heal; `4` = 2-edge collusion fail-closed; `6` + intact opposite $K_4$ = rogue vertex isolated; `7–10` = split-brain refused.
-- **Exact-$\mathbb{Q}$ Sheaf $H^1$ Obstruction & Prohibition of Majority Voting (T-07, Layer IV):**
-  $$h_1(s) = \sum_{1 \le i < j \le m} \mathbf{1}[s_i \neq s_j] > 0 \implies \texttt{STATUS\_CONFLICT} \quad (\text{majority voting forbidden})$$
-- **5-Adic Ultrametric & VL5Q Lineage (T-07, Layer I):**
-  $$d_5(x, y) = 5^{-v_5(x-y)}, \qquad Q = \prod g_{b_t} \in \mathbb{Z}[1,i,j,k], \qquad N(Q) = 5^K$$
-- **Hash-Chained WAL64 & Strong-ETag `RevisionPin` (Layer II & V):**
-  $$h_k = H(h_{k-1} \parallel \text{seq}_k \parallel \text{payload}_k), \qquad \pi = (\text{uri}, r, \text{etag}, h_B, \gamma, \iota), \qquad H(B^{(r_1)}) = H(B^{(r_2)}) \not\Rightarrow r_1 = r_2$$
+- Seven non-receipt telemetry and warm-lift JSON files (`eg2_lora_mrl_bundle.json`, `eg2_tier2_koopman_hankel_table.json`, `00_specs/eg2_*_report.json`, `savce_v2_master_certification.json`) retain raw floating-point telemetry and stay separated from zero-float certification receipts.
+- Compiled C11 zero-FP disassembly (`objdump`) and SHA-NI WAL throughput figures in [docs/STATUS.md](docs/STATUS.md) apply to Linux GCC builds and archived Consolidation v1 / Gate 4 receipts; they do not execute on native Windows MSVC.
+- Negative certificates are preserved in [docs/STATUS.md](docs/STATUS.md): static $\mathrm{SU}(2)$ Wilson-loop probes do not bypass the $\tilde{O}(2^{n/2})$ BQP isotropic subspace bound above $n = 12$ (`T-12`), and unclipped CUSUM without held-out certification underperforms passive baselines (`T-09`).
+- Precision stratification (`T-31`) confines INT4 tolerance to discrete topological channels; continuous metric NOC-002 routing requires at least INT8.
 
----
+## Verification
 
-## Verified Scorecard & Honest Boundaries
+Run the conformance test suite and both standalone zero-import receipt auditors from the repository root:
 
-| Dimension | Status | Measured Evidence & Honest Boundaries |
-| :--- | :--- | :--- |
-| **Dual-Language Receipt Purity (Local)** | **PROVED & VERIFIED (Local)** | Both `verifiers/audit_savce_receipts.py` and `verifiers/audit_savce_receipts.mjs` verify **57/57** certification & stage receipts (`39` `*final_audit_certification.json` + `18` `*_receipt.json`) strictly zero-float under T-06 raw-token scanning. *Honest Boundary:* `7` non-receipt telemetry/warm-lift JSON tables (`eg2_lora_mrl_bundle.json`, `eg2_tier2_koopman_hankel_table.json`, `00_specs/eg2_*_report.json`, `savce_v2_master_certification.json`) retain raw FP telemetry/weights and are explicitly separated from zero-float certification receipts. |
-| **Portable Zero-Float `libsavce_core` + v2 Stack** | **VERIFIED SOURCE & CERTIFIED (Linux/WSL2)** | Surfaced 27 C11 source/header/test + Verilog RTL files (`dual_auditor_v5.c`, `savce_wal_v2.c`, `savce_sha256_{portable,shani}.c`, `savce_ground_abi.c`, plus unshelled v2 `eg2_runtime.c`, `vipc_transport.c`, `vlk_compactor.c`, `istar_holonomy.{c,v}`, and unified `savce_v2_bridge.c`); `0` `float`/`double`/`<math.h>` tokens locally; `test_v2_bridge` verified zero `libm` and `0` FP opcodes via `objdump`; Consolidation v1 (`6979d4c4...490`) & Gate 4 (`9872d095...e3f`) certified `0` FP ops across all compiled objects and `14.4M entries/s` binary SHA-NI WAL auditing. |
-| **Precision Stratification Floor (T-31)** | **EMPIRICAL BOUNDARY** | Discrete topological channels (`2I^3`, 600-cell $K_5$ Soft-List, 5-adic VL5Q) sustain `99.2%–100%` accuracy at 4-bit INT4; continuous metric NOC-002 routing requires `>= INT8` under the FWHT-32 Parseval envelope (INT4 fails closed to `0%` certs). |
-| **Negative Certificates (T-12, T-09 V1)** | **EXPLICITLY LOGGED** | Static $\mathrm{SU}(2)$ Wilson-loop probes & continuous $S^7$ flows do **not** break Bläser's $\tilde{O}(2^{n/2})$ BQP isotropic subspace wall above $n=12$ (T-12); unclipped CUSUM without held-out certification degrades below always-passive baseline (T-09). |
-
----
-
-## Repository Layout
-
-```text
-SAVCE/
-├── README.md                                                     # This overview & governing equations
-├── LICENSE                                                       # MIT License (2026 Kier73)
-├── MANIFEST.json                                                 # Canonical zero-float SHA-256 repo manifest
-├── .github/workflows/ci.yml                                      # Python + Node.js dual-auditor & Linux C11 zero-FP CI
-├── 00_SAVCE_Master_Index_and_Continuity_Log.md                   # Master index & continuity log
-├── 01_Theorem_Docs_and_Maps/                                     # SAVCE_Theorem_Compendium_v1.0 (T-01..T-31) & Cross-Substrate Map
-├── 02_Exploration_Lab_Notes_and_Suites/                          # Explorations 01–24 lab notes & certified zip suites
-├── 03_Corpus_Snapshots_and_Copies/                               # 44 cross-ecosystem anchor snapshots (conn01–conn07, Lab Notes, VLD/R-CPU/SheafProof)
-├── 04_PIX_001_to_013_SAVCE_External_Navigation_and_Structure/    # PIX-001..013 external navigation & structure specs
-├── EG2_Workspace_Swarm_SAVCE/                                    # Stages 3–40, Consolidation v1, Gate 4 HW/RTL kit & SAVCE_Mathematics_Ledger
-├── 46_savce_pix_v2_eg2_swarm_build/                              # SAVCE × PIX v2 EG2 swarm architecture plan & kit
-├── libsavce_core/                                                # Surfaced portable zero-float C11 ABI, SHA-256, WAL64 v2 & dual_auditor_v5
-├── verifiers/                                                    # Zero-import Python & Node.js T-06 raw-token receipt auditors
-├── tests/test_savce_conformance.py                               # Zero-dependency dual-auditor & purity test suite
-└── savce_exp{1..4}_*.zip                                         # Carleman-ZonoChain, CFSTO-512d & EG2 Berkovich HTTP-206 suites
-```
-
----
-
-## Quickstart & Local Verification
-
-```bash
-# 1. Run the zero-dependency Python + Node.js dual-auditor & purity test suite
-python -m unittest discover -s tests -v
-
-# 2. Run both standalone zero-import receipt auditors directly
+```sh
+python -m pytest -q
 python verifiers/audit_savce_receipts.py
 node verifiers/audit_savce_receipts.mjs
-
-# 3. (Linux / WSL2 with GCC) Compile portable zero-float dual_auditor_v5
-gcc -O3 -std=c11 -Wall -Wextra -Werror -mno-sse -mno-sse2 -mno-mmx -mno-80387 \
-    -Ilibsavce_core/include \
-    libsavce_core/src/savce_sha256_portable.c \
-    libsavce_core/src/savce_ground_abi.c \
-    libsavce_core/src/savce_wal_v2.c \
-    libsavce_core/src/dual_auditor_v5.c \
-    -o dual_auditor_v5
 ```
 
----
+Observed results on cold local runs:
 
-## Virtual Layer Ecosystem Links
+- `python -m pytest -q`: `13 passed` (`0 failed`).
+- `python verifiers/audit_savce_receipts.py`: `[AUDIT PASS] 57/57 SAVCE certification & stage receipts ... strictly zero-float (T-06)` and `MANIFEST.json verified`.
+- `node verifiers/audit_savce_receipts.mjs`: `[NODE AUDIT PASS] 57/57 SAVCE certification & stage receipts strictly zero-float (T-06)` and `MANIFEST.json verified`.
 
-- [**The-Virtual-Layer**](https://github.com/Kier73/The-Virtual-Layer) — Flagship multi-language Virtual Layer platform (`vl`, Rust `vl-core`, `vl-wasm`, 25-schema auditors)
-- [**VLD-Genomic-Algebra**](https://github.com/Kier73/VLD-Genomic-Algebra) — GenomicTensor (`.gtn`) neural algebra & real EmbeddingGemma-2 zero-float translation/inference
-- [**vDNA-Lang**](https://github.com/Kier73/vDNA-Lang) — Hardware-agnostic DNA-inspired zero-float Genome IR & tri-modal ribosomes
-- [**I_Star**](https://github.com/Kier73/I_Star) — Non-Abelian $I^* = 2I$ Sub-OS, Barrington policy compiler, and KR-HQM algebraic compiler
+Optional Linux/WSL2 portable C11 zero-float build:
 
----
+```sh
+gcc -O3 -std=c11 -Wall -Wextra -Werror -mno-sse -mno-sse2 -mno-mmx -mno-80387 \
+  -Ilibsavce_core/include \
+  libsavce_core/src/savce_sha256_portable.c \
+  libsavce_core/src/savce_ground_abi.c \
+  libsavce_core/src/savce_wal_v2.c \
+  libsavce_core/src/dual_auditor_v5.c \
+  -o dual_auditor_v5
+```
 
-## License
+## Architecture and Entrypoints
 
-MIT License — Copyright (c) 2026 Kier73. See [LICENSE](LICENSE).
+| Path | Responsibility | Primary Interface / Output |
+|---|---|---|
+| `verifiers/audit_savce_receipts.py` | Standalone zero-import Python T-06 receipt and `MANIFEST.json` auditor | CLI exit `0` / `[AUDIT PASS]` |
+| `verifiers/audit_savce_receipts.mjs` | Standalone zero-import Node.js T-06 receipt and `MANIFEST.json` auditor | CLI exit `0` / `[NODE AUDIT PASS]` |
+| `verifiers/gtnd_polyploid_gate2a.py` | Gate-2a polyploid zero-forgetting verifier bridged to `I_star` | Python module tested by `tests/` |
+| `libsavce_core/` | Portable zero-float C11 ABI, SHA-256, WAL64 v2, and `dual_auditor_v5` | C11 sources and headers |
+| `capabilities/` | Capability envelope for SAVCE holonomy transforms | `savce.holonomy-transform-library.capability.json` |
+| `tests/` | Dual-auditor, C11 purity, capability, and Gate-2a pytest suites | `test_savce_conformance.py`, Gate-2a tests |
+| `MANIFEST.json` | Canonical zero-float SHA-256 repository manifest | Verified by both auditors |
+| `01_Theorem_Docs_and_Maps/` | Theorem Compendium (`T-01` through `T-31`) and substrate maps | Formal notes |
+| `EG2_Workspace_Swarm_SAVCE/` | Stages 3–40, Consolidation v1, Gate 4 RTL/HW kits, and ledger | Certified archives and receipts |
+| `docs/THEORY.md` | Governing mathematical laws (`T-07`, `T-14`, `T-18`–`T-30`, WAL64) | Reference documentation |
+| `docs/STATUS.md` | Verified scorecard, boundaries, and negative certificates (`T-09`, `T-12`, `T-31`) | Reference documentation |
+
+## Terminology
+
+| Virtual Layer Term | Standard Equivalent | Meaning in This Repo |
+|---|---|---|
+| Zero-Float Purity (`contains_float == False`) | Exact integer / Q16.16 determinism policy | Raw-token JSON float rejection (`T-06`) and saturating ties-to-even Q16.16 arithmetic (`T-14`). |
+| Zero-Import Standalone Auditor | Independent stdlib verifier | `audit_savce_receipts.py` and `audit_savce_receipts.mjs` verify all receipts and `MANIFEST.json` with zero runtime imports. |
+| Sheaf $H^1$ Obstruction | Global consistency / cycle conflict detector | Exact disagreement indicator (`T-07`) emitting `STATUS_CONFLICT` and forbidding majority voting. |
+| RevisionPin | Immutable version-and-content binding | Strong-ETag and content-hash tuple preventing silent remote byte drift. |
+| Capability Envelope | Signed, typed cross-repo manifest | 15-key manifest exporting `savce.holonomy-transform-library`. |
+
+## Related Repositories
+
+- `I_star`: Optional upstream dependency (`istar.holonomy-seal-verifier`) supplying binary icosahedral group tables and `istar8_2i_u64` holonomy seals.
+- `V.I.P`: Downstream consumer of `savce.holonomy-transform-library`.
+- `vDNA-Lang`, `VLD Genomic-Algebra`, and `Virtual Layer Observer`: Inherit SAVCE Day-0 zero-float purity (`T-06`, `T-14`) and dual-auditor rules.
+- `The Virtual Layer`: Hosts the workspace-wide conformance validator (`vl.capability_conformance`).
+- Theory, full continuity log, and scorecard boundaries live in [docs/THEORY.md](docs/THEORY.md), [docs/STATUS.md](docs/STATUS.md), and [00_SAVCE_Master_Index_and_Continuity_Log.md](00_SAVCE_Master_Index_and_Continuity_Log.md).

@@ -1,6 +1,6 @@
 {
   "contains_float": false,
-  "file_count": 354,
+  "file_count": 356,
   "files": [
     {
       "bytes": 155,
@@ -1573,9 +1573,19 @@
       "sha256": "9a05cf22448bc765a227a90064abcdab21c2e5a9422437a1be12cb7d83f43602"
     },
     {
-      "bytes": 8686,
+      "bytes": 7390,
       "path": "README.md",
-      "sha256": "8f1fb810d64d5e232514ff332924cce04b2f03e99206225f45fec71161105bc9"
+      "sha256": "377612bf573ce2369c2d1cafa6634b0d456f9e47c7df361c1adf08d08b90c317"
+    },
+    {
+      "bytes": 2721,
+      "path": "docs/STATUS.md",
+      "sha256": "c6d159fa482bd88246ecc3888f6f07d13aabcf1f3731ea2d4da7aed4852c0a46"
+    },
+    {
+      "bytes": 3286,
+      "path": "docs/THEORY.md",
+      "sha256": "dd5cd0a00ad5cb9b4f9bd315e783f554d41ab7ddde3233113028c5e348ecd8d5"
     },
     {
       "bytes": 3646,
@@ -1773,9 +1783,9 @@
       "sha256": "fa9ab3c4ac5e85cf8808ab014d0d0569a020eef14fa1584e650880d0bfa25b46"
     }
   ],
-  "manifest_sha256": "7a3b496d7a76aebab23ef7691ad92bdb717db5baa6d5a65d3a8dacb0985c2daa",
+  "manifest_sha256": "09d322718a0e8ae52430580d50ce38c66bf3f689f729cf57d681d771ea27cfda",
   "max_file_bytes": 6758414,
   "repo": "Kier73/S.A.V.C.E",
   "schema": "vld.repo-manifest.v1",
-  "total_bytes": 38958588
+  "total_bytes": 38963299
 }
